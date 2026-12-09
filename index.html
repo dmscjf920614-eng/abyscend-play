@@ -3588,6 +3588,10 @@ body.ls6 .view .trc .loc:has(.retry:not([hidden])) #zbar{order:6}
 body.ls6 .view .trc .loc .retry{order:5;position:relative;flex:none;height:13px;margin:1px 0 0;align-self:flex-start;padding:0 3px;border-radius:7px;white-space:nowrap;font-size:9.5px;letter-spacing:-.5px;line-height:11px;display:block;background:#2a0d08;border:1px solid #ff5a3a;color:#ffd7c8;box-shadow:none;animation:l6rtp 1s infinite}
 body.ls6 .view .trc .loc .retry::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,40px);height:36px;transform:translate(-50%,-50%)}
 body.ls6 .view .trc .loc .retry[hidden]{display:none}
+/* 처치 막대 + 재도전 단추가 한 줄일 때 = 막대 글 "👑 보스 30초"가 다 보이게 (9z9d 검수: 800에서 "보스 5"로 잘림) · 단추 여백·사이 조금 줄이고 막대 글만 9px (9px 밑 X) */
+body.ls6 .view .trc .loc:has(.retry:not([hidden])){column-gap:3px!important}
+body.ls6 .view .trc .loc .retry{padding:0 2px;letter-spacing:-.7px}
+body.ls6 .view .trc .loc:has(.retry:not([hidden])) .prog span{font-size:9px!important;letter-spacing:-.4px;white-space:nowrap}
 @keyframes l6rtp{50%{box-shadow:0 0 6px #ff5a3a}}
 /* 공격 방식 3칸 (두손 무기) = 한 덩어리 작은 칸 150 × 40 (그림 위 · 이름 아래 · 누르는 칸 50 × 40) */
 body.ls6 #l6gb .l6c-row{position:relative;gap:0!important;flex:none!important;width:150px!important;height:40px!important;box-sizing:border-box;border:1px solid #8a6a34!important;border-radius:9px!important;background:#120d08e8!important;box-shadow:0 2px 6px #0009!important}
@@ -3604,8 +3608,8 @@ body.ls6 #l6gb .l6c-hw{position:absolute;top:calc(100% + 3px);left:50%;transform
 body.ls6 #l6gb .l6g-st{position:fixed!important;left:calc(var(--l6cl,0px) + 242px + (var(--lrl-av) - var(--lrl-sw)) / 2)!important;width:var(--lrl-sw)!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;height:32px!important;box-sizing:border-box!important;justify-content:center!important;padding:0!important;border:0!important;background:none!important}
 /* 아래 줄: 등반 막대 230 (왼쪽) · 딜량 200 (메뉴 기둥 왼쪽) · 장비 칸이 다 차고 남는 자리 (--lrl-ex = 양쪽 반씩)는 등반 막대 · 딜량 칸이 늘어나 채움 = 장비 칸과 사이 6 (사용자 12-09 "남는자리 채우는게 이쁠듯") */
 body.ls6 .view #rtw{right:auto!important;width:calc(230px + var(--lrl-ex))!important}
-/* 기록 글 3줄 = 늘 한 줄 (사용자 12-09 "잘리는거 두줄 ㄴㄴ 무조건 한줄임") · 폭 = 등반 막대 위에서 장비 칸 상자 오른쪽 끝까지 (장비 칸 위 = 아래 칸을 안 덮음, 글 없는 곳은 비침) · 글 11px 그대로 · 그래도 넘치면 … */
-body.ls6 .view .olog{right:auto!important;width:calc(234px + var(--lrl-ex) + var(--lrl-sw))!important}
+/* 기록 글 3줄 = 늘 한 줄 (사용자 12-09 "잘리는거 두줄 ㄴㄴ 무조건 한줄임") · 폭 = 등반 막대 위에서 오른쪽 🎁 보스 상자 단추 왼쪽 6까지 (아래 칸 위 = 아래 칸을 안 덮음 · 바탕 없이 글만 · 메뉴 기둥 X · 9z9d 검수: 장비 칸 끝까지면 800·844에서 긴 줄이 …) · 글 11px 그대로 · 긴 설명 글은 기록에 넣지 않음 (가운데 알림·카드로) */
+body.ls6 .view .olog{width:auto!important;right:calc(max(var(--l6cr,0px),var(--lrl-r,0px)) + 112px)!important}
 body.ls6 #ls6r{left:auto!important;right:calc(max(var(--l6cr,0px),var(--lrl-r,0px)) + 60px)!important;width:calc(200px + var(--lrl-ex))!important}
 /* 🎁 보스 상자 단추 = 딜량 칸 오른쪽 끝 위 (메뉴 기둥에 안 닿게) */
 body.ls6 .view #kxtr{right:calc(max(var(--l6cr,0px),var(--lrl-r,0px)) + 60px)!important}
@@ -5033,8 +5037,9 @@ function bpGround(c,t){if(!BP||!mon||mon.kind!="b")return;const T=BP.tel;
 function bpTop(c,t){if(!BP||!mon||mon.kind!="b"||!(mon.hp>0))return;c.save();
   if(BP.enr&&fxQ()>0){c.globalCompositeOperation="lighter";c.fillStyle="rgb(255,60,40)";for(let i=0;i<6;i++){const ph=((t/900)+i/6)%1,x=MX+Math.sin(i*2.1+t/400)*9*mon.s,y=MY-monCY(mon)*SZ*.8-ph*60,r=3+ph*6;c.globalAlpha=.3*Math.sin(ph*Math.PI);c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}c.globalCompositeOperation="source-over"}
   if(BP.tel&&BP.tel.k=="blink")bpBats(c,t,BP.tel);if(BP.bk&&t>=BP.bk.t&&t-BP.bk.t<260)bpBkFx(c,t,BP.bk);
-  if(BP.tel&&BP.tel.k!="call"){const s=1+.15*Math.sin(t/60);c.globalAlpha=1;c.translate(MX,MY-monCY(mon)*SZ*2.2-14);c.scale(s,s);bangDr(c,0,0,24,5)}
   c.restore()}
+/* 보스 "!" 예고 = 피해 숫자 글 위 (15 frame에서 글 다음에 부름 · 9z9d UI: 숫자가 "!"를 덮음 · 바닥 빨간 범위는 바닥 층 그대로) */
+function bpBang(c,t){if(!BP||!mon||mon.kind!="b"||!(mon.hp>0)||!BP.tel||BP.tel.k=="call")return;const s=1+.15*Math.sin(t/60);c.save();c.globalAlpha=1;c.translate(MX,MY-monCY(mon)*SZ*2.2-14);c.scale(s,s);bangDr(c,0,0,24,5);c.restore()}
 /* 🦇 박쥐 떼 (예고 동안 보스 자리 → 나타날 자리 · 꾸밈 = 가볍게 모드면 수만 줄임) · 벤 순간 호 · BPBK = 박쥐 몸 크기 (9z97 12-3 어림 ×1.8 · 밝은 테두리 = 393에서 보이게) */
 const BPBK=1.8;
 /* "!" 예고 글 = 그림 한 장 (9z99 7절 느린 폰 · 장마다 글자 붓질 strokeText 대신 미리 그린 그림 drawImage · 글꼴·크기·테두리·색 그대로 · 3배로 그려 또렷 = nsLbl과 같은 법) · bpTop (보스 "!") · 15zzn rlDraw (쏘는 몹 "!") */
@@ -7256,6 +7261,7 @@ function frame(t){t=gnow();fxqStep();if(_fhP&&S&&t>=_fhT){_fhP=0;flDraw()}if(S&&
   {const tt=curT();plate(PX,PY+13,tt?"《"+tt.n+"》":"",S.hp,mhp(),110,tt&&tt.c,S.mp||0,mmp())}
   zoneFx(c,t,1);drawFx(c,t);bpTop(c,t);wRingDraw(c,t,0);wFlashDraw(c,t);coinDraw(c);
   texts=txGc(t);{const LN={},mg=dmMg();texts.forEach(x=>{if(t>=x.t0){if(x._f0!==x.t0){x._f0=x.t0;x._fg=t}(LN[x.ln||"o"]=LN[x.ln||"o"]||[]).push(x)}});for(const k in LN){const L=LN[k].sort((a,b)=>b.t0-a.t0),G=new Map([...new Set(L.map(x=>x._fg))].sort((a,b)=>b-a).map((g,j)=>[g,j]));L.forEach((x,i)=>{x.ty=i*7*dmS();x.si=Math.min(i,G.get(x._fg));x.hide=mg&&x.si>=6})}}/* 숨김 = 💥 피해 숫자 "가볍게"에서만 (다 보기 = 모든 글 · 흐림은 그대로 · 5-4c) *//* 감춤·흐림 = 나보다 나중 장에 처음 나온 무리 수 (같은 장에 처음 나온 글 = 한 층 → 어떤 글도 처음 나온 장에서 보임 · 자리는 그대로) · _f0 = 처음 나온 장을 적을 때의 t0 (다시 튀면 새로 나온 글) */{const VB=txVB(),B0=c.getTransform();c.save();texts.slice().sort((a,b)=>a.t0-b.t0).forEach(x=>{const q=(t-x.t0)/1000;if(q<0||x.hide)return;if(x.sy==null)x.sy=x.ty||0;x.sy+=((x.ty||0)-x.sy)*.3;const e=1-Math.pow(1-Math.min(1,q/.55),3),pop=q<.08?.4+q/.08*.8:q<.18?1.2-(q-.08)/.1*.2:1/* 사용자 2026-11-03: 튀어나올 때 최대 1.4→1.2배 */,a=(q<.6?1:Math.max(0,1-(q-.6)/.4))*Math.max(.15,1-(x.si||0)*.25);const X=x.x,Y=x.y-e*10-x.sy;if(txOut(x,X,Y,pop,VB)){x._of=(x._of||0)+1;return}c.globalAlpha=a;let m1=pop,m2=0;if(x.big){const r=Math.sin(q*40)*.05*(1-q);m1=pop*Math.cos(r);m2=pop*Math.sin(r)}c.setTransform(B0.a*m1+B0.c*m2,B0.b*m1+B0.d*m2,B0.c*m1-B0.a*m2,B0.d*m1-B0.b*m2,B0.a*X+B0.c*Y+B0.e,B0.b*X+B0.d*Y+B0.f);txBlit(c,x)});c.restore()}/* 글마다 save/restore 대신 바탕 변환 × (옮김·크기·기울기)를 바로 넣음 (모양 같음 · 5-4c 빠르기) · 화면 밖 = 안 그림 (_of = 안 그린 장 수 · 시험이 따로 셈) */
+  bpBang(c,t);/* 보스 "!" = 글 위 (07) */
   if(dead){c.fillStyle="#fff";c.font="bold 16px system-ui,sans-serif";c.textAlign="center";c.fillText("부활 중... "+Math.max(1,Math.ceil((rvAt-t)/1000))+"초",PX,PY-150*SZ)}/* "×N 처치" 연출 삭제 (사용자 2026-11-03, 나중에 다시 넣을지 검토 · kcDraw 함수는 남겨 둠) */
   
   try{dpsTick();dcTick();lsFlush()}catch(e){}
@@ -8233,7 +8239,7 @@ function btMig(){if(!S||S.btV)return 0;S.btV=1;let n=0;if(S.bolt&&BTOLD[S.bolt])
   const W=(o,d)=>{if(!o||typeof o!="object"||d>5)return;if(Array.isArray(o)){for(const x of o)W(x,d+1);return}for(const k in o){const v=o[k];if(k=="bt"){if(typeof v=="string"&&BTOLD[v]){o[k]="";n++}else if(Array.isArray(v)){for(let i=0;i<v.length;i++)if(typeof v[i]=="string"&&BTOLD[v[i]]){v[i]="";n++}}}else if(v&&typeof v=="object")W(v,d+1)}};
   W(S.skp,0);W(S.pre,0);W(S.cpr,0);return n}
 /* 예전 저장: 두손검 + 방패(초보자 방패 포함) / 석궁 + 화살통 → 보조 장비를 가방으로 (아무것도 안 사라짐) */
-{const _mg=migrate;migrate=function(){_mg();if(S.bolt&&!BOLT[S.bolt]&&!BTOLD[S.bolt])S.bolt=null;try{if(btMig())setTimeout(()=>{try{log("🎯 볼트가 저격 탄(🔶 집중 · 🎳 관통 · 🪭 퍼짐)으로 바뀌었어요 · 💥 폭발·❄️ 서리는 스킬 칸 🔥 화염·❄️ 냉기 속성이, ☠️ 독은 🐍 독 바르기가 같은 일을 해요","o");save()}catch(e){}},1300)}catch(e){console.error(e)}
+{const _mg=migrate;migrate=function(){_mg();if(S.bolt&&!BOLT[S.bolt]&&!BTOLD[S.bolt])S.bolt=null;try{if(btMig())setTimeout(()=>{try{log("🎯 볼트가 저격 탄(🔶 집중·🎳 관통·🪭 퍼짐)으로 바뀌었어요","o");try{gToast("🎯 볼트 → 저격 탄","폭발·서리 = 화염·냉기 속성 · 독 = 🐍 독 바르기")}catch(e){}/* 기록은 한 줄 (9z9d 검수) · 옛 볼트 대신 = 가운데 알림 */save()}catch(e){}},1300)}catch(e){console.error(e)}
   try{const tw=th2(),tb=bkOn();if(hdFix(1)){const it=S.inv[S.inv.length-1];setTimeout(()=>{try{log((tw?"🗡️ 두손검을 끼면 방패가 해제되도록 바뀌었어요 · ":tb?"📖 마도서를 끼면 오브가 해제되도록 바뀌었어요 · ":"🎯 저격 석궁을 끼면 화살통이 해제되도록 바뀌었어요 · ")+iname(it)+" → 가방","o")}catch(e){}},800)}}catch(e){console.error(e)}}}
 /* ===== 화면: 스킬창 탄 줄 (10칸 바로 위, 저격 석궁일 때만) · 장비창 보조 칸 = 지금 탄 ===== */
 function btRow(){const w=document.createElement("div"),cur=btId();w.className="btw";
@@ -8559,9 +8565,10 @@ function decOk(D){return D===dc?dcAlive():smOk(D)}
 function decHit(f,D){if(D===dc)dcHit(f);else smHurt(D,f)}
 /* 소환수 피해 숫자: 타격마다 하나 · 숫자 모으기(15y dmMg)를 켰을 때만 같은 적·같은 소환수의 보통 피해를 SMNM 안이면 앞 숫자에 더함 · 치명타는 늘 따로 크게 · N[k] = 그 SMNM 동안의 첫 글 (난수는 첫 글만 = 켜고 꺼도 같은 횟수) */
 const SMNM=300;function smNum(m,X,y,d,cr,col,k,t){if(cr){texts.push({x:X+(Math.random()*24-12),y,txt:"💥"+d,col:"#ff5a5a",big:1,ln:lnOf(m),t0:t});return}const N=m._smn||(m._smn={}),x=N[k];if(x&&t-x.t0<SMNM&&texts.includes(x)){if(dmMg()){x.v+=d;x.txt=x.v}else texts.push({x:dmGx(x),y,txt:d,v:d,col,big:0,ln:lnOf(m),t0:t});return}const o={x:X+(Math.random()*24-12),y,txt:d,v:d,col,big:0,ln:lnOf(m),t0:t};N[k]=o;texts.push(o)}
+const SMRSN=1e9;/* 다시 안 나오는 소환수 (💂 망령 병사·🧟 해골 병사 rs:1e12) = 쓰러질 때 "N초 뒤" 대신 "쓰러짐" (옛 "1000000000초 뒤") */
 function smTx(x,y,txt,col,id,big){texts.push({x,y,txt,col,big:big||0,ln:"sm"+id,t0:gnow()})}
 function smHurt(u,f){if(!smOk(u))return;const pm=SM.pm||0,A=f.atk,D=defC(),md=pm?tkDm(A,D,pm):tkDm(A,D),n=gnow(),s=smSz(u);u.hT=n;if(f===mon){if(!pm){const q=mon._aq||(mon._aq=[]);q.push(n);if(q.length>8)q.splice(0,q.length-8)}}else f._atkAt=n;u.hp-=md;smTx(u.x,u.y-58*SZ*s,"-"+md,"#c9a6ff",u.sq,pm?1:0);
-  if(u.hp<=0){u.hp=0;u.dAt=n;u.wT=0;smTx(u.x,u.y-80*SZ*s,SMT[u.k].ic+" "+Math.round(SMT[u.k].rs/100)/10+"초 뒤","#d9c2ff",u.sq)}}
+  if(u.hp<=0){u.hp=0;u.dAt=n;u.wT=0;smTx(u.x,u.y-80*SZ*s,SMT[u.k].ic+(SMT[u.k].rs>=SMRSN?" 쓰러짐":" "+Math.round(SMT[u.k].rs/100)/10+"초 뒤"),"#d9c2ff",u.sq)}}
 /* 지휘 사격 (15d cmdHit에서): 대상 가까이 있는 망령이 1번 벰 */
 function smCmd(m,t,P){for(const u of SM.L){if(SMT[u.k].ty!="mel"||!smOk(u)||t-u.cm<TUCD)continue;const [X,Y]=monPt(m);if(Math.hypot(X-u.x,Y-u.y)>(SMT[u.k].ar?SMT[u.k].ar*smSz(u):SMT[u.k].rg+46))continue;u.cm=t;u.at=t;u.tg=m;SM.q.push({at:t+120,u,m,pri:0,big:0,cmd:1});if(SMT[u.k].ar)glQ(u,t+120);P.push([u.x,u.y-40*SZ])}}
 function smMelN(){let n=0;for(const u of SM.L)if(SMT[u.k].ty=="mel"&&smOk(u))n++;return n}
@@ -8616,7 +8623,7 @@ function smStep(t){if(!S)return;smSync(t);const dt=Math.max(0,Math.min(100*SPD,t
   else if(mp>M*SMRT&&t-SM.rtT>=SMLV){let u=null;for(const x of SM.L)if(x.off&&(!u||x.sq<u.sq))u=x;if(u){u.off=0;u.t0=t;SM.rtT=t;mbCast(t);if(SMT[u.k].ty=="mel"){u.x=PX+hFace*(SMT[u.k].fr?34+(u.mr||0):-34);u.y=PY+8}const p=smPt(u,t);smTx(p[0],p[1]-30*SZ,"✨ "+SMT[u.k].ic,"#fff2a8",u.sq)}}
   const J={};let ns=0;{const sp=Math.min(SATMX,SM.as*(1+(SM.O.smS||0)));SM.sr=sp;SM.sa=(SM.sa+dt/SATP*Math.PI*2*sp)%(Math.PI*2)} // 🌀 위성 도는 각도 (공격 속도·광란·투혼·마나 갈증·소환수 신속만큼 빨라짐)
   for(const u of SM.L){const D=SMT[u.k],g=u.g||1;if(D.hp){u.mx=Math.max(1,Math.floor(M*D.hp*g));if(u.hp>u.mx)u.hp=u.mx}if(u.off)continue;
-    if(u.dAt){if(t<u.dAt+D.rs)continue;const c=M*D.rc*g/* 올림 X = 보이는 값 그대로 */,nd=Math.max(c,M*SMRT);/* 🗿 합체 골렘 = 다시 나올 MP ×g */if((S.mp||0)>=nd){S.mp-=c;u.dAt=0;u.life++;mbCast(t);u.hp=u.mx;u.x=PX+hFace*(SMT[u.k].fr?34+(u.mr||0):-34);u.y=PY+8;u.t0=t;u.na=null;smTx(u.x,u.y-80*SZ*smSz(u),"✨ "+D.ic+(g>1?"×"+g:"")+" MP -"+c,"#d9c2ff",u.sq)}else if(t-(u.wT||0)>2500){u.wT=t;smTx(PX,PY-128*SZ,D.ic+(g>1?"×"+g:"")+" MP "+Math.round(nd/M*100)+"% 모이면 다시 나와요 (MP "+Math.round(D.rc*g*100)+"% 씀)","#c9a6ff","w")}continue}
+    if(u.dAt){if(t<u.dAt+D.rs)continue;const c=M*D.rc*g/* 올림 X = 보이는 값 그대로 */,nd=Math.max(c,M*SMRT);/* 🗿 합체 골렘 = 다시 나올 MP ×g */if((S.mp||0)>=nd){S.mp-=c;u.dAt=0;u.life++;mbCast(t);u.hp=u.mx;u.x=PX+hFace*(SMT[u.k].fr?34+(u.mr||0):-34);u.y=PY+8;u.t0=t;u.na=null;smTx(u.x,u.y-80*SZ*smSz(u),"✨ "+D.ic+(g>1?"×"+g:"")+" MP -"+mpPt(c),"#d9c2ff",u.sq)/* 보이는 MP = 통 눈금 (15zzg mpPt · 옛 "MP -22.700000000000003" = 마력 단위 소수 그대로) */}else if(t-(u.wT||0)>2500){u.wT=t;smTx(PX,PY-128*SZ,D.ic+(g>1?"×"+g:"")+" MP "+Math.round(nd/M*100)+"% 모이면 다시 나와요 (MP "+Math.round(D.rc*g*100)+"% 씀)","#c9a6ff","w")}continue}
     if(D.ty=="mel"){const j=(J[u.k]=(J[u.k]||0)+1)-1;if(u._zsU>t)continue;/* 😵 기절 = 이 소환수의 손·걸음이 멈춤 (9z7 아 · 15zzj zsSm · 자리 번호 j는 그대로 셈) */smMelee(u,t,dt,j);if(D.pl)glPull(u,t)}else if(D.ty=="orb")satStep(u,t,ns++)}
   if(SM.q.length){const Q=SM.q;SM.q=[];for(const e of Q){if(t>=e.at)smHitE(e,t);else SM.q.push(e)}}}
 /* ===== 🌀 마력 위성: 묶음마다 구슬 SATN개, 모든 묶음의 구슬이 한 원에 고르게 · 닿은 적에게 마력 × dm (묶음마다 같은 적은 iv에 한 번) ===== */
@@ -15670,13 +15677,15 @@ function skySkel(t){if(dead||!S||!(S.hp>0)||t-bossWarn<2200||!bkOn())return;xRf(
 try{const s=psGet("yog"),P=Object.getOwnPropertyDescriptor(s,"d");let v=P.value;const X=" · 내 평타마다 MP "+Math.round(SKY.sk*100)+"% 써서 해골 한 마리 더 (최대 수 그대로)";
  Object.defineProperty(s,"d",{configurable:true,enumerable:true,get(){const b=String(P.get?P.get.call(s):v),i=b.indexOf(" · 🧟 필요");return i>=0?b.slice(0,i)+X+b.slice(i):b+X},set(x){if(P.set)P.set.call(s,x);else v=x}})}catch(e){console.error(e)}
 /* ===== 💫 구슬 크게 (그림만): 15i satDraw1 위에 덧그림 (가운데 5 · 빛 18 · 꼬리 상한 4 · 잔상 5 · 원소 색) · 궤도선 점선 .28 ===== */
-/* 구슬 색 = 원소가 실제로 붙을 때만 (12-09 · 맞음 표와 같은 조건 15zzm_fx_h smeEl · MP를 못 내면 옛 흰빛) · 색 = SMEC c (옛 글과 같은 값) */const skyEC=()=>{try{const e=typeof smeEl=="function"?smeEl():"",C=typeof SMEC!="undefined"&&SMEC[e];return C?C.c:"200,245,255"}catch(er){return "200,245,255"}};
+/* 구슬 색 = 원소가 실제로 붙을 때만 (12-09 · 맞음 표와 같은 조건 15zzm_fx_h smeEl · MP를 못 내면 옛 흰빛) · 색 = SMEC c (옛 글과 같은 값) *//* 원소 없음 = 보라 (12-09 사용자 "기본 위성 색깔 바꿔줘. 냉기랑 똑같아 보인당" · 마력 = 소환 보라 #b98cff 계열) */const SKYVC="225,205,255",SKYVG="185,140,255";const skyEC=()=>{try{const e=typeof smeEl=="function"?smeEl():"",C=typeof SMEC!="undefined"&&SMEC[e];return C?C.c:SKYVC}catch(er){return SKYVC}};
 {const o=satDraw1;satDraw1=function(c,t,u,L){const r=o.apply(this,arguments);try{const sp=Math.max(0,Math.min(1,(t-u.t0)/450)),G=satGlow(),dir=Math.min(4,SM.sr||1),R=18*SZ*(.4+.6*sp)*(typeof zyBF=="function"?zyBF():1),C=skyEC(),rd=satRd();
  c.save();c.globalCompositeOperation="lighter";c.fillStyle="rgb("+C+")";
  for(const [[ox,oy,a],o2] of L){if(!(ox>-1e5))continue;const z=SATZ*SZ+Math.sin(t/300+o2*2)*2*SZ,y=oy-z;
   for(let q=5;q>=1;q--){const b=a-q*.16*dir/2,X=PX+Math.cos(b)*rd,Y=PY+Math.sin(b)*rd*SATRY-z;c.globalAlpha=sp*.22*(6-q)/5;c.drawImage(G,X-R*.6,Y-R*.6,R*1.2,R*1.2)}
   c.globalAlpha=sp*.9;c.drawImage(G,ox-R,y-R,R*2,R*2);c.globalAlpha=sp;c.beginPath();c.arc(ox,y,5*SZ*(.5+.5*sp),0,7);c.fill()}c.restore()}catch(e){}return r}}
 satRing=function(c,t){c.save();c.globalAlpha=.28;c.strokeStyle="#8fd8ff";c.lineWidth=1.6*SZ;c.setLineDash([6*SZ,8*SZ]);c.lineDashOffset=-SM.sa*satRd();c.beginPath();c.ellipse(PX,PY,satRd(),satRd()*SATRY,0,0,7);c.stroke();c.restore()};
+/* 구슬 빛 그림도 원소 색 (12-09 · 그림만): 💫 구슬을 그리는 동안만 satGlow = 원소 색으로 물든 사본 (원소마다 한 번 만들어 둠) · 원소 없음 = 보라 사본 · 조건 = skyEC와 같은 smeEl */const SKYGT={};let skyGF=0;{const o=satGlow;satGlow=function(){const G=o();if(!skyGF)return G;try{const e=typeof smeEl=="function"?smeEl():"",C0=typeof SMEC!="undefined"&&SMEC[e],k=C0?e:"_",C=C0||{c:SKYVG};if(SKYGT[k])return SKYGT[k];const v=C.c.split(",").map(Number),m=v.map(x=>Math.round(x+(255-x)*.55)).join(","),cv=document.createElement("canvas");cv.width=cv.height=48;const x=cv.getContext("2d"),g=x.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,"rgba("+m+",1)");g.addColorStop(.25,"rgba("+C.c+",.85)");g.addColorStop(.6,"rgba("+C.c+",.28)");g.addColorStop(1,"rgba("+C.c+",0)");x.fillStyle=g;x.fillRect(0,0,48,48);return SKYGT[k]=cv}catch(er){return G}}}
+{const o=satDraw1;satDraw1=function(){skyGF=1;try{return o.apply(this,arguments)}finally{skyGF=0}}}
 /* ===== 마법사와 겹친 소환수 반투명 .5 (그림만, 👻 망령·🗿 골렘 · 👿 거인 X) ===== */
 function skyOv(c,u,w,f){if(!S||S.cls!="mage"||!u||Math.abs(u.x-PX)>w||u.y<PY-6)return f();const PD=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,"globalAlpha");
  Object.defineProperty(c,"globalAlpha",{configurable:true,get(){return PD.get.call(c)},set(v){PD.set.call(c,v*.5)}});try{return f()}finally{delete c.globalAlpha}}
@@ -22137,7 +22146,7 @@ function gmGift(){if(!S||!S.cls||!S.eq||!S.inv||!gmOk())return;const D=tcD();if(
   log("🎁 💎 보석 선물: "+iname(it)+" (소켓 ◇ 1) → 가방 맨 앞 · "+GEM[gk].ic+" "+gemName(gk,1)+" ×5 · 💠 +4","g");try{addText(PX,PY-100,"💎 보석이 열렸어요!","#9fd0ff",400,1)}catch(e){}try{gToast("💎 보석이 열렸어요!","🎁 소켓 장비 + "+GEM[gk].ic+" "+GEM[gk].n+" ×5 + 💠 4 → 가방")}catch(e){}
   try{save()}catch(e){}try{eqSig="";render()}catch(e){}}
 /* 다른 캐릭터 (사용자 2026-11-22 "서브 캐릭터는 튜토리얼 안 나오지? 간단한 안내만"): 선물·카드는 선물 받은 캐릭터만 → 보석이 열린 뒤 처음 켜는 다른 캐릭터마다 한 번 안내 한 줄 (캐릭터 키 S.gmSeen, 15p ACK 밖) */
-function gmAlt(now){if(!S||!S.cls||S.gmSeen||!gmOk()||tcD().gmGf!==1||now-TC.t0<3000||tcBusy(null))return;S.gmSeen=1;const a="💎 보석이 열렸어요 (환생 10 · 계정 공유)",b="같이 쓰는 것: 🌟 환생(횟수·포인트·특성·영혼 각성) · 💎 보석·💠 파편 · ⚙️ 장비 파편 · 📦 창고 · "+RUBY+" 크리스탈(재화) · 칭호 · 재료 · 설정";/* = 15p ACK (rb·rp·tr·gems·shard·esh·sto·ruby·titles·etc·설정 키) · 가운데 글은 짧게(한 줄), 전체 목록은 로그 */try{gToast(a,"환생·보석·파편·창고 = 모든 캐릭터가 같이")}catch(e){}try{log(a+" · "+b,"o")}catch(e){}try{save()}catch(e){}}
+function gmAlt(now){if(!S||!S.cls||S.gmSeen||!gmOk()||tcD().gmGf!==1||now-TC.t0<3000||tcBusy(null))return;S.gmSeen=1;const a="💎 보석이 열렸어요 (환생 10 · 계정 공유)";/* 가운데 글·기록 = 짧게 한 줄 (9z9d 검수: 가로 800 기록이 …) · 같이 쓰는 것 전체 목록 (15p ACK) = 캐릭터 고르기 "같이 써요 ⓘ" (17h tsnAi) */try{gToast(a,"환생·보석·파편·창고 = 모든 캐릭터가 같이")}catch(e){}try{log(a+" · 같이 쓰는 것 = 캐릭터 고르기 ⓘ","o")}catch(e){}try{save()}catch(e){}}
 /* ③ = 해 보기 보석 (gmKs) 1등급이 합성된 순간 (손 합성·일괄·⚙️ 자동 합성 모두) · 합친 보석 = tcD().gmFk */
 function gmFzW(f){return function(){const c=()=>{const G=(S&&S.gems)||{},o={};if(S&&S.gmMe)for(const k of gmKs())o[k]=G[k+"_1"]||0;return o},a=c(),r=f.apply(this,arguments);try{if(S&&S.gmMe&&tcD().gmGf===1){const b=c();for(const k in a)if(b[k]<a[k]){const D=tcD();D.gmF=1;D.gmFk=k;save();break}}}catch(e){}return r}}
 fuseGem=gmFzW(fuseGem);fuseAll=gmFzW(fuseAll);gmAutoFuse=gmFzW(gmAutoFuse);
@@ -23035,9 +23044,14 @@ function dzSeed(p){DZ.pr=p&&typeof p=="object"?p:null}/* 체험판: 그 빌드�
 function dzReset(){DZ.k.clear();DZ.n=0;DZ.mw=0;DZ.mt=0;DZ.lt=-1}
 window._dzV=()=>{const o=dzObs();const r=x=>Math.round(x*1000)/10;return {a:r(o.a),m:r(o.m),d:r(o.d),x:r(o.x),sm:r(o.sm),rg:r(o.rg),fw:r(o.fw),out:r(o.out),n:Math.round(o.n),top:o.top,pr:DZ.pr}};
 /* 상세 능력치 한 줄: "내 피해 출처 (준 피해 기준)" = 공격·MP·방어 (+ 기타) */
-function dzLine(){const o=dzObs();if(!(o.tot>0)||o.n<5)return '<span style="color:#7a7f8e;white-space:normal"><span style="white-space:nowrap">아직 기록 없음</span> <span style="white-space:nowrap">(싸우면 보여요)</span></span>'+dzWpL();const p=(t,x)=>'<span style="white-space:nowrap">'+t+" "+Math.round(x*100)+"%</span>";return p("공격력",o.a)+" · "+p("마력",o.m)+" · "+p("방어",o.d)+(o.x>=.005?" · "+p("기타",o.x):"")+dzWpL()}/* 항목 중간에서 줄이 안 끊기게 */
+function dzRdy(o){return o.tot>0&&o.n>=5}/* 피해 출처 기록이 찼나 (dzLine · 아래 1초 다시 그리기 같은 조건) */
+function dzLine(){const o=dzObs();if(!dzRdy(o))return '<span style="color:#7a7f8e;white-space:normal"><span style="white-space:nowrap">아직 기록 없음</span> <span style="white-space:nowrap">(싸우면 보여요)</span></span>'+dzWpL();const p=(t,x)=>'<span style="white-space:nowrap">'+t+" "+Math.round(x*100)+"%</span>";return p("공격력",o.a)+" · "+p("마력",o.m)+" · "+p("방어",o.d)+(o.x>=.005?" · "+p("기타",o.x):"")+dzWpL()}/* 항목 중간에서 줄이 안 끊기게 */
 function dzWpL(){try{const t=wpFamTx(),i=t.indexOf(" ("),n='<span style="white-space:nowrap">';return '<br><span style="color:#9fc8ff;font-size:max(9px,.9em);white-space:normal">'+(i<0?n+'일반 공격 = '+t+'</span>':n+'일반 공격 = '+t.slice(0,i)+'</span> '+n+t.slice(i+1)+'</span>')+'</span>'}catch(e){return ""}}/* 좁으면 괄호 앞에서 줄바꿈 (2026-11-27 검수: 393에서 51px 잘림) · 글자 9px 밑 X (검수 2: small = 360에서 7.7px) */
-{const _sd=statDetail;statDetail=function(){const h=_sd.apply(this,arguments);try{return h.replace(/(<div class="dst[^"]*">)/,'$1<div class="w dwp" data-sd="내 피해 출처"><span><i class="fn">내 피해 출처</i><i class="sn">피해 출처</i></span><b>'+dzLine()+'</b></div>')}catch(e){return h}}}
+/* 기록이 막 찼는데 창 글이 "아직 기록 없음" 그대로 (9z9d 검수: 싸움 시작 뒤 10~20초) → 1초마다 보이는 줄의 data-dz와 지금 조건을 견줘 바뀌었을 때만 창을 다시 그림
+   (가벼움: 숫자 하나 dzDec만 보고, 찰 것 같을 때만 dzObs 한 번 · 창이 안 보이면 아무것도 안 함) */
+setInterval(()=>{try{if(!S)return;const e=document.querySelector('#eqp [data-sd="내 피해 출처"]');if(!e||!e.offsetParent)return;const was=e.dataset.dz=="1",n=dzDec(DZ.n,DZ.nt,gnow());
+  const now=was?n>=5:(n>=5&&dzRdy(dzObs()));if(now!==was){eqSig="";renderEq()}}catch(er){}},1000);
+{const _sd=statDetail;statDetail=function(){const h=_sd.apply(this,arguments);try{return h.replace(/(<div class="dst[^"]*">)/,'$1<div class="w dwp" data-sd="내 피해 출처" data-dz="'+(dzRdy(dzObs())?1:0)+'"><span><i class="fn">내 피해 출처</i><i class="sn">피해 출처</i></span><b>'+dzLine()+'</b></div>')}catch(e){return h}}}
 try{SDESC["내 피해 출처"]="최근 싸움(약 2분)에서 내가 준 피해가 어느 능력치에 비례했나예요 (준 피해 기준). "+famTx("p")+" · "+famTx("g")+" (주문·소환수) · "+famTx("n")+" (원소 효과·독·반응) · 일반 공격 = 무기가 정해요 (검·활·석궁 ⚔️ 물리 · 지팡이·마도서 🔮 마법) · 🛡️ 방패·반격 = 방어력. 기타 = 몹 체력·받은 피해에 비례 (💣 시체 폭발·🐊 삼키기·🪞 반사). 💎 자동 장착이 이 몫으로 보석을 골라요."}catch(e){}
 
 /* ===== 💎 agSolve(칸들) — 화면 없는 풀이 (체험판 999·1000 빈 소켓 · 측정 --gemauto) =====
