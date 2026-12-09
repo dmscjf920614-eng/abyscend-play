@@ -4470,7 +4470,7 @@ function gemKeys(){return Object.keys(S.gems||{}).filter(k=>S.gems[k]>0&&GEM[gkS
 /* 🏏연격석·🔥화염석 = 공격 한 번에 첫 타만 (09 gemHit · 11 projHit pri · 15i smGem pri · 골렘 첫 적), 닿기(15d 사슬·15j 칼날·질풍·15i 위성)는 맞을 때마다 */const GFIRST=' · <span class="nwr">공격 한 번에 첫 타만</span> <span class="nwr">(닿기는 매번)</span>';
 function gemDesc(gk,gg){const D=GEM[gk],v=D.v[gg-1],p=Math.round(v*1000)/10+"%";return {atk:"공격력 +"+p,hp:"최대 HP +"+p,mp:"마력 +"+p,def:"방어력 +"+p,crit:"치명타 확률 +"+p,range:"공격 사거리 +"+p+" (사거리 비례 범위도 같이)",swift:"이동 속도 +"+p,
   blood:"공격 피해의 "+p+"만큼 HP 회복 · 소환수 피해는 절반",xtra:gmNw()?"덤으로 나간 발(추가타⚔️🔺 · 🦋🪦 따로 쏘는 발 · 🐝🧸 덤 화살 · 🗼 포대) 피해 +"+p+" · 🍇🗃️ (바뀐 일반 공격 발) X":"추가로 나가는 공격(더블·트리플·🦋🪦 따로 쏘는 발·포대) 피해 +"+p,counter:"맞을 때 "+p+" 확률로 반격 (공격력 50%+방어력 70%) · 치명 X",burst:"치명타 시 그 피해의 "+p+" 폭발 · 주변 적에게도 (반경 = 피의 폭발과 같음)",fire:"🔥 보석 화상 (원소 🔥 화상과 따로 쌓임) · 공격마다 1중첩(최대 5) · 화상 붙은 적 모두 1초마다 중첩당 공격력의 "+p+GFIRST+gmFT(),
-  mana:"공격이 맞으면 MP +"+gmMN(v)+" × 공격 간격(초) (공격 한 번에 한 번 = 빠르든 느리든 1초에 +"+gmMN(v)+" · 소환수 X)"+gmMNow(v),pain:"상태이상(화상·독·얼림·감전·속박) 걸린 적에게 주는 피해 +"+p,wall:p+" 확률로 적의 공격을 막음",undying:"층마다 1번, 죽을 때 HP "+p+"로 부활 (가장 높은 1개만 적용)",luck:"처치 시 "+p+" 확률로 골드·경험치·드롭 2배",
+  mana:"공격이 맞으면 MP +"+gmMN(v)+" × 공격 간격(초) (공격 한 번에 한 번 = 빠르든 느리든 1초에 +"+gmMN(v)+" · 소환수 X · MP 회복 %는 안 받아요)"+gmMNow(v),pain:"상태이상(화상·독·얼림·감전·속박) 걸린 적에게 주는 피해 +"+p,wall:p+" 확률로 적의 공격을 막음",undying:"층마다 1번, 죽을 때 HP "+p+"로 부활 (가장 높은 1개만 적용)",luck:"처치 시 "+p+" 확률로 골드·경험치·드롭 2배",
   roar:"\"N번 맞힐 때마다\" 터지는 큰 한 방 피해 +"+p+(gmNw()?" (🌹🐻🪙 · 🪘🐋🦣 소환수 셈 · 🛸 · 🌞 포함 · 〽️ 겹으로 터지는 쩍 X)":" (🪘🐋🦣 소환수 셈 · 🛸 · 🌞 포함)")+" · 숫자 앞 🎷",flood:"한 공격(같은 이름 피해)이 0.3초 안에 맞히는 3번째 적부터 피해 +"+p+" · 지속 피해(화상·독) X · 숫자 앞 🟦",
   rush:"내 공격 간격"+(()=>{try{return S&&S.cls?"(지금 "+aivT()+")":""}catch(e){return ""}})()+"보다 빨리 다시 맞히면 ⛏️ 겹 +1 (최대 "+JWKN+") · 겹마다 내 피해 +"+p+" (소환수 포함) · 간격보다 오래 못 맞히면 0 · 지속 피해 X · 상태바 ⛏️×N",
   aim:"맞는 순간 나와 그 적 사이가 멀수록 피해 +"+p+" (거리 "+GNV.aR+"에서 가득 · 소환수·포대도 내 자리 기준 · 지속 피해 X)",
@@ -20872,7 +20872,7 @@ function render(){chkTitles();applyTiming();autoPot();aeqTick();drawPortrait();{
   {const lr=lowR(),lt="🗺 "+S.fl+"층"+(!S.rb&&S.fl>30?" 🔒":"")+(S.fl>=TOPF&&(S.best||0)>=TOPF?" · 정상":"")+(lr<1?" 📉 보상 ×"+lowP(lr):"")/* 📉 07 lowR */+(gmOk()&&gdqRc()?" "+gdqTx():"")/* 💎 다시 오른 층 07 gdqRc */;if($("locn").textContent!=lt)$("locn").textContent=lt}zHud();$("auto").className="round"+(auto?" on":"");$("boss").disabled=bossMode||dead>0;
   document.querySelectorAll(".slot[data-s]").forEach(e=>e.classList.toggle("act",+e.dataset.s==pType&&gnow()-pHit<700));$("potc").textContent=S.pot;
   const Q=[["메인","m","몬스터 처치",S.km,(S.qm+1)*15],["서브","s","보스 처치",S.bs,S.qs+1],["반복","r","장비 강화 시도",S.ea,5]];
-  if($("quest"))$("quest").innerHTML=Q.map(q=>'<div><span class="qt '+q[1]+'">['+q[0]+']</span> '+q[2]+' <b>('+q[3]+'/'+q[4]+')</b></div>').join("");renderSheet()}
+  if($("quest"))$("quest").innerHTML=Q.map(q=>'<div><span class="qt '+q[1]+'">['+q[0]+']</span> '+q[2]+' <b>('+q[3]+'/'+q[4]+')</b></div>').join("");/* 📜 render마다 창을 다시 그려도 스크롤 자리는 그대로 (사용자 12-10 "보석 상점 스크롤을 내려도 계속 위로 올라감" · 비웠다 채우는 동안 맨 위로 눌림) */{const s=$("sheet").querySelector(".sh"),y=s?s.scrollTop:0;renderSheet();if(s&&y&&s.scrollTop!=y)s.scrollTop=y}}
 document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openSheet(b.dataset.m));
 $("sx").onclick=closeSheet;$("sheet").onclick=e=>{if(e.target.id=="sheet")closeSheet()};
 $("potslot").onclick=()=>{if(S.pot>0&&S.hp<mhp()&&!dead){usePot();save();render()}};
