@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 🌐 홈 화면 앱 (12-10 아이폰·PC 설치): 꽉 찬 화면 · 상태줄 = 게임 위에 비침 (위 안전 여백은 main.css :root가 비움) · 아이콘 = app/make_icon.py --web · 매니페스트 = build.py --split -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="아비센드"><meta name="theme-color" content="#0b0806"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="art/app_icon180.730786c9.png">
 <script>/* 📱 안드로이드 앱(app/, WebView가 window.ArcadiaApp을 넣음)일 때만: 화면 확대 막기 + html.app (css 맨 끝 앱 칸) · 브라우저는 그대로 */if(window.ArcadiaApp){document.documentElement.classList.add("app");document.querySelector("meta[name=viewport]").setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover")}</script>
 <script>/* 🌑 켜는 동안 덮개 (12-10 · 사용자 "반디가 로딩 시키는 그런 연출?" → "밋밋하지" = 흐린 탑 바탕 + 빛 알갱이 + 반디가 타고 가는 막대 + 도움말): 큰 스크립트가 다 돌기 전에 빈 화면 틀(빈 위 칸·딜량 창·아래 메뉴)이 보이던 것을 가림
    덮개 = <nav id="bootcv"> (17p는 body 자식 중 MAIN·NAV를 셈에서 뺌 · 다 끝나면 통째로 지움) · 막대는 진짜 진행을 모름 (스크립트 전) → 90%까지 천천히 · 벗기기 = 맨 끝 따로 된 스크립트 (게임 스크립트가 오류로 멈춰도 돎) + 15초 뒤 한 번 더
@@ -104,7 +106,7 @@ main>.view{flex:none}
 </style>
 <style>
 :root{color-scheme:dark;--ln:#6e5430;--gold:#e5bf64;--tx:#eadfc6;--mut:#9a8a6a;--ok:#6fd49a;--bad:#e5604f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}/* 아이폰 가로에서 글자 자동 키움 끄기 (12-10 "로그 글씨는 개크고") */
 *{box-sizing:border-box}
 body{margin:0;background:#0b0806 radial-gradient(ellipse at top,#1f160e,#0b0806 70%);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.35;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -1935,6 +1937,8 @@ body.ls6 .l6s-s.lk em .psu-pv{background:repeating-linear-gradient(135deg,#120d0
 .l6s-s.lk em .psu-bar s{display:block;height:100%;background:#ffcf5a;text-decoration:none}
 .psu-ln{font-size:11px;line-height:1.3;color:#ffe08a;text-align:center;margin:3px 0 2px}
 #rbfx .psu-rbi{margin-top:14px;max-width:92vw;font-size:14px;font-weight:700;line-height:1.35;color:#ffe08a;text-shadow:0 0 8px #ffb02e,0 1px 2px #000}
+/* 📐 가로 경험치 줄 = 아이폰 안전 여백 안쪽 (12-10 둥근 모서리에 잘림 · 여백 없는 폰 = 그대로 0) */
+body.ls6 .view .expbar{bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
 
 </style>
 <style>
@@ -3587,6 +3591,9 @@ body.g10l #ls6eq .eqg.g10g>.epv canvas{width:130px;height:130px;max-width:none;a
 body.g10p #mid #eqp .g10s .dst.c2>div{font-size:max(10px,min(1em,5.68cqi))!important}
 .g10pv small{font-size:10.5px;color:#8f88ab}
 .g10ps{display:block}.g10tl{display:inline-block}
+/* 📏 세로 짧은 화면 (12-10 아이폰 홈 화면 앱): main 높이 = body (안전 여백을 html이 이미 뺌 → 100dvh면 아래가 메뉴 뒤로 숨음) · 아래 여백 = 메뉴 66 + 6 · 아래 줄은 인벤토리 3줄 높이 아래로 안 줄고, 모자라면 #mid가 굴림 (15n camBox가 전투 칸을 먼저 줄임) */
+body.lyP main{height:100%;padding-bottom:72px}
+body.lyP.g10p #mid.mid{grid-template-rows:max-content minmax(calc(143px + 30vw),1fr)!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 
 /* ===== 📱 가로 싸움 화면 ② 오른쪽 기둥 (2026-12-08 사용자 "오 추천 나쁘지 않은거같은데?" → "다음판에" · 시안 docs/UI/시안/2026-12-08_가로전투_자유.html · js/17s_ls_rail.js)
    가로 폰(body.ls6)만 = 세로·큰 화면은 한 픽셀도 안 바뀜 · 게임 동작·숫자 X, 자리와 모양만
@@ -3814,7 +3821,7 @@ function offRate(){const F=S.effF||{},f=S.fl||1,r=F[f],P=cp();let m=null;try{m=m
 function offlineReward(){const fm=n=>Math.floor(n).toLocaleString(),t0=window._offT;window._offT=null;if(!S||!S.cls||!t0)return;let dt=Date.now()-t0;if(dt<60000)return;const dt0=dt,cap=dt>OFFMAX;dt=Math.min(dt,OFFMAX);const R=offRate();if(!R||!(R.k>0))return;const min=dt/60000,kills=Math.floor(R.k*min),gold=Math.floor(R.g*min*(R.src=="측정"?1:lowR())),exp=Math.floor(R.x*min*(R.src=="측정"?1:lowR()))/* 📉 경험치도 (측정 = effRec가 이미 줄인 값) */;if(kills<1)return;S.offA=(S.offA||0)+dt/* 🌙 받은 방치 보상 시간 합 (상한 뒤 · 계정, 16 ptRow) */;
   const G=gemSum(),LR=lowR(),dm=(1+G.drop+opSum().dropF)*LR/* 📉 07 lowR */,lv0=S.lv,inv0=S.inv.length,g0=S.gold,_lg=log,_at=addText;log=()=>{};addText=()=>{};
   window._ptN=0;const nI=Math.round(kills*idr(.08)*dm),QR=gdqR(),nG=gmOk()?Math.round(kills*GDQ.n*dm*QR*gdqF()*fpM("g")):0/* 💎 07 GDQ */,nE=Math.round(kills*ELP*.5*LR),nP=Math.round(kills*POTD);let sh0=S.esh||0;
-  try{gain(exp);for(let i=0;i<nI;i++)dropIt(0);for(let i=0;i<nE;i++)dropIt(2);for(let i=0;i<nG;i++)dropGem(0);for(let i=0,n=gmOk()?Math.round(kills*(GDQ.s+ELP*.5*GDQ.se)*dm*QR*fpM("g"))/* 특수 = 정예 몫만 (nE와 같은 정예 수) */:0;i<n;i++)dropGem(1)}finally{log=_lg;addText=_at}
+  try{gain(exp);for(let i=0;i<nI;i++)dropIt(0);for(let i=0;i<nE;i++)dropIt(2);for(let i=0;i<nG;i++)dropGem(0);for(let i=0,n=gmOk()?Math.round(kills*(GDQ.s+ELP*.5*GDQ.se)*dm*QR*fpM("g"))/* 특수 = 보통 몹 s + 정예 몫 (nE와 같은 정예 수) · 살아 있는 07:9와 같은 곱 */:0;i<n;i++)dropGem(1)}finally{log=_lg;addText=_at}
   const sold=S.gold-g0,kept=S.inv.length-inv0,shd=(S.esh||0)-sh0;S.gold+=gold;S.tk=(S.tk||0)+kills;S.pot+=nP;S.etc=S.etc||{};S.etc[zone]=(S.etc[zone]||0)+Math.round(kills*.35);
   const h=Math.floor(dt/3600e3),mm=Math.floor(dt%3600e3/60000);save();render();
   popup("🌙 오프라인 보상","<div style='line-height:1.75'>"+(h?h+"시간 ":"")+mm+"분 동안 "+(S.fl||1)+"층에서 1배속으로 사냥했어요"+"<br>⚔ 처치 <b>"+fm(kills)+"</b><br>💰 골드 <b>+"+fm(gold)+"</b><br>✨ 경험치 <b>+"+fm(exp)+"</b>"+(S.lv>lv0?" <small>(Lv."+lv0+" → "+S.lv+")</small>":"")+(nI+nE?"<br>🎒 장비 <b>"+fm(nI+nE)+"</b>개"+(kept<nI+nE?" <small>(획득 "+fm(kept)+(shd>0?" · 나머지 자동 분해 ⚙️+"+fm(shd):"")+")</small>":""):"")+(nG?"<br>💎 보석 <b>"+fm(nG)+"</b>개":"")+(nP?"<br>🧪 물약 <b>"+fm(nP)+"</b>개":"")+(window._ptN?"<br>🎲 천장 <b>"+window._ptN+"</b>번! 전설 확정":"")+"<br>🌙 최대 "+Math.round(OFFMAX/3600e3)+"시간까지 쌓여요"+(cap?" <span style='color:var(--mut)'>(떠나 있던 "+Math.floor(dt0/3600e3)+"시간 중 "+Math.round(OFFMAX/3600e3)+"시간)</span>":"")+"<br><small>"+(R.src=="측정"?"이 층에서 최근 측정한 사냥 효율 기준":R.src=="변화"?"측정 이후 전투력이 크게 바뀌어 예상치 기준":"사냥 효율 측정 전이라 예상치 기준")+" · 층 이동·문지기 없이 현재 층에서 계산</small></div>",[["받기",closePop]]);log("🌙 오프라인 보상: 처치 "+fm(kills)+" · 골드 +"+fm(gold)+" · 경험치 +"+fm(exp),"o")}
@@ -4916,10 +4923,10 @@ function lowR(f,off){if(!S)return 1;if(off==null)off=S.climb===false&&!S.rt;if(!
 function lowP(r){return (r>=.095?Math.round(r*100):Math.max(.1,Math.round(r*1000)/10))+"%"}/* 화면 글 숫자 */
 function lowOk(r){return !(r<1)||Math.random()<r}/* 확정 드랍 = ×r 확률로 */
 /* 💎 보석 드랍 (2026-11-27 사용자 "추천대로", docs/기획/보석드랍_한장.html · 게시판 보석드랍/ · 숫자 임시): 굴림 숫자 한 곳 GDQ
-   일반 = 확률 × 층 곱 gdqF(f) (GDQ.fc 사이 직선: 600층까지 ×½ → 1000층↑ ×2 [임시] · 9z9c 12-09) · 곱이 1을 넘으면 개수 = gdqN (정수 확정 + 나머지 확률) · 줍는 보석은 모두 1등급 (15o gmRoll) · 특수 = 보스 확정 1 + 정예 .3 + 문지기 .25만 (보통 몹·새싹·방치 s=0)
+   일반 = 확률 × 층 곱 gdqF(f) (GDQ.fc 사이 직선: 600층까지 ×½ → 1000층↑ ×2 [임시] · 9z9c 12-09) · 곱이 1을 넘으면 개수 = gdqN (정수 확정 + 나머지 확률) · 줍는 보석은 모두 1등급 (15o gmRoll) · 특수 = 보스 확정 1 + 정예 .3 + 문지기 .25 + 보통 몹·새싹·방치 s (드물게 · 12-10)
    다시 오른 층 = 등반 ON + 이번 판이 아직 지난 환생 기록 S.abR(계정, 03 rbParts "다시 오름"과 같은 층) 아래 → 보석 ×GDQ.rc (확정 보석도 ×rc 확률) · 등반 OFF 사냥은 📉 lowR가 맡음 → 둘은 곱 (OFF면 rc 안 걸려 겹치지 않음)
    화면 = 16 층 글 꼬리 gdqTx() · 층 창 위 한 줄·줄마다 · 17c 💎 대장간 보석 칸 한 줄 */
-const GDQ={n:.12/*보통 몹·새싹·방치 일반*/,s:0/*보통 몹 특수*/,g:.7/*문지기 일반*/,sg:.25/*문지기 특수 (사용자 11-27 "문지기 나오게", 0이면 끔)*/,e:1/*정예 일반 확정*/,se:.3/*정예 특수*/,b:2/*보스 일반 확정*/,rc:.2,fc:[[600,.5],[1000,2]]/* [임시] 9z9c ① (옛 1000층 ×1) */};
+const GDQ={n:.12/*보통 몹·새싹·방치 일반*/,s:.002/*보통 몹 특수 (사용자 12-10 "일반몹이 주기도") [임시] 목표 = 보통 몹만으로 8~10분에 1개 · 500층 약 59마리/분 × 10분 × .002 ≈ 1.2 · 층 곱 gdqF 없음 = 초반 층도 처치 수만큼 · 방치 01 offlineReward도 같은 값*/,g:.7/*문지기 일반*/,sg:.25/*문지기 특수 (사용자 11-27 "문지기 나오게", 0이면 끔)*/,e:1/*정예 일반 확정*/,se:.3/*정예 특수*/,b:2/*보스 일반 확정*/,rc:.2,fc:[[600,.5],[1000,2]]/* [임시] 9z9c ① (옛 1000층 ×1) */};
 function gdqF(f){f=f||(S&&S.fl)||1;const C=GDQ.fc;if(f<=C[0][0])return C[0][1];for(let i=1;i<C.length;i++){const[a,A]=C[i-1],[b,B]=C[i];if(f<=b)return A+(B-A)*(f-a)/(b-a)}return C[C.length-1][1]}
 function gdqRc(f){if(!S||S.climb===false)return false;f=f||S.fl||1;const R=S.abR||0;return f<=R&&(S.best||0)<R}
 function gdqR(f){return gdqRc(f)?GDQ.rc:1}
@@ -9827,7 +9834,10 @@ function camLv(){return S&&S.camZ===2?2:1}/* 🔍 2단계 (사용자 2026-11-08 
    칸 높이 = 440 × 보통 배율, 단 화면 높이의 CAMHM(절반)까지 → 높이가 막히면 보통 = 판 높이를 칸에 맞춤 (폴드 안쪽·태블릿에서 아래 창 자리를 남김) */
 const CAMSN=.85,CAMHM=.5;
 function camSN0(vw){return Math.min(vw/520,Math.max(vw/W,CAMSN))}
-function camBox(vw){return Math.round(Math.min(H*camSN0(vw),innerHeight*CAMHM))}
+function camBox(vw){let h=Math.min(H*camSN0(vw),innerHeight*CAMHM);if(document.body.classList.contains("lyP")){const U=document.body.clientHeight||innerHeight;h=Math.min(h,Math.max(U-88-camPNd(vw),U*.3,vw*.58))}return Math.round(h)}
+/* 📏 세로 폰 짧은 화면 (12-10 아이폰 홈 화면 앱 "인벤토리 5칸으로 어캐 즐겨"): U = 안전 여백 뺀 높이(body) · 아래 칸(장비 판 + 인벤토리 3줄, gear10)이 들어가게 전투 칸을 줄임 · 바닥 = 높이 30%·폭 58% (더 짧으면 아래 칸이 굴림, main.css lyP #mid)
+   88 = main 위 6 + 칸 테 4 + 틈 6 + 아래 72 (메뉴 66) · camPNd = 장비 판 177 + 틈 6 + 인벤토리 머리·탭·돈·단추 + 3줄 (폭에 비례하는 칸) */
+function camPNd(vw){return 326+.3*vw}
 function camSN(vw,vh){const s=camSN0(vw);return H*s>vh+1?vh/H:s}
 /* 칸 폭 vw·높이 vh(css px) → 단계별 배율 s = css px / 전장 1칸 · 전체 = 판 전체가 칸에 들어가게 */
 function camS(vw,vh){const n=camSN(vw,vh);return camLv()==2?n*CAMS[2]:n}/* 보통 = camSN = 칸 높이에 판 높이를 맞춤 (위아래 빈 띠 없음) */
@@ -9872,7 +9882,10 @@ function dmRow(nm,k,lo,hi){const d=document.createElement("div"),v=k=="dmA"?Math
    상태바·버튼·로그 칸이 옆 구멍(가로)과 실제로 겹칠 때만 그 칸만 반대쪽으로 비킴 (왼쪽 끝 → 오른쪽, 오른쪽 끝 → 왼쪽) · 위 끝 구멍(세로)은 안 비킴 · 상태줄·구멍 띠 전체만큼 통째로 밀지 않음 · 브라우저·구멍 없는 폰 = 그대로
    큰 판(가로 메뉴 #mid·메뉴 줄)은 움직이지 않고 구멍 쪽 안쪽 여백만 */
 const CUTQ=[".view .hud",".view .trc",".view .olog",".view .act","#lsbtn"],CUTP=["#mid",".bnav"];
-function appCut(){let a;try{a=window.ArcadiaApp&&ArcadiaApp.cut?JSON.parse(ArcadiaApp.cut()||"[]"):null}catch(e){a=null}if(!a)return;const iw=innerWidth,G=3,hit=(c,r)=>c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G;
+/* 📐 구멍 칸 = 앱이 주는 칸, 없으면 (아이폰 홈 화면 앱·사파리, 12-10) 안전 여백 env(safe-area-inset-left/right)를 옆 띠로 · 위 3px부터 = 위 끝 구멍(세로)으로 안 읽힘 · 안전 여백 없는 브라우저 = null (그대로) */
+function envIn(){let e=envIn.e;if(!e||!e.isConnected){e=envIn.e=document.createElement("i");e.style.cssText="position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";document.body.append(e)}const c=getComputedStyle(e);return [parseFloat(c.paddingTop)||0,parseFloat(c.paddingRight)||0,parseFloat(c.paddingBottom)||0,parseFloat(c.paddingLeft)||0]}
+function cutRects(){try{if(window.ArcadiaApp&&ArcadiaApp.cut)return JSON.parse(ArcadiaApp.cut()||"[]")}catch(e){return null}const q=envIn(),iw=innerWidth,ih=innerHeight,a=[];if(q[3]>0)a.push([0,3,q[3],ih]);if(q[1]>0)a.push([iw-q[1],3,iw,ih]);return a.length?a:null}
+function appCut(){const a=cutRects();if(!a)return;const iw=innerWidth,G=3,hit=(c,r)=>c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G;
   for(const q of CUTQ){const e=document.querySelector(q);if(!e)continue;const o=e.style.translate;e.style.translate="";const r=e.getBoundingClientRect();let dx=0,dy=0;
     if(r.width)for(const c of a){if(!c||!hit(c,r))continue;if(c[1]<=2)continue;if(c[0]<=2)dx=Math.max(dx,c[2]+G-r.left);else if(c[2]>=iw-2)dx=Math.min(dx,c[0]-G-r.right)}/* 위 끝 구멍(세로)은 비키지 않음 = 상태바는 늘 브라우저와 같은 맨 위 (사용자 2026-11-08 "체력바 위치가 상단에 있어야") · 옆 구멍(가로)만 */
     const n=dx||dy?Math.round(dx)+"px "+Math.round(dy)+"px":"";e.style.translate=o===n?o:n}
@@ -9882,6 +9895,7 @@ function appCut(){let a;try{a=window.ArcadiaApp&&ArcadiaApp.cut?JSON.parse(Arcad
       const r={left:r0.left-tx,right:r0.right-tx,top:r0.top,bottom:r0.bottom},bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,p0=parseFloat(cs.paddingLeft)||0,p1=parseFloat(cs.paddingRight)||0;
       for(const c of a){if(!c||!hit(c,r))continue;if(c[0]<=r.left+2)pl=Math.max(pl,c[2]+4-(r.left+bl));else if(c[2]>=r.right-2)pr=Math.max(pr,(r.right-br)-(c[0]-4))}pl=pl>p0+.5?pl:0;pr=pr>p1+.5?pr:0}
     const L=pl?Math.round(pl)+"px":"",R=pr?Math.round(pr)+"px":"";if(o===L+"|"+R){if(o!=="|"){L&&st.setProperty("padding-left",L,"important");R&&st.setProperty("padding-right",R,"important")}continue}L?st.setProperty("padding-left",L,"important"):st.removeProperty("padding-left");R?st.setProperty("padding-right",R,"important"):st.removeProperty("padding-right")}}
+if(!(window.ArcadiaApp&&window.ArcadiaApp.cut)){addEventListener("resize",()=>setTimeout(appCut,150));setTimeout(appCut,300)}/* 브라우저: 안전 여백이 있을 때만 일함 (cutRects) */
 if(window.ArcadiaApp&&window.ArcadiaApp.cut){addEventListener("resize",()=>setTimeout(appCut,150));setInterval(appCut,3000);setTimeout(appCut,300);{const b=$("lsbtn");if(b)b.addEventListener("click",()=>setTimeout(appCut,260))}}
 
 /* ===== 💎 보석 정리 (2026-11-11, docs/기획/2026-11-10_보석_정리.md "✅ 사용자 결정", 숫자 전부 임시 → 💎 측정 단계에서 맞춤) =====
@@ -20797,8 +20811,12 @@ function tw5Row(k,g){const T=TRV.L[k],l=tr(k),nx=trNext(k),fr=trFree(),ic=T.n.sp
   const zb=l>0?trBack(k,l):0,z=document.createElement("button");z.type="button";z.className="btn tw5z";z.innerHTML=l>0?"0으로<small>+"+soFmt(zb)+"점</small>":"0으로";z.disabled=l<1;z.setAttribute("aria-label",nm+" 0으로 되돌리기 · "+soFmt(zb)+"점 돌려받기");z.onclick=()=>{window._tw5Z=window._tw5Z===k?0:k;renderSheet()};/* 한 줄 0으로 = 한 번 더 묻기 (아래 .tw5zq) */
   if(window._tw5Z===k&&l>0){const q=document.createElement("div");q.className="tw5zq";q.innerHTML="<span><b>"+ic+" "+nm+" <i>Lv."+soFmt(l)+" → 0</i></b><br>포인트 <b>"+soFmt(zb)+"</b> 돌려받아요 <i>(무료)</i></span>";q.append(mkBtn("아니요",false,()=>{window._tw5Z=0;renderSheet()}),mkBtn("0으로",false,()=>tw5Zero(k)));q.lastChild.classList.add("tw5zy");d.append(q)}
   const b=d.querySelector(".tw5b"),m=document.createElement("button");m.type="button";m.className="btn tw5m"+(k=="asp"&&ov?" tw5gl":"");m.dataset.k=k;const rf=l>0?trCost(k,l):0;m.innerHTML=l>0?"−<small>+"+soFmt(rf)+"점</small>":"−";m.disabled=l<1;m.setAttribute("aria-label",nm+" 1단계 내리기 · "+soFmt(rf)+"점 돌려받기 (꾹 누르면 10단계)");/* 9z93 7 = [−] 밑에 돌려받는 점수 (맨 위 단계 값 = trSell이 돌려주는 그대로) */m.onclick=e=>{if(e.detail===0)tw5Sell(k,1)};/* 손가락·마우스 = 아래 pointer 줄 (다시 그려도 안 놓침) */
-  const c=nx?nx.c:0,no=!nx||fr<c,p=mkBtn("+1",no,()=>{window._tw5Pop=k;window._tw5Z=0;trBuy(k,1)},"rb:tw5p:"+k);p.classList.add("tw5p");p.innerHTML=nx?"+1<small>"+soFmt(c)+"점</small>":"가득";
-  const a=mkBtn("전부",no,()=>{window._tw5Pop=k;window._tw5Z=0;trBuy(k,1e9)},"rb:tw5a:"+k);a.classList.add("tw5a");b.append(z,m,p,a);return d}
+  const c=nx?nx.c:0,no=!nx||fr<c,p=document.createElement("button");p.type="button";p.className="btn tw5p";p.dataset.k=k;p.disabled=no;p.style.webkitTouchCallout="none";p.style.userSelect=p.style.webkitUserSelect="none";p.innerHTML=nx?"+1<small>"+soFmt(c)+"점</small>":"가득";p.onclick=e=>{if(e.detail===0)tw5Add(k)};/* 손가락·마우스 = 아래 TW5P 줄 (뗄 때 1 · 꾹 0.38초 = 이어서 · 끌면 안 삼) */
+  const a=mkBtn("전부",no,()=>tw5All(k),"rb:tw5a:"+k);a.classList.add("tw5a");b.append(z,m,p,a);return d}
+function tw5Add(k){window._tw5Pop=k;window._tw5Z=0;return trBuy(k,1)}
+/* [전부] = 한 번 더 묻기 (12-10 친구 "드래그 하다가 잘못 눌렸는데 귀찮대") · 몇 단계·몇 점 = trBuy와 같은 셈 · 남은 점수가 모자라면 단추가 꺼져 있어 안 물음 */
+function tw5All(k){const T=TRV.L[k];if(!T)return;let f=trFree(),l=tr(k),m=0,u=0;const l0=l,f0=Math.floor(f);while(l<T.max){const c=trCost(k,l+1);if(f<c)break;f-=c;u+=c;l++;m++}if(!m)return;
+  popup("🌟 전부 넣기",T.n+"에 남은 포인트 <b>"+soFmt(f0)+"점</b>을 전부 넣을까요?<br><small style='color:var(--mut)'>Lv."+soFmt(l0)+" → Lv."+soFmt(l)+" · "+soFmt(u)+"점 사용"+(f>=1?" · "+soFmt(Math.floor(f))+"점 남음":"")+"</small>",[["취소",closePop],["확인",()=>{closePop();window._tw5Pop=k;window._tw5Z=0;trBuy(k,1e9)}]])}
 function tw5UI(sb){const fr=trFree(),us=trSpent();
   {const v=document.createElement("div");v.className="sotot tw5tot";v.innerHTML=soTotH();sb.append(v)}
   const p=document.createElement("div");p.className="tw5pst";p.innerHTML="<div class='tw5pn'>남은 포인트 <b>"+soFmt(fr)+"</b><br><span>쓴 포인트 <b>"+soFmt(us)+"</b></span></div><div class='tw5jp'>"+TW5.map(s=>"<button type='button' data-s='"+s[0]+"'"+(s[4]?"":" class='lk'")+">"+s[1]+"</button>").join("")+"</div>";sb.append(p);
@@ -20817,10 +20835,20 @@ function tw5Spy(f){const p=document.querySelector("#sbody .tw5pst");if(!p||!p.of
 function tw5Go(s){const h=$("tw5s-"+s),p=document.querySelector("#sbody .tw5pst");if(!h||!p||!p.offsetHeight)return;tw5On(s);const c=tw5Sc(h);if(!c)return;const s0=c.scrollTop;
   for(let i=0;i<3;i++){const d=h.getBoundingClientRect().top-p.getBoundingClientRect().bottom;if(Math.abs(d)<1)break;c.scrollTop+=d}const s1=c.scrollTop;c.scrollTop=s0;clearTimeout(TW5J.t);TW5J.t=setTimeout(()=>{TW5J.t=0;if(sheetName=="rb")tw5Spy(1)},900);c.scrollTo({top:s1,behavior:"smooth"})}/* 칸 머리가 띠 바로 아래 */
 addEventListener("pointerdown",e=>{const b=e.target&&e.target.closest?e.target.closest("#sbody .tw5m"):null;if(!b||b.disabled||e.button>0)return;clearTimeout(TW5M.t);const k=b.dataset.k;TW5M.k=k;TW5M.f=0;TW5M.x=e.clientX;TW5M.y=e.clientY;TW5M.t=setTimeout(()=>{if(TW5M.k!==k)return;TW5M.f=1;tw5Sell(k,10)},450)},true);
-addEventListener("pointermove",e=>{if(TW5M.k&&!TW5M.f&&Math.abs(e.clientX-TW5M.x)+Math.abs(e.clientY-TW5M.y)>14){clearTimeout(TW5M.t);TW5M.k=null}},true);
+addEventListener("pointermove",e=>{if(TW5M.k&&!TW5M.f&&Math.abs(e.clientX-TW5M.x)+Math.abs(e.clientY-TW5M.y)>10){clearTimeout(TW5M.t);TW5M.k=null}},true);
 addEventListener("pointerup",()=>{const k=TW5M.k;if(!k)return;clearTimeout(TW5M.t);TW5M.k=null;if(!TW5M.f)tw5Sell(k,1)},true);
 addEventListener("pointercancel",()=>{clearTimeout(TW5M.t);TW5M.k=null},true);
-addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest("#sbody .tw5m"))e.preventDefault()},true);
+addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest(".tw5r .tw5m,.tw5r .tw5p"))e.preventDefault()},true);
+/* ✋ 특성 줄 끌기 막기 (12-10 친구 "드래그 하다가 잘못 눌렸는데"): 누른 뒤 10px 넘게 움직였거나 창이 굴렀으면 특성 단추(+1·−·0으로·전부·묻는 칸)가 안 눌림 · [+1] = 뗄 때 1 · 꾹 0.38초부터 이어서 (예전 holdBind 빠르기 그대로) */
+const TW5P={k:null,x:0,y:0,t:0,h:0},TW5D={on:0,mv:0,x:0,y:0};
+function tw5PStop(){clearTimeout(TW5P.t);TW5P.k=null;TW5P.h=0}
+addEventListener("pointerdown",e=>{if(e.button>0)return;TW5D.on=1;TW5D.mv=0;TW5D.x=e.clientX;TW5D.y=e.clientY;tw5PStop();const b=e.target&&e.target.closest?e.target.closest(".tw5r .tw5p"):null;if(!b||b.disabled)return;const k=b.dataset.k,st=performance.now();TW5P.k=k;TW5P.x=e.clientX;TW5P.y=e.clientY;
+  TW5P.t=setTimeout(function rep(){if(TW5P.k!==k)return;TW5P.h=1;if(!tw5Add(k)){tw5PStop();return}const el=performance.now()-st;if(el>12000){tw5PStop();return}TW5P.t=setTimeout(rep,el>2500?25:el>1200?50:90)},380)},true);
+addEventListener("pointermove",e=>{if(!TW5D.on||Math.hypot(e.clientX-TW5D.x,e.clientY-TW5D.y)<=10)return;TW5D.mv=1;if(TW5P.k&&!TW5P.h)tw5PStop()},true);
+addEventListener("scroll",()=>{if(!TW5D.on)return;TW5D.mv=1;if(TW5P.k&&!TW5P.h)tw5PStop();if(TW5M.k&&!TW5M.f){clearTimeout(TW5M.t);TW5M.k=null}},true);
+addEventListener("pointerup",()=>{const k=TW5P.k;if(k&&!TW5P.h&&!TW5D.mv)tw5Add(k);tw5PStop();TW5D.on=0},true);
+addEventListener("pointercancel",()=>{tw5PStop();if(TW5D.on)TW5D.mv=1;TW5D.on=0},true);
+addEventListener("click",e=>{if(TW5D.mv&&e.detail>0&&e.target&&e.target.closest&&e.target.closest(".tw5r button")){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest?e.target.closest("#sbody .tw5jp button"):null;if(b)tw5Go(b.dataset.s)},true);
 document.addEventListener("scroll",()=>{if(sheetName=="rb"&&!TW5J.t)tw5Spy()},{capture:true,passive:true});
 function soFill(r){const T=soT(),R=soR(),pv=window._soPv&&performance.now()-window._soPv.t<1500?window._soPv.p:null,z=!SOB.some(b=>R[b[0]]),st=r.querySelectorAll(".sostk i"),sl=r.querySelectorAll(".sostl b"),rw=r.querySelectorAll(".sobr");
@@ -20858,7 +20886,7 @@ function renderSheet(){if(!sheetName)return;if(sheetName=="rb"&&(window._soDrag|
   /* 🏪 상점 (2026-11-04 A안, 시안 docs/UI/시안/2026-11-04_상점_개선.html): 맨 위 지갑 줄(4가지 재료) + 탭 3개(물약·보석 교환·장비 제작 · 🎰 뽑기 탭은 12-09 없앰), 동작은 예전과 같음 (buyPot·exch·craftAsk·openSheet) */
   if(sheetName=="shop")shopView($("sbody"));
   if(sheetName=="zone"){
-    zSheetTop();/* 환생 직후 (이번 판 최고 0) = 지금 층부터 (예전 "1층"만 떠서 1층으로 갈 수 있었음, 2026-11-25) */const top=Math.min(TOPF,Math.max(1,(S.best||0)+1,S.fl||1)),zr=i=>i==S.fl?lowR():lowR(i,i<(S.best||0)+1||S.climb===false)/* 📉 그 층으로 가면 (등반 OFF로 바뀜) */;{let a=0;for(let i=top;i>=Math.max(1,top-40);i--)if(zr(i)<1){a=1;break}if(a)rbRow("<span><small>📉 내 최고 층보다 많이 아래에서 사냥하면 골드·드랍·경험치가 줄어요 · 등반 ON이면 그대로</small></span>")}if(gdqRc((S.best||0)+1))rbRow("<span><small>"+(gmOk()?gdqTx()+" ":"")+"지난 환생 기록 "+S.abR+"층까지 다시 오르는 동안 "+(gmOk()?"보석 "+gdqTx().slice(2)+" · ":"")+"보스 첫 처치 영웅 장비 확정 → "+Math.round(GDQ.rc*100)+"%"+(gmOk()?" · 특수 보석은 보스·정예·문지기에서":"")+"</small></span>");/* 👑 07 gdqBd도 같은 층 *//* 💎 07 gdqRc */for(let i=top;i>=Math.max(1,top-40);i--){const r=zr(i);srow((i%10==0?"👑 ":"")+i+"층"+(i==S.fl?" (현재)":""),zLn(i)+(i<=(S.best||0)?" · 클리어":" · 도전")+(i>=TOPF?" · 🏔️ 여기가 끝이에요":"")+(i%10==0?zGb(i)?" · 👑 구역 주인":" · 보스":"")+(r<1?" · 📉 보상 "+lowP(r):"")+(gmOk()&&(i==S.fl?gdqRc():i>(S.best||0)&&gdqRc(i))?" · "+gdqTx():""),i==S.fl?"현재":"이동",i==S.fl,()=>{if(S.rt){S.rt=null;log("🛡️ 원하는 층으로 이동해서 재정비를 멈췄어요","o")}if(i<(S.best||0)+1&&S.climb!==false){S.climb=false;log("🧗 원하는 층으로 이동해서 자동 등반을 OFF 했어요","o")}setFloor(i);closeSheet()})}}
+    zSheetTop();/* 환생 직후 (이번 판 최고 0) = 지금 층부터 (예전 "1층"만 떠서 1층으로 갈 수 있었음, 2026-11-25) */const top=Math.min(TOPF,Math.max(1,(S.best||0)+1,S.fl||1)),zr=i=>i==S.fl?lowR():lowR(i,i<(S.best||0)+1||S.climb===false)/* 📉 그 층으로 가면 (등반 OFF로 바뀜) */;{let a=0;for(let i=top;i>=Math.max(1,top-40);i--)if(zr(i)<1){a=1;break}if(a)rbRow("<span><small>📉 내 최고 층보다 많이 아래에서 사냥하면 골드·드랍·경험치가 줄어요 · 등반 ON이면 그대로</small></span>")}if(gdqRc((S.best||0)+1))rbRow("<span><small>"+(gmOk()?gdqTx()+" ":"")+"지난 환생 기록 "+S.abR+"층까지 다시 오르는 동안 "+(gmOk()?"보석 "+gdqTx().slice(2)+" · ":"")+"보스 첫 처치 영웅 장비 확정 → "+Math.round(GDQ.rc*100)+"%"+(gmOk()?" · 특수 보석은 보스·정예·문지기·보통 몹 (드물게)에서":"")+"</small></span>");/* 👑 07 gdqBd도 같은 층 *//* 💎 07 gdqRc */for(let i=top;i>=Math.max(1,top-40);i--){const r=zr(i);srow((i%10==0?"👑 ":"")+i+"층"+(i==S.fl?" (현재)":""),zLn(i)+(i<=(S.best||0)?" · 클리어":" · 도전")+(i>=TOPF?" · 🏔️ 여기가 끝이에요":"")+(i%10==0?zGb(i)?" · 👑 구역 주인":" · 보스":"")+(r<1?" · 📉 보상 "+lowP(r):"")+(gmOk()&&(i==S.fl?gdqRc():i>(S.best||0)&&gdqRc(i))?" · "+gdqTx():""),i==S.fl?"현재":"이동",i==S.fl,()=>{if(S.rt){S.rt=null;log("🛡️ 원하는 층으로 이동해서 재정비를 멈췄어요","o")}if(i<(S.best||0)+1&&S.climb!==false){S.climb=false;log("🧗 원하는 층으로 이동해서 자동 등반을 OFF 했어요","o")}setFloor(i);closeSheet()})}}
   if(sheetName=="sk"){const L=spLeft();rbRow("<span>"+CL().ic+" "+CL().n+" 스킬<br><small>레벨업마다 SP 1 · 환생하면 SP를 돌려받아요</small></span><span style='text-align:right;font-size:12px'>남은 SP<br><b style='color:var(--gold);font-size:20px'>"+L+"</b></span>");
     SKL().forEach(D=>{const lv=skl(D.id),mx=lv>=10,auOn=!(S.ska&&S.ska[D.id]===false);srow(D.ic+" "+D.n+" <b style='color:var(--gold)'>Lv."+lv+"</b><small> / 10</small>",(D.t=="a"?"액티브 · MP "+D.mp+" · 쿨 "+D.cd/1000+"초":"패시브 (자동 적용)")+"<br>"+(lv?"현재: "+D.d(lv):"<span style='color:#888'>미습득</span>")+(mx?"":"<br><span style='color:#9fd0ff'>다음: "+D.d(lv+1)+"</span>"),mx?"MAX":"+1",mx||L<1,()=>learn(D.id),D.t=="a"&&lv?[auOn?"자동 ON":"자동 OFF",()=>{S.ska=S.ska||{};S.ska[D.id]=auOn?false:true;save();render()}]:null)});
     srow("🔁 스킬 초기화","찍은 SP를 모두 돌려받아요 (무료)","초기화",spUsed()<1,()=>{S.skl[S.cls||"knight"]={};S.hp=Math.min(S.hp,mhp());S.mp=Math.min(S.mp,mmp());log("🔁 스킬 초기화","o");save();render()})}
@@ -20968,7 +20996,7 @@ const FCAPS=[30,60,120];function fpsCap(){const v=S&&S.fpsCap;return FCAPS.inclu
 /* ===== 🎁 보스 상자 · 🃏 강화 카드 · 🎡 환생 룰렛 (12-07 사용자 OK "2. 보스 상자 + 강화 카드 → 좋아요" · "3. 환생 룰렛 → 좋아요" · 기획 = docs/기획/2026-12-07_이번환생한장_강화카드_룰렛.md · 글표 = 2026-12-07_강화카드_글표.md · 숫자 임시)
    ① 상자 = 07 killMon 보스 장비 한 줄 (dropIt)을 kxDrop으로: 같은 dropIt을 그대로 부르고 (확률·천장·등급 그대로) 가방에 넣는 대신 상자에 담음 → 상자 칸 (#kxtr) 눌러 열면 그때 giveItem (자동 분해·가방 가득 = 지금 규칙 그대로)
    ② 카드 = 장비 줄 (OPD)과 같은 줄을 한 단 (= 그 줄 기본 b) 올림 · 13 opSum 장비 고리 안 한 줄 (kxOp) = 장비 상한 OGC·전체 상한 OCAP를 그대로 지남 · 회색 줄 (opSkOff)이면 값 0
-      상자가 떨어질 때 3장 (스킬 쪽 2 + 바탕 1) 정해 저장 · 같은 카드 KXST단까지 · 한 판 KXN장 (룰렛 "카드 한 장 더" = +1) · 게임이 대신 고르지 않음 · 안 고른 카드는 환생 앞에 고름
+      상자가 떨어질 때 3장 (스킬 쪽 2 + 바탕 1) 정해 저장 · 같은 카드 KXST단까지 · 한 판 KXN장 (룰렛 "카드 한 장 더" = +1) · 게임이 대신 고르지 않음 · 안 고른 카드는 환생하면 사라짐 (12-10)
    ③ 룰렛 = 03 doRebirth에서 여섯 칸 중 셋을 정해 저장 (새로고침해도 같음) → 환생 연출 뒤 원판 2초 (건너뛰기) → 1개 고르기 · 다음 환생에 지움
    저장 = 캐릭터 칸 S.bx {ch 안 연 상자 · pd 안 고른 카드 묶음 · cd 고른 카드 단 · cl 고른 차례 · n 고른 장 수 · rl 룰렛 · gb 좋은 첫 상자 씀 · qs 빠른 출발 씀} · 옛 저장 = 없으면 빈 값
    이름 = 접두어 kx·KX (src/js · trial · 다른 손 가지 0) · 소리 없음 · 피해 숫자는 안 건드림 */
@@ -21030,8 +21058,8 @@ function kxTake(i,k){const B=kxB(),o=B.pd[i];if(!o||!o.c.includes(k))return fals
 function kxReroll(i){const B=kxB(),o=B.pd[i];if(!o||o.rr||kxRl()!="rr")return;o.c=kxRoll();o.rr=1;kxChg();try{save()}catch(e){}}
 /* ---- 환생 (03 doRebirth가 부름): 카드·룰렛 지움 + 새 룰렛 셋 정함 (저장 = 새로고침해도 같음) ---- */
 function kxRb(){const B=kxB();B.cd={};B.cl=[];B.n=0;B.gb=0;B.qs=0;B.pd=[];for(const c of B.ch)c.c=null;const I=[0,1,2,3,4,5],on=[];while(on.length<3)on.push(I.splice(Math.floor(Math.random()*I.length),1)[0]);on.sort((a,b)=>a-b);B.rl={on,p:-1};KX.rs=0;kxChg()}
-function kxRbLine(){const B=S&&S.bx;if(!B)return "";const n=B.n||0,r=kxRl(),p=kxOut();return (n||r?"<br><b style='color:#6ff0d6'>🃏 카드 "+n+"장"+(r?"과 룰렛 효과가":"이")+" 사라져요</b>":"")+(p?"<br><b style='color:#ff8a7a'>안 고른 상자 카드 "+p+" · 먼저 골라요</b>":"")}
-{const _f=rebirthFx;rebirthFx=function(){if(S&&kxOut()>0){closePop();try{closeSheet()}catch(e){}try{gToastNow("🃏 안 고른 카드가 있어요","환생 전에 먼저 골라요")}catch(e){}kxGo();return}return _f.apply(this,arguments)}}
+function kxRbLine(){const B=S&&S.bx;if(!B)return "";const n=B.n||0,r=kxRl(),p=kxOut();return (n||r?"<br><b style='color:#6ff0d6'>🃏 카드 "+n+"장"+(r?"과 룰렛 효과가":"이")+" 사라져요</b>":"")+(p?"<br><b style='color:#ff8a7a'>안 고른 상자 카드 "+p+"도 사라져요</b>":"")}
+/* 안 고른 카드가 있어도 환생은 그대로 (사용자 12-10 "카드 안고르고 환생 누르면 카드 누르라고 뜸. 이건 버그다" → 고르라는 말 없이 환생 · 안 고른 카드는 kxRb가 지움) */
 function kxGo(){const B=kxB();if(B.pd.length)kxShow({i:0});else if(B.ch.length)kxOpenUI()}
 /* ---- 화면 ---- */
 function kxEl(id,cls,par){let e=document.getElementById(id);if(!e){e=document.createElement("div");e.id=id;if(cls)e.className=cls;(par||document.body).append(e)}return e}
@@ -21204,7 +21232,7 @@ function ls6R(){if(!ls6On())return;const r=$("ls6r");if(!r)return;const d=$("dps
   r.querySelector(".ls6-dps b").textContent=dv+(fv?" · "+fv:"");r.querySelector(".ls6-set i").textContent=tv;const sp=r.querySelector(".ls6-spm");sp.hidden=!nv;sp.querySelector("b").textContent=nv;
   r.classList.remove("nr");if(r.scrollWidth>r.clientWidth+1)r.classList.add("nr")}
 /* 📐 카메라 구멍 (앱만, 15n appCut과 같은 방식: 실제로 겹치는 칸만): 왼쪽 아래(등반 칸·로그) = --l6cl, 오른쪽 위(☰·등반/배속/층) = --l6cr, 오른쪽 아래(DPS 칸) = --l6cb 만큼 안쪽으로 줄임 · ☰ 판은 appCut 안쪽 여백(CUTP) */
-function ls6Cut(){const st=document.body.style,V=["--l6cl","--l6cr","--l6cb"];let a=null;try{a=ls6On()&&window.ArcadiaApp&&ArcadiaApp.cut?JSON.parse(ArcadiaApp.cut()||"[]"):null}catch(e){a=null}
+function ls6Cut(){const st=document.body.style,V=["--l6cl","--l6cr","--l6cb"];let a=null;try{a=ls6On()?cutRects():null}catch(e){a=null}
   if(!a){V.forEach(k=>{if(st.getPropertyValue(k))st.removeProperty(k)});return}const o=V.map(k=>st.getPropertyValue(k)).join("|");V.forEach(k=>st.removeProperty(k));
   const iw=innerWidth,G=3,hit=(c,r)=>r.width&&c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G,R=q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect():{width:0}};
   const need=(qs,left)=>{let n=0;for(const q of qs){const r=R(q);for(const c of a){if(!c||!hit(c,r))continue;if(left&&c[0]<=2)n=Math.max(n,c[2]+G-r.left);else if(!left&&c[2]>=iw-2)n=Math.max(n,r.right-(c[0]-G))}}return Math.round(n)};
@@ -21227,7 +21255,7 @@ function ls6RotC(on,co){if(on!=ls6On()||!S||!S.cls)return;if(on){if(ls6ClsPop())
 function ls6Rot(on,sel){if(on!=ls6On())return;if(on){if(typeof sheetName!="undefined"&&sheetName=="ps")closeSheet();ls6Sk(1)}else if(!sheetName)openSheet("ps");else return;if(sel&&psGet(sel)){window._skSel=sel;renderSheet();if(on)ls6SkR(1)}}
 {const _sw=setWorld;setWorld=function(){const r=_sw.apply(this,arguments);try{ls6Sync()}catch(e){console.error(e)}return r}}
 try{CUTP.push("#ls6mn")}catch(e){}
-setTimeout(ls6Sync,0);setInterval(()=>{if(ls6On()){ls6R();ls6On1()}ls6MnBd()},250);if(window.ArcadiaApp&&window.ArcadiaApp.cut){setInterval(ls6Cut,3000);addEventListener("resize",()=>setTimeout(ls6Cut,170))}
+setTimeout(ls6Sync,0);setInterval(()=>{if(ls6On()){ls6R();ls6On1()}ls6MnBd()},250);if(window.ArcadiaApp&&window.ArcadiaApp.cut){setInterval(ls6Cut,3000);addEventListener("resize",()=>setTimeout(ls6Cut,170))}else{addEventListener("resize",()=>setTimeout(ls6Cut,170));setTimeout(ls6Cut,400)}/* 브라우저 = 안전 여백(아이폰)이 있을 때만 일함 (15n cutRects) */
 /* ===== P3 📜 스킬 판 + 실시간 줄 + 🌳 넓은 지도 (사용자 "스킬을 바꿀 때마다 바뀌는 게 실시간으로 보이는 게 핵심") =====
    가로 폰에선 스킬 메뉴(openSheet "ps")가 창 대신 오른쪽 판 #ls6sk (전투 안 어둡게) · 판 = 실시간 줄 + 장착 10칸(그림+번호) + 스킬 고르기(13 skBr: 판정 탭 + ▦ 칸/🗺️ 지도, 2026-11-11) · 머리줄 [▦|🗺️] · 지도 [넓게] = 🗺️ 넓은 지도 #ls6fm
    넣기·빼기·바꾸기·칸 고르기 = 세로 스킬 창과 같은 함수 (13 skSlotTap·skSelBtns·skNdTap·psEquip·skUnequip·skClearAll · 15h elPick · 15f btPick) → 규칙 그대로
@@ -21598,7 +21626,7 @@ function fgCr(){if(geNew()&&FG.cg>4)FG.cg=4;const g=FG.cg||3,c=EPR[g],h=S.esh||0
 function fgGm(){if(!gmOk())return '<div class="fg-lk"><b>🔒 '+GMLT+'</b><span>지금 환생 '+((S&&S.rb)||0)+' · 스킬 10칸이 다 열리면 보석도 열려요</span><small>여기에 생겨요: 💎 합성 · 💠 분해 · 자동 분해 · ⚙️ 자동 합성</small></div>';
   const P=fusePlan(),ks=gemKeys(),sh=S.shard||0;FG.ds=new Set([...FG.ds].filter(k=>S.gems[k]>0));let cnt=0,tot=0;for(const k of FG.ds){cnt+=S.gems[k];tot+=S.gems[k]*gmShard(...gkSplit(k))}
   const row=k=>{const[gk,gg]=gkSplit(k),n=S.gems[k],N=fusN(gg),c=FUSC[gg],ok=gg<5&&n>=N&&sh>=c;return '<div class="fg-r fg-gr"><span class="fg-ic">'+GEM[gk].ic+'<sub>'+gg+'</sub></span><div class="fg-m"><div class="fg-a"><em class="fg-n">'+gemName(gk,gg)+' ×'+n+'</em></div><div class="fg-b"><span>'+(gg>=5?'최고 등급':n<N?N+'개가 있어야 해요 ('+(N-n)+'개 더)':sh<c?'💠 파편이 모자라요 (💠 '+c+')':N+'개 + 💠 '+c+' → 한 단계 위')+'</span></div></div>'+(gg<5?'<button type="button" class="btn fg-go" data-fgm="f1" data-k="'+k+'"'+(ok?'':' disabled')+'>합성<small>💠 '+c+'</small></button>':'')+'</div>'};
-  return '<div class="fg-msg">💎 줍는 보석은 모두 1등급 · 높은 등급은 합성으로 · 높은 층일수록 많이 · 다시 오른 층 '+gdqTx().slice(2)+' · 특수 = 보스·정예·문지기</div>'+'<div class="fg-top"><span class="fg-gd">💠 <b class="fg-shd">'+hudN(sh)+'</b> <small>보석 파편</small></span><button type="button" class="btn fg-all" data-fgm="fa"'+(P.n?'':' disabled')+'>💎 일괄 합성 · '+P.n+'번</button></div>'+(P.lack&&P.n?'<div class="fg-msg bad">💠 파편이 모자라 일부만 합성해요</div>':'')+
+  return '<div class="fg-msg">💎 줍는 보석은 모두 1등급 · 높은 등급은 합성으로 · 높은 층일수록 많이 · 다시 오른 층 '+gdqTx().slice(2)+' · 특수 = 보스·정예·문지기·보통 몹 (드물게)</div>'+'<div class="fg-top"><span class="fg-gd">💠 <b class="fg-shd">'+hudN(sh)+'</b> <small>보석 파편</small></span><button type="button" class="btn fg-all" data-fgm="fa"'+(P.n?'':' disabled')+'>💎 일괄 합성 · '+P.n+'번</button></div>'+(P.lack&&P.n?'<div class="fg-msg bad">💠 파편이 모자라 일부만 합성해요</div>':'')+
    '<div class="fg-sec">💎 합성 <small>같은 보석 '+FUSTX+' + 💠 → 한 단계 위 1개</small></div>'+(ks.length?'<div class="fg-l">'+ks.map(row).join("")+'</div>':'<div class="fg-msg">가진 보석이 없어요</div>')+
    '<div class="fg-sw"><span>⚙️ 자동 합성 <small>얻는 즉시 · 설정 줄과 같은 스위치</small></span><button type="button" data-fgm="afu" class="'+(S.afu?"on":"")+'">'+(S.afu?"켜짐":"꺼짐")+'</button></div>'+
    '<div class="fg-sec">💠 분해 <small>고른 보석은 전부 💠 파편으로</small></div>'+(ks.length?'<div class="fg-dc">'+ks.map(k=>{const[gk,gg]=gkSplit(k);return '<button type="button" data-fgm="ds" data-k="'+k+'" class="'+(FG.ds.has(k)?"on":"")+'">'+GEM[gk].ic+' '+gemName(gk,gg)+' <b>×'+S.gems[k]+'</b></button>'}).join("")+'</div><div class="fg-dc"><button type="button" data-fgm="dq" data-q="all">전체 선택</button><button type="button" data-fgm="dq" data-q="g1">1등급만</button><button type="button" data-fgm="dq" data-q="none">선택 해제</button></div>'+
