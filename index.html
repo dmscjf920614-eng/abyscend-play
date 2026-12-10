@@ -6090,8 +6090,14 @@ function psuNext(){if(!S)return null;const o=psOpenR();if(o>=PSLOTS)return null;
 /* 열기 시작 (스킬 창 잠긴 칸 · 다른 줄도 이것만 부름) */
 function psuGo(){if(!psuCan())return false;const o=psOpenR(),k=o-4,u=psuS();u.d=psuDt(k);u.g=0;u.l=PSUV.l=Date.now();log("⏳ 스킬 "+(o+1)+"칸 여는 중 · "+psuDl(k)+" (앱을 꺼도 흘러요 · 배속이면 그만큼 빨리)","o");
   try{gToast("⏳ 스킬 "+(o+1)+"칸 여는 중","남은 "+psuDl(k)+" · 앱을 꺼도 흘러요")}catch(e){}save();psuRf();return true}
-/* 광고 걸이 = 자리만 (안 보임): 남은 시간 반으로 · 부르는 곳 없음 */
-function psuAd(){const u=S&&S.psu;if(!u||!(u.d>0))return false;psuTk();if(!(u.d>0))return true;u.g=(u.g||0)+(u.d-(u.g||0))/2;psuTk();save();return true}
+/* 단축 한 번 = PSUCUT ms (광고·시험용 같은 값 한 곳) · psuCt = 셈 한 곳 (시계 한 칸 → 남은 시간에서 뺌 → 다 차면 psuTk가 칸을 엶) */
+const PSUCUT=30*60000;
+function psuCt(){const u=S&&S.psu;if(!u||!(u.d>0))return false;psuTk();if(!(u.d>0))return true;u.g=Math.min(u.d,(u.g||0)+PSUCUT);psuTk();save();return true}
+/* 광고 = 30분 단축 (사용자 12-10 "출시때는 광고 자리가 될 자리지 ㅎㅎ" → "30분으로 해줘") · 아직 부르는 곳 없음 (안 보임 · 넣을 때 다시 여쭘) */
+function psuAd(){return psuCt()}
+/* 시험용 30분 단축 (사용자 12-10 "광고 제거? 버튼 처럼 스킬 시간 단축 버튼좀 만들어줘. 테스트할때만 쓰게 ㅎㅎ 한번 누르면 30분 단축 되게") · 여는 중 창 [닫기] 옆 단추 하나 · PSUDBG [시험용 · 출시 전 0] */
+const PSUDBG=1;
+function psuFf(){const u=S&&S.psu;if(!PSUDBG||!u||!(u.d>0))return false;psuTk();if(!(u.d>0))return true;log("⏩ 시험용 30분 단축","o");psuCt();psuWR();return true}
 function psuRf(){try{psuWR()}catch(e){}try{render()}catch(e){}try{if(typeof sheetName!="undefined"&&sheetName=="ps"&&!$("sheet").hidden)renderSheet()}catch(e){}try{if(typeof ls6SkR=="function")ls6SkR()}catch(e){}}
 /* [임시] 배속이면 여는 시간도 그만큼 빨리 (사용자 12-09 "플레이 시간 체크를 하는데 도움이 될거라서 지금은 같이 흐르게" · 배속은 출시 전 없앨 예정 = 그때 PSUSP 0) · 화면에 = 칸 창 "배속이면 그만큼 빨리 흘러요" · 스킬 창 줄 · 시작 기록
    곱하는 때 = 이 화면이 앞 칸을 직접 셌고 (PSUV.l = u.l) · 앱이 보이는 동안 (PSUV.h 0) · 한 칸 ≤ PSUG ms 일 때만 · 그 밖 (앱 꺼짐 · 숨김 · 새로고침 뒤 첫 칸 · 옛 저장) = 1배 그대로 */
@@ -6122,9 +6128,9 @@ function psuWX(){const e=$("psuw");if(e){e.hidden=true;e.innerHTML=""}PSUW.i=-1}
 function psuWR(){const e=$("psuw");if(!e||e.hidden||!S)return;const i=PSUW.i,q=psuSlot(i),no=i+1;if(q.st=="open"){psuWX();return}
   let h='<div class="psuw-b" role="dialog" aria-label="'+no+'번째 스킬 칸"><b class="psuw-h">'+(q.st=="run"?"⏳ ":"🔓 ")+no+'번째 칸'+(q.st=="ready"?" 열기":q.st=="run"?" 여는 중":" · 잠김")+'</b>';
   if(q.st=="ready")h+='<p class="psuw-t"><b>'+psuDl(q.k)+'</b> 걸려요</p><p>앱을 꺼도 시간이 가요 · 한 번에 한 칸</p><p>배속이면 그만큼 빨리 흘러요</p><div class="psuw-bt"><button type="button" class="psuw-x">나중에</button><button type="button" class="psuw-go">열기 시작</button></div>';
-  else if(q.st=="run")h+='<p class="psuw-t"><span class="psu-t">'+psuFt(q.left)+'</span><i class="psu-bar"><s style="width:'+(q.dur?Math.min(100,(1-q.left/q.dur)*100):0).toFixed(1)+'%"></s></i>남음</p><p>앱을 꺼도 시간이 가요</p><p>배속이면 그만큼 빨리 흘러요</p><div class="psuw-bt"><button type="button" class="psuw-x">닫기</button></div>';
+  else if(q.st=="run")h+='<p class="psuw-t"><span class="psu-t">'+psuFt(q.left)+'</span><i class="psu-bar"><s style="width:'+(q.dur?Math.min(100,(1-q.left/q.dur)*100):0).toFixed(1)+'%"></s></i>남음</p><p>앱을 꺼도 시간이 가요</p><p>배속이면 그만큼 빨리 흘러요</p><div class="psuw-bt"><button type="button" class="psuw-x">닫기</button>'+(PSUDBG?'<button type="button" class="psuw-ff">⏩ 30분 단축 (시험용)</button>':'')+'</div>';
   else h+='<p class="psuw-t">'+psLkTx(i)+'</p><div class="psuw-bt"><button type="button" class="psuw-x">닫기</button></div>';
-  e.innerHTML=h+'</div>';const g=e.querySelector(".psuw-go");if(g)g.onclick=()=>{if(psuCan()&&psOpenR()===i)psuGo();psuWR()};const x=e.querySelector(".psuw-x");if(x)x.onclick=psuWX}
+  e.innerHTML=h+'</div>';const g=e.querySelector(".psuw-go");if(g)g.onclick=()=>{if(psuCan()&&psOpenR()===i)psuGo();psuWR()};const x=e.querySelector(".psuw-x");if(x)x.onclick=psuWX;const f=e.querySelector(".psuw-ff");if(f)f.onclick=psuFf}
 function psuWB(){const e=$("psuw");if(!e||e.hidden)return null;const b=e.querySelector(".psuw-go");return b&&b.getClientRects().length?b:null}
 function psuWC(){const e=$("psuw");if(!e||e.hidden)return;let v=0;for(const b of document.querySelectorAll(".l6s-s.lk"))if(b.offsetParent&&b.getClientRects().length){v=1;break}if(!v)psuWX()}
 const PSUH={t:0};setInterval(()=>{psuTk();try{psuWC()}catch(e){}},1000);document.addEventListener("visibilitychange",()=>{if(document.hidden){try{psuTk()}catch(e){}PSUV.h=1;PSUH.t=Date.now();return}const a=PSUH.t;PSUH.t=0;try{if(a&&Date.now()-a>=60000)psuAway();else psuTk()}finally{PSUV.h=0}});setTimeout(psuAway,2500);
