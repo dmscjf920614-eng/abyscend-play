@@ -805,14 +805,14 @@ body.ls6 .bnav .mbtn.l6mc{display:none}
 body.ls6 #tut{top:calc(50% - 36px);width:min(560px,70vw)}
 body.ls6 .bnav .mbtn.on{color:#ffe08a}body.ls6 .bnav .mbtn.on .fr{filter:brightness(1.3) drop-shadow(0 0 6px #ffc94a)}
 /* 왼쪽 아래 등반 칸 = #rtw 그대로(상태 색 그대로), 메뉴 줄 왼쪽까지 한 줄 · 효율 글자·DPS·세팅 배지는 오른쪽 칸(#ls6r)으로 */
-body.ls6 .view #rtw{left:calc(var(--l6cl,0px) + 6px);right:calc(50% + var(--l6mw) / 2 + 8px);bottom:calc(16px + env(safe-area-inset-bottom,0px));height:32px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;border-width:1.5px}
+body.ls6 .view #rtw{left:calc(var(--l6cl,0px) + 6px);right:calc(50% + var(--l6mw) / 2 + 8px);bottom:16px;height:32px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;border-width:1.5px}
 body.ls6 .view #rtw .rth{flex:1;min-width:0}body.ls6 .view #rtw .rth b{white-space:nowrap}body.ls6 .view #rtw .rtp{min-width:30px;height:14px}
 body.ls6 .view #rtw :is(.rte,em,#dpsb,#sstb){display:none}
 /* 로그 = 등반 칸 위, 메뉴 줄 왼쪽까지 (줄이 넘치면 … ) */
 body.ls6 .view .olog{left:calc(var(--l6cl,0px) + 8px)!important;right:calc(50% + var(--l6mw) / 2 + 8px)!important}
 body.ls6 .view .olog>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 오른쪽 아래 💥 DPS · ⏱ 세팅 */
-body.ls6 #ls6r{position:fixed;left:calc(50% + var(--l6mw) / 2 + 8px);right:calc(var(--l6cb,0px) + 6px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;height:32px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;border:1.5px solid #c9a24a;border-radius:7px;background:linear-gradient(#2a1c0cf0,#170f06f0);font-size:11px;white-space:nowrap;overflow:hidden}
+body.ls6 #ls6r{position:fixed;left:calc(50% + var(--l6mw) / 2 + 8px);right:calc(var(--l6cb,0px) + 6px);bottom:16px;z-index:3;height:32px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;border:1.5px solid #c9a24a;border-radius:7px;background:linear-gradient(#2a1c0cf0,#170f06f0);font-size:11px;white-space:nowrap;overflow:hidden}
 #ls6r .ls6-dps{position:relative;flex:none;border:0;background:none;padding:0;min-height:30px;font:inherit;font-size:11px;color:#ffb39a;font-weight:800;display:flex;align-items:center;gap:3px;cursor:pointer;touch-action:manipulation}#ls6r .ls6-dps b{color:#ffd75a;font-size:12px}
 #ls6r .ls6-dps::after{content:"";position:absolute;inset:-5px -6px -6px -8px}
 #ls6r .ls6-set{margin-left:auto;min-width:0;font-size:10.5px;color:#cfe2ff;border:1px solid #5aaeff;border-radius:9px;padding:0 6px;background:#0a1c3ccc;overflow:hidden;text-overflow:ellipsis}#ls6r .ls6-set i{font-style:normal}#ls6r .ls6-spm b{font-weight:800;color:#fff}
@@ -1937,8 +1937,7 @@ body.ls6 .l6s-s.lk em .psu-pv{background:repeating-linear-gradient(135deg,#120d0
 .l6s-s.lk em .psu-bar s{display:block;height:100%;background:#ffcf5a;text-decoration:none}
 .psu-ln{font-size:11px;line-height:1.3;color:#ffe08a;text-align:center;margin:3px 0 2px}
 #rbfx .psu-rbi{margin-top:14px;max-width:92vw;font-size:14px;font-weight:700;line-height:1.35;color:#ffe08a;text-shadow:0 0 8px #ffb02e,0 1px 2px #000}
-/* 📐 가로 경험치 줄 = 아이폰 안전 여백 안쪽 (12-10 둥근 모서리에 잘림 · 여백 없는 폰 = 그대로 0) */
-body.ls6 .view .expbar{bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
+/* 📐 가로 경험치 줄 = 아이폰도 화면 맨 아래·양 끝 그대로 (사용자 12-10 "바닥에 exp 도 내려도 되지 않나?? 클릭 할거 없자나" · 홈 막대 여백 안 둠) */
 
 </style>
 <style>
@@ -3602,7 +3601,7 @@ body.lyP.g10p #mid.mid{grid-template-rows:max-content minmax(calc(143px + 30vw),
 @media (orientation:landscape) and (max-height:600px){
 body.ls6{--lrl-bh:min(48px,calc((100vh - 92px) / 6));--lrl-av:calc(100vw - 508px - var(--l6cl,0px) - max(var(--l6cr,0px),var(--lrl-r,0px)));--lrl-sw:min(316px,var(--lrl-av));--lrl-ex:max(0px,calc((var(--lrl-av) - var(--lrl-sw)) / 2))}
 /* 메뉴 6칸 = 오른쪽 끝 세로 한 줄 (☰ 바로 밑 · 엄지 자리) · 칸 52 × 44~48, 칸 사이 4 이상 */
-body.ls6 nav.menu.bnav{left:auto!important;right:calc(max(var(--l6cr,0px),var(--lrl-r,0px)) + 4px)!important;top:58px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:52px!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;transform:none!important;gap:4px!important;margin:0!important;padding:0!important}
+body.ls6 nav.menu.bnav{left:auto!important;right:calc(max(var(--l6cr,0px),var(--lrl-r,0px)) + 4px)!important;top:58px!important;bottom:14px!important;width:52px!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;transform:none!important;gap:4px!important;margin:0!important;padding:0!important}
 body.ls6 nav.menu.bnav .mbtn{flex:none!important;width:52px!important;height:var(--lrl-bh)!important;min-width:0}
 body.ls6 nav.menu.bnav .mbtn .fr{width:min(33px,calc(var(--lrl-bh) - 15px))!important;height:min(33px,calc(var(--lrl-bh) - 15px))!important}
 body.ls6 nav.menu.bnav .apb{right:0}
@@ -3648,7 +3647,7 @@ body.ls6 #l6gb .l6c.on i{filter:none}
 /* 🛞 휠윈드 중 까닭 글 = 칸 밑 (칸 폭을 안 줄임) */
 body.ls6 #l6gb .l6c-hw{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#000a}
 /* 내 장비 11칸 = 아래 가운데 (메뉴가 있던 자리) · 등반 막대 오른쪽 6 ~ 딜량 칸 왼쪽 6 사이 가운데, 폭 최대 316 · 상자 없이 칸만 (맵을 덜 가림) */
-body.ls6 #l6gb .l6g-st{position:fixed!important;left:calc(var(--l6cl,0px) + 242px + (var(--lrl-av) - var(--lrl-sw)) / 2)!important;width:var(--lrl-sw)!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;height:32px!important;box-sizing:border-box!important;justify-content:center!important;padding:0!important;border:0!important;background:none!important}
+body.ls6 #l6gb .l6g-st{position:fixed!important;left:calc(var(--l6cl,0px) + 242px + (var(--lrl-av) - var(--lrl-sw)) / 2)!important;width:var(--lrl-sw)!important;right:auto!important;bottom:16px!important;height:32px!important;box-sizing:border-box!important;justify-content:center!important;padding:0!important;border:0!important;background:none!important}
 /* 아래 줄: 등반 막대 230 (왼쪽) · 딜량 200 (메뉴 기둥 왼쪽) · 장비 칸이 다 차고 남는 자리 (--lrl-ex = 양쪽 반씩)는 등반 막대 · 딜량 칸이 늘어나 채움 = 장비 칸과 사이 6 (사용자 12-09 "남는자리 채우는게 이쁠듯") */
 body.ls6 .view #rtw{right:auto!important;width:calc(230px + var(--lrl-ex))!important}
 /* 기록 글 3줄 = 늘 한 줄 (사용자 12-09 "잘리는거 두줄 ㄴㄴ 무조건 한줄임") · 폭 = 등반 막대 위에서 오른쪽 🎁 보스 상자 단추 왼쪽 6까지 (아래 칸 위 = 아래 칸을 안 덮음 · 바탕 없이 글만 · 메뉴 기둥 X · 9z9d 검수: 장비 칸 끝까지면 800·844에서 긴 줄이 …) · 글 11px 그대로 · 긴 설명 글은 기록에 넣지 않음 (가운데 알림·카드로) */
@@ -9885,17 +9884,22 @@ const CUTQ=[".view .hud",".view .trc",".view .olog",".view .act","#lsbtn"],CUTP=
 /* 📐 구멍 칸 = 앱이 주는 칸, 없으면 (아이폰 홈 화면 앱·사파리, 12-10) 안전 여백 env(safe-area-inset-left/right)를 옆 띠로 · 위 3px부터 = 위 끝 구멍(세로)으로 안 읽힘 · 안전 여백 없는 브라우저 = null (그대로) */
 function envIn(){let e=envIn.e;if(!e||!e.isConnected){e=envIn.e=document.createElement("i");e.style.cssText="position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";document.body.append(e)}const c=getComputedStyle(e);return [parseFloat(c.paddingTop)||0,parseFloat(c.paddingRight)||0,parseFloat(c.paddingBottom)||0,parseFloat(c.paddingLeft)||0]}
 function cutRects(){try{if(window.ArcadiaApp&&ArcadiaApp.cut)return JSON.parse(ArcadiaApp.cut()||"[]")}catch(e){return null}const q=envIn(),iw=innerWidth,ih=innerHeight,a=[];if(q[3]>0)a.push([0,3,q[3],ih]);if(q[1]>0)a.push([iw-q[1],3,iw,ih]);return a.length?a:null}
-function appCut(){const a=cutRects();if(!a)return;const iw=innerWidth,G=3,hit=(c,r)=>c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G;
+/* 📐 판(CUTP: 화면 가득 창·☰ 판) = 아이폰 안전 여백일 때 섬(카메라)이 있는 쪽 띠만 + 반대쪽은 둥근 모서리만큼 16px (12-10 친구 아이폰 가로 "특성 칸·단추가 좁아짐": 아이폰은 섬이 한쪽인데 양쪽 59px을 줌 → 창이 양쪽으로 줄었음) · 섬 쪽 = window.orientation (90 = 위가 왼쪽 = 섬 왼쪽, -90 = 오른쪽) 또는 screen.orientation.angle · 모르면 양쪽 그대로 · 앱 구멍 칸·가장자리 칸(CUTQ·ls6Cut)은 그대로 */
+function envSide(){let g=typeof window.orientation=="number"?window.orientation:(screen.orientation&&typeof screen.orientation.angle=="number"?screen.orientation.angle:NaN);g=((g%360)+360)%360;return g==90?"l":g==270?"r":""}
+function cutPan(a){if(!a||(window.ArcadiaApp&&ArcadiaApp.cut))return a;const s=envSide();if(!s)return a;const iw=innerWidth;return a.map(c=>{const L=c[0]<=2;if(L==(s=="l"))return c;const w=Math.min(16,c[2]-c[0]);return L?[0,c[1],w,c[3]]:[iw-w,c[1],iw,c[3]]})}
+/* 📐 전투 화면 칸(CUTQ·ls6Cut: HUD·로그·아래 줄·☰·메뉴 기둥) = 아이폰 안전 여백일 때 왼쪽 띠는 안 비킴 (사용자 12-10 "가운데로 몰리면안댐; 게임 창은 좌측 카메라 쪽 어짜피 누를거 없자나" = 세로 체력바가 맨 위인 것과 같음) · 오른쪽 띠 = 누르는 칸(☰·메뉴 기둥)이 있어 섬이 오른쪽일 때만 (모르면 비킴) · 앱 구멍 칸은 그대로 */
+function cutEdge(a){if(!a||(window.ArcadiaApp&&ArcadiaApp.cut))return a;if(envSide()=="l")return null;const iw=innerWidth,b=a.filter(c=>c[2]>=iw-2);return b.length?b:null}
+function appCut(){const a=cutRects();if(!a)return;const ap=cutPan(a),aq=cutEdge(a)||[];const iw=innerWidth,G=3,hit=(c,r)=>c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G;
   for(const q of CUTQ){const e=document.querySelector(q);if(!e)continue;const o=e.style.translate;e.style.translate="";const r=e.getBoundingClientRect();let dx=0,dy=0;
-    if(r.width)for(const c of a){if(!c||!hit(c,r))continue;if(c[1]<=2)continue;if(c[0]<=2)dx=Math.max(dx,c[2]+G-r.left);else if(c[2]>=iw-2)dx=Math.min(dx,c[0]-G-r.right)}/* 위 끝 구멍(세로)은 비키지 않음 = 상태바는 늘 브라우저와 같은 맨 위 (사용자 2026-11-08 "체력바 위치가 상단에 있어야") · 옆 구멍(가로)만 */
+    if(r.width)for(const c of aq){if(!c||!hit(c,r))continue;if(c[1]<=2)continue;if(c[0]<=2)dx=Math.max(dx,c[2]+G-r.left);else if(c[2]>=iw-2)dx=Math.min(dx,c[0]-G-r.right)}/* 위 끝 구멍(세로)은 비키지 않음 = 상태바는 늘 브라우저와 같은 맨 위 (사용자 2026-11-08 "체력바 위치가 상단에 있어야") · 옆 구멍(가로)만 */
     const n=dx||dy?Math.round(dx)+"px "+Math.round(dy)+"px":"";e.style.translate=o===n?o:n}
   /* 판 안쪽 여백 = 글이 구멍 오른쪽(왼쪽) 끝 +4px에서 시작하게만 (사용자 2026-11-09 "열 때 왼쪽이 비고, 잠시 뒤 오른쪽으로 밀림"): ① 들어오는 움직임(translate) 중에 재도 자리는 움직임 빼고 ② 판 테두리·원래 여백과 겹쳐 더하지 않음 (둘 중 큰 것) */
   for(const q of CUTP){const e=document.querySelector(q);if(!e)continue;const st=e.style,o=st.getPropertyValue("padding-left")+"|"+st.getPropertyValue("padding-right"),r0=e.getBoundingClientRect();let pl=0,pr=0;
     if(r0.width&&lsOn()){if(o!=="|"){st.removeProperty("padding-left");st.removeProperty("padding-right")}const cs=getComputedStyle(e);let tx=0;try{const m=new DOMMatrixReadOnly(cs.transform=="none"?undefined:cs.transform);if(m.a==1&&m.d==1&&!m.b&&!m.c)tx=m.e}catch(_){}
       const r={left:r0.left-tx,right:r0.right-tx,top:r0.top,bottom:r0.bottom},bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,p0=parseFloat(cs.paddingLeft)||0,p1=parseFloat(cs.paddingRight)||0;
-      for(const c of a){if(!c||!hit(c,r))continue;if(c[0]<=r.left+2)pl=Math.max(pl,c[2]+4-(r.left+bl));else if(c[2]>=r.right-2)pr=Math.max(pr,(r.right-br)-(c[0]-4))}pl=pl>p0+.5?pl:0;pr=pr>p1+.5?pr:0}
+      for(const c of ap){if(!c||!hit(c,r))continue;if(c[0]<=r.left+2)pl=Math.max(pl,c[2]+4-(r.left+bl));else if(c[2]>=r.right-2)pr=Math.max(pr,(r.right-br)-(c[0]-4))}pl=pl>p0+.5?pl:0;pr=pr>p1+.5?pr:0}
     const L=pl?Math.round(pl)+"px":"",R=pr?Math.round(pr)+"px":"";if(o===L+"|"+R){if(o!=="|"){L&&st.setProperty("padding-left",L,"important");R&&st.setProperty("padding-right",R,"important")}continue}L?st.setProperty("padding-left",L,"important"):st.removeProperty("padding-left");R?st.setProperty("padding-right",R,"important"):st.removeProperty("padding-right")}}
-if(!(window.ArcadiaApp&&window.ArcadiaApp.cut)){addEventListener("resize",()=>setTimeout(appCut,150));setTimeout(appCut,300)}/* 브라우저: 안전 여백이 있을 때만 일함 (cutRects) */
+if(!(window.ArcadiaApp&&window.ArcadiaApp.cut)){addEventListener("resize",()=>setTimeout(appCut,150));addEventListener("orientationchange",()=>setTimeout(appCut,250));setTimeout(appCut,300)}/* 브라우저: 안전 여백이 있을 때만 일함 (cutRects) */
 if(window.ArcadiaApp&&window.ArcadiaApp.cut){addEventListener("resize",()=>setTimeout(appCut,150));setInterval(appCut,3000);setTimeout(appCut,300);{const b=$("lsbtn");if(b)b.addEventListener("click",()=>setTimeout(appCut,260))}}
 
 /* ===== 💎 보석 정리 (2026-11-11, docs/기획/2026-11-10_보석_정리.md "✅ 사용자 결정", 숫자 전부 임시 → 💎 측정 단계에서 맞춤) =====
@@ -21232,7 +21236,7 @@ function ls6R(){if(!ls6On())return;const r=$("ls6r");if(!r)return;const d=$("dps
   r.querySelector(".ls6-dps b").textContent=dv+(fv?" · "+fv:"");r.querySelector(".ls6-set i").textContent=tv;const sp=r.querySelector(".ls6-spm");sp.hidden=!nv;sp.querySelector("b").textContent=nv;
   r.classList.remove("nr");if(r.scrollWidth>r.clientWidth+1)r.classList.add("nr")}
 /* 📐 카메라 구멍 (앱만, 15n appCut과 같은 방식: 실제로 겹치는 칸만): 왼쪽 아래(등반 칸·로그) = --l6cl, 오른쪽 위(☰·등반/배속/층) = --l6cr, 오른쪽 아래(DPS 칸) = --l6cb 만큼 안쪽으로 줄임 · ☰ 판은 appCut 안쪽 여백(CUTP) */
-function ls6Cut(){const st=document.body.style,V=["--l6cl","--l6cr","--l6cb"];let a=null;try{a=ls6On()?cutRects():null}catch(e){a=null}
+function ls6Cut(){const st=document.body.style,V=["--l6cl","--l6cr","--l6cb"];let a=null;try{a=ls6On()?cutEdge(cutRects()):null}catch(e){a=null}
   if(!a){V.forEach(k=>{if(st.getPropertyValue(k))st.removeProperty(k)});return}const o=V.map(k=>st.getPropertyValue(k)).join("|");V.forEach(k=>st.removeProperty(k));
   const iw=innerWidth,G=3,hit=(c,r)=>r.width&&c[2]>r.left-G&&c[0]<r.right+G&&c[3]>r.top-G&&c[1]<r.bottom+G,R=q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect():{width:0}};
   const need=(qs,left)=>{let n=0;for(const q of qs){const r=R(q);for(const c of a){if(!c||!hit(c,r))continue;if(left&&c[0]<=2)n=Math.max(n,c[2]+G-r.left);else if(!left&&c[2]>=iw-2)n=Math.max(n,r.right-(c[0]-G))}}return Math.round(n)};
@@ -21255,7 +21259,7 @@ function ls6RotC(on,co){if(on!=ls6On()||!S||!S.cls)return;if(on){if(ls6ClsPop())
 function ls6Rot(on,sel){if(on!=ls6On())return;if(on){if(typeof sheetName!="undefined"&&sheetName=="ps")closeSheet();ls6Sk(1)}else if(!sheetName)openSheet("ps");else return;if(sel&&psGet(sel)){window._skSel=sel;renderSheet();if(on)ls6SkR(1)}}
 {const _sw=setWorld;setWorld=function(){const r=_sw.apply(this,arguments);try{ls6Sync()}catch(e){console.error(e)}return r}}
 try{CUTP.push("#ls6mn")}catch(e){}
-setTimeout(ls6Sync,0);setInterval(()=>{if(ls6On()){ls6R();ls6On1()}ls6MnBd()},250);if(window.ArcadiaApp&&window.ArcadiaApp.cut){setInterval(ls6Cut,3000);addEventListener("resize",()=>setTimeout(ls6Cut,170))}else{addEventListener("resize",()=>setTimeout(ls6Cut,170));setTimeout(ls6Cut,400)}/* 브라우저 = 안전 여백(아이폰)이 있을 때만 일함 (15n cutRects) */
+setTimeout(ls6Sync,0);setInterval(()=>{if(ls6On()){ls6R();ls6On1()}ls6MnBd()},250);if(window.ArcadiaApp&&window.ArcadiaApp.cut){setInterval(ls6Cut,3000);addEventListener("resize",()=>setTimeout(ls6Cut,170))}else{addEventListener("resize",()=>setTimeout(ls6Cut,170));addEventListener("orientationchange",()=>setTimeout(ls6Cut,250));setTimeout(ls6Cut,400)}/* 브라우저 = 안전 여백(아이폰)이 있을 때만 일함 (15n cutRects) */
 /* ===== P3 📜 스킬 판 + 실시간 줄 + 🌳 넓은 지도 (사용자 "스킬을 바꿀 때마다 바뀌는 게 실시간으로 보이는 게 핵심") =====
    가로 폰에선 스킬 메뉴(openSheet "ps")가 창 대신 오른쪽 판 #ls6sk (전투 안 어둡게) · 판 = 실시간 줄 + 장착 10칸(그림+번호) + 스킬 고르기(13 skBr: 판정 탭 + ▦ 칸/🗺️ 지도, 2026-11-11) · 머리줄 [▦|🗺️] · 지도 [넓게] = 🗺️ 넓은 지도 #ls6fm
    넣기·빼기·바꾸기·칸 고르기 = 세로 스킬 창과 같은 함수 (13 skSlotTap·skSelBtns·skNdTap·psEquip·skUnequip·skClearAll · 15h elPick · 15f btPick) → 규칙 그대로
