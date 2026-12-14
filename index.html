@@ -192,6 +192,7 @@ button.ch{animation:wob 1.2s infinite}button.ch:nth-child(2){animation-delay:.2s
 .treq{font-size:11.5px;color:#c8d0e4;line-height:1.7}.tsep{border-top:1px dashed #4a5370;margin:6px 0}
 .tl{line-height:1.7}.tsb{color:#ffd23a}.tcmp{font-size:11.5px;color:#9aa4c0;line-height:1.6}
 .topl{margin:4px 0 2px;font-size:11.5px;color:#7fd8ff;line-height:1.5}
+.orng{color:#98a2b6;font-size:.86em;font-weight:normal;white-space:nowrap}.orng .omax{color:#ffd23a;font-weight:bold}/* 옵션 줄 최소~최대 (14b) · 최대 = 금색 */
 .gah{background:rgba(40,70,120,.35);border:1px solid #4a6a9a;border-radius:6px;padding:7px 9px;font-size:12px;line-height:1.5;color:#dfe9ff;text-align:left;margin-bottom:8px}.gal{max-height:45vh;overflow-y:auto;text-align:left}.gqi{padding:6px 2px;border-bottom:1px solid #ffffff14}.gqin{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}.gqin b{font-size:12.5px;color:#ffe9b0;white-space:nowrap}.gqin span{font-size:10.5px;color:#9fb4d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gqss{display:flex;flex-wrap:wrap;gap:4px}.gqs{font:inherit;font-size:11.5px;padding:5px 8px;border-radius:8px;border:1px solid #4a5a7a;background:#141c2c;color:#e4efff;cursor:pointer;display:inline-flex;align-items:center;gap:4px;touch-action:manipulation}.gqs.gqc{border-color:#7dd6ff}.gqs.sel{border-color:#ffc94a;box-shadow:0 0 0 1px #ffc94a inset;background:#2a2010}.gqs.lk{opacity:.55;cursor:default}.gqe{color:#8a9ab8}.gqt{font-style:normal;font-size:9px;font-weight:800;padding:1px 4px;border-radius:4px;color:#fff}.gqt.nw{background:#2e9a4a}.gqt.pn{background:#6a4a10}.gqa{margin-left:auto;font:inherit;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:10px;border:1px solid #6a5634;background:#1d170e;color:#ffd77a;white-space:nowrap;cursor:pointer;touch-action:manipulation;flex:none}.gqa.on{border-color:#ffc94a;background:#4a3818}.gqh{width:100%;font-size:11px;font-weight:800;color:#ffe9b0;margin-bottom:2px}.gqt.mv{background:#3a7ad0}.gqt.rm{background:#b0403a}.gqpk{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;padding:6px;border-radius:8px;background:#0008;border:1px dashed #6a5634}.gqp{font:inherit;font-size:11px;padding:4px 7px;border-radius:7px;border:1px solid #6a5634;background:#1d170e;color:#ffe9b0;cursor:pointer;display:inline-flex;align-items:center;gap:3px;touch-action:manipulation}.gqp small{font-size:9px;color:#cdb98a}.gqp.on{border-color:#ffc94a;background:#4a3818}.gqp.rm{border-color:#b0403a;color:#ffb0a8}.gqup{color:#7ff0a0}.gqdn{color:#ff8a8a}.gar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 2px;border-bottom:1px solid #ffffff14;font-size:12.5px}.gar b{color:#ffe6a0;font-weight:700}.gar span:last-child{flex-basis:100%;padding-left:2px}.gar s{color:#8f8a96}
 .chcd{text-align:center;margin-top:10px;font-size:11.5px;color:#ffd23a}
 .otag{display:inline-block;font-size:9.5px;font-weight:800;padding:0 5px;border-radius:8px;margin-left:0;margin-right:4px;vertical-align:1px;line-height:15px}
@@ -982,6 +983,7 @@ body.ls6.l6eq #ls6eq{display:flex;position:fixed;top:6px;bottom:6px;left:calc(va
 .l6c-t tr.uq td:first-child{color:#ffe6a0}
 .l6c-t tr.hd td{color:#9a8a6a;font-size:10.5px;text-align:left;border-top:0;padding-top:5px;white-space:normal}
 .l6c-t tr.gm td{text-align:left;white-space:normal;font-size:11px;color:#cfe4ff;border-top:0;line-height:1.3}
+.l6c-t .orng{display:block;white-space:normal;font-size:9.5px;line-height:1.15}.l6c-t .orng .omax{display:inline-block;white-space:nowrap}/* 14b 범위 = 값 아래 줄 (칸 60) */
 .l6c-t td.l6c-wip{text-align:center;white-space:normal;color:#b8a67a;line-height:1.6;padding:10px 4px;word-break:keep-all}.l6c-wip b{color:#ffe08a}
 .l6c .bvc{margin-top:6px}.l6c-nt{font-size:11px;color:#ffd77a;margin-top:5px;word-break:keep-all;line-height:1.35}
 .l6c-f{display:flex;gap:4px;flex:none;padding-top:4px;margin-top:3px;border-top:1px solid #6e543066}.l6c-f .btn{flex:1;min-width:0;min-height:38px;padding:0 2px;font-size:12.5px}
@@ -3733,6 +3735,12 @@ body.ls6.l6fm #ls6fm.ska.sk3 .sk3-hp>.pr1w{flex:none;width:clamp(140px,31.5vw,30
 @keyframes pr1Bar{to{transform:scaleX(0)}}
 /* 🔄 빌드 바꾸기 카드 (가로) 아래 💾 저장 = 저장할 것 없음 */
 #ls6pc .l6p-f [data-a="sv"]{display:none}
+/* 🔖 창 맨 위 [프리셋 N 「이름」 장비 전부 끼우기] (15l cpStAH · 12-15) · 줄 = 44px · 이름만 … · 단추 글은 안 잘림 · 줄이 많으면 이 칸만 굴림 */
+.cpsta{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;max-height:min(30vh,196px);overflow-y:auto}
+.cpsta .btn{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 10px;text-align:left}
+.cpsta .btn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpsta .btn i{font-style:normal;font-weight:700}
+.cpsta .btn b{flex:none;color:#ffd23a;font-weight:800}
 
 /* ===== 📱 가로 싸움 화면 ② 오른쪽 기둥 (2026-12-08 사용자 "오 추천 나쁘지 않은거같은데?" → "다음판에" · 시안 docs/UI/시안/2026-12-08_가로전투_자유.html · js/17s_ls_rail.js)
    가로 폰(body.ls6)만 = 세로·큰 화면은 한 픽셀도 안 바뀜 · 게임 동작·숫자 X, 자리와 모양만
@@ -4102,6 +4110,12 @@ body.gdu-in #flg,body.gdu-in #zbar,body.gdu-in #flgl,body.gdu-in #flpp{display:n
    까만 바탕 + 가운데 글 한 묶음 (반디 · 층 · HP · 절전한 시간 · 그동안 얻은 것) + 맨 아래 밀기 막대 · 빛·움직이는 css 없음 (반디 자리·글 = js가 1초에 한 번) · UI규칙 §38 */
 #slp{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#eadfc6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #slp[hidden]{display:none}
+/* 부드럽게 (12-15): 들어감 = 까만 판 .36초 → 글·막대가 조금 늦게 · 풀림 = 판 .3초 (글은 먼저 .18초) · 움직이는 건 이 동안뿐 (절전 중엔 없음) · 시간 = js SLPF */
+#slp{opacity:0;transition:opacity .3s ease}
+#slp.slp-v{opacity:1;transition:opacity .36s ease-out}
+#slp .slp-bk,#slp .slp-sl{opacity:0;transition:opacity .18s ease-in}
+#slp.slp-v .slp-bk,#slp.slp-v .slp-sl{opacity:1;transition:opacity .3s ease-out .14s}
+@media (prefers-reduced-motion:reduce){#slp,#slp.slp-v,#slp .slp-bk,#slp .slp-sl,#slp.slp-v .slp-bk,#slp.slp-v .slp-sl{transition:none}}
 .slp-bk{display:flex;flex-direction:column;align-items:center;text-align:center;transform:translate(var(--slp-dx,0px),var(--slp-dy,0px))}
 .slp-hd{font-size:12px;color:#9a8a6a;letter-spacing:.5px}
 .slp-fl{margin-top:6px;font-size:19px;font-weight:700;color:#d9cdb2;white-space:nowrap}
@@ -7677,7 +7691,7 @@ function uqTblL(it){if(geNew())return it&&(it.op||[]).some(x=>x.u)?"<div style='
 Object.assign(SDESC,{"◆ 칼 길이":"🗡️ 두손검 고유옵션 · 칼 길이가 늘어나요 → 서는 거리와 칼로 닿는 범위(🪓 휩쓸기·🔨 대지 강타·🌗🌀 베기 칸·🩸 피의 폭발·🐆 착지·🔻 기운 파동 등)가 같이 커져요 (🌕 거검과 같은 자리).","◆ 큰 한 방 가속":"원소 큰 한 방(🌠🌨️🌩️·🐲⛈️🗻·🎇🔆🌬️)에 필요한 명중 수가 줄어요 (15번 → 최소 5번) · 🧊 서리 고리 대기도 줄어요.","◆ 큰 한 방 범위":"🌠 메테오·🌨️ 블리자드·🌩️ 낙뢰 반경이 커져요.","◆ 얼림 시간":"🧊 서리 고리 얼림과 ❄️ 냉기 중첩 얼림이 길어져요 (문지기·보스 0.5초는 그대로).","◆ 원소 피해":"내 원소 피해가 늘어나요 (화염 폭발·번개·얼음 깨짐·원소 큰 한 방·주문·📖 소환수 원소). 원소가 있어야 효과가 있어요.","◆ 일반 공격 피해":"일반 공격 피해가 늘어나요 (더블·트리플·무기 칸 모양처럼 일반 공격에서 파생된 피해 포함) · 🗼 포대 볼트도 (내 석궁 일반 공격과 같아서).","◆ 보호막 효율":"🔮 지팡이(+📖 예전 마도서 장비) 고유옵션 · 마나 보호막이 MP 1로 막는 피해가 늘어나요. 마나 보호막 스킬이 있어야 효과가 있어요.","◆ 소환수 유지비 감소":"📖 마도서 고유옵션 · 나와 있는 소환수가 1초마다 쓰는 MP가 줄어요. 소환 스킬이 있어야 효과가 있어요.","◆ 방벽 효과":"⚔️ 방패 기사 고유옵션 · 🔰 방벽석의 막을 확률이 늘어나요. 방벽석이 없으면 효과가 없어요.","◆ 오라 범위":"오라(도발의 오라·질주의 오라·수호자의 긍지) 범위가 늘어나요. 오라 스킬이 없으면 효과가 없어요.","◆ 투사체 속도":"화살(투사체)이 더 빨리 날아가요."});
 function opDiff(it,cmp){const A={},B={},N={},so=(cmp&&cmp.so||[]).filter(Boolean),uo=uqOffV(it),uc=cmp&&cmp.op?uqOffV(cmp):"",off=uo?(it.op||[]).filter(x=>isUq(it,x)):[];(it.op||[]).forEach(x=>{if(uo&&isUq(it,x))return;A[x.k]=(A[x.k]||0)+x.v;if(x.u)N[x.k]=opNmU(x,it)});(cmp&&cmp.op||[]).forEach(x=>{if(!(uc&&isUq(cmp,x)))B[x.k]=(B[x.k]||0)+x.v});const ks=[...new Set([...Object.keys(A),...Object.keys(B)])];if(!ks.length&&!so.length&&!off.length)return'';const nm=k=>N[k]||opNm(k);
   const pct=opV;let h='<div class="topl">';
-  ks.filter(k=>A[k]).forEach(k=>{const d=A[k]-(B[k]||0);h+='<div>'+(B[k]==null?'<span class="otag nw">신규</span>':'')+'◆ '+nm(k)+' +'+pct(k,A[k])+opHn(k)+(B[k]==null||Math.abs(d)<1e-4?'':' <span class="'+(d>0?"up":"dn")+'">'+(d>0?"▲":"▼")+pct(k,Math.abs(d))+'</span>')+(N[k]&&opSkOff(k)?' <small style="color:#777">('+opSkOff(k)+')</small>':'')+'</div>'});
+  ks.filter(k=>A[k]).forEach(k=>{const d=A[k]-(B[k]||0);h+='<div>'+(B[k]==null?'<span class="otag nw">신규</span>':'')+'◆ '+nm(k)+' +'+pct(k,A[k])+opRgK(it,k,x=>!(uo&&isUq(it,x)))/* 14b 범위 */+opHn(k)+(B[k]==null||Math.abs(d)<1e-4?'':' <span class="'+(d>0?"up":"dn")+'">'+(d>0?"▲":"▼")+pct(k,Math.abs(d))+'</span>')+(N[k]&&opSkOff(k)?' <small style="color:#777">('+opSkOff(k)+')</small>':'')+'</div>'});
   ks.filter(k=>!A[k]).forEach(k=>{h+='<div class="orm"><span class="otag rm">제거</span><s>◆ '+nm(k)+' +'+pct(k,B[k])+'</s></div>'});
   {let e=(it.so||[]).filter(x=>!x).length;so.forEach(g=>{if(e>0){e--;h+='<div><span class="otag mv">이동</span>'+GEM[g.gk].ic+' '+gemDesc(g.gk,g.gg)+'</div>'}else h+='<div class="orm"><span class="otag rm">제거</span><s>'+GEM[g.gk].ic+' '+gemDesc(g.gk,g.gg)+'</s> <small>(보석함으로)</small></div>'})}off.forEach(x=>h+=opOffL(x,it,uo));return h+uqTblL(it)+'</div>'}
 function thrChance(P){return Math.min(.6,.1+(P.thrC||0))}
@@ -7865,6 +7879,22 @@ function slashFX(cx,cy,p,rx,ry,tilt,a0,a1,W0){const c=ctx,N=36,ct=Math.cos(tilt)
 function plate(x,y,name,hp,max,w,col,mp,mpm){const c=ctx,big=w>=200,hero=w==110,el=w==170;if(big)y=Math.max(y,146);w=big?120:hero?42:el?66:w>120?46:38;c.font="bold "+(big?13:hero?11:el?10:9)+"px system-ui,'Noto Sans KR',sans-serif";c.textAlign="center";const tw=Math.max(w,c.measureText(name).width);x=Math.max(tw/2+4,Math.min(W-tw/2-4,x));
   if(name){c.lineJoin="round";c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.8)";c.strokeText(name,x,y+(big?1:2.5));c.fillStyle=col||"#fff";c.fillText(name,x,y+(big?1:2.5))}
   const by=y,bh=big?7:hero?6:el?5:mpm?5:4;c.fillStyle="rgba(0,0,0,.65)";c.fillRect(x-w/2-1,by+5,w+2,bh);c.fillStyle="#e03a2e";c.fillRect(x-w/2,by+6,w*Math.max(0,Math.min(1,hp/max)),big?5:hero||el?3:2);if(mpm){c.fillStyle="#3a8cff";c.fillRect(x-w/2,by+(hero?9.5:8.5),w*Math.max(0,Math.min(1,mp/mpm)),hero?1.5:1)}}
+/* ===== 장비 옵션 줄 최소~최대 보이기 (기획 docs/기획/고유옵션_범위_2026-12-15.md 갈래 가 · 사용자 12-02 밤 "공격력 12퍼 (12 ~ 18퍼)" · 12-15 "1")
+   굴림은 그대로 (10 opRl · 15zzz geRl) · 범위 = 줄 바탕 b × 등급 배수 OPM × 단계 최저 opLo (저장 없이 그 자리에서 셈 · 굴림과 같은 식)
+   유니크 (it.unq) = 전설로 굴린 뒤 등급만 5 (15zzzu unqMk) → 전설 배수 · 체험판 고정 줄 (gs) = 값만 · 범위 밖 옛 값 = 값만 · 최소 = 최대면 괄호 없음 · 보이는 값이 최대면 금색 "최대"
+   보이는 곳 = 장비 카드 (14 opTxt = opLines·회색 줄 · 비교 카드 opDiff · 가로 견주기 표 17 ls6CmpH) · 여러 줄이 한 값으로 합쳐진 곳은 범위도 합 · 이름 = 접두어 opRg (src·trial·다른 가지 0) */
+function opRgG(it){return it&&it.unq?4:(it&&it.g)||0}
+function opRgQ(k,v){return OPD[k].su?Math.round(v*100):Math.round(v*1000)}/* 보이는 자리 수 (14 opV와 같은 반올림) */
+function opRgL(x,it){if(!x||!it||x.gs)return null;const D=OPD[x.k],m=OPM[opRgG(it)];if(!D||!(D.b>0)||!(m>0))return null;const hi=D.b*m,lo=opLo(it.z);/* 15zzz geRl (iv = 낱개 줄) · 10 opRl과 같은 식 */
+  return D.iv?[Math.max(1,Math.round(hi*lo)),Math.max(1,Math.round(hi))]:[hi*lo,hi]}
+function opRgS(k,L,v,n,nu){if(!L||!OPD[k])return "";const D=OPD[k],e=1e-4*(n||1)+1e-6*Math.abs(v);if(!(v>=L[0]-e&&v<=L[1]+e))return "";
+  const q=opRgQ(k,v),a=Math.min(opRgQ(k,L[0]),q),b=Math.max(opRgQ(k,L[1]),q);if(a>=b)return "";const d=D.su?100:10,u=nu?"":D.su?D.su.trim():D.p?"%p":"%";/* nu = 단위 없이 (가로 표 = 값 바로 위에 단위) */
+  return ' <span class="orng">('+a/d+'~'+b/d+u+')'+(q>=b?' <b class="omax">최대</b>':'')+'</span>'}
+/* 한 장비의 키 k 줄들 (f = 셀 줄만) 합 범위 · 범위를 못 세는 줄이 하나라도 있으면 "" */
+function opRgK(it,k,f,nu){let a=0,b=0,v=0,n=0;for(const x of (it&&it.op)||[]){if(x.k!=k||(f&&!f(x)))continue;const L=opRgL(x,it);if(!L)return "";a+=L[0];b+=L[1];v+=x.v;n++}return n?opRgS(k,[a,b],v,n,nu):""}
+/* 카드 한 줄 = 값 바로 뒤 (툴팁 안내 opHn 앞) */
+{const _t=opTxt;opTxt=function(x,it){const r=_t.apply(this,arguments);try{const h=opRgS(x.k,opRgL(x,it),x.v);if(!h)return r;const t=opHn(x.k);return t&&r.endsWith(t)?r.slice(0,r.length-t.length)+h+t:r+h}catch(e){return r}}}
+
 let BX1=W-40,HSPD=50/* 기본 이동 속도 (2026-11-15 사용자 A안 "50 기본값", 예전 26·20, 임시) · let = 체험판(trial.js)이 걷기 시험용으로만 바꿈 */;const BX0=40,IMP0=IMP.slice(),BY0=215,BY1=345,BASI=1000,RSPD=70,BSPD=50,WSPD=15,FN=7,ELP=.03;let marrive=0,pHitM=null,deadT=0;SDESC["이동 속도"]="내가 걷는 빠르기예요. 기본 초당 "+HSPD+" · +N% = 기본보다 빨라진 만큼 (🏃 대쉬·⚡ 압도 질주 포함)<br>올리는 길: 👟 신발 옵션 (일반·고유) · 🐾 질풍석 · 🌟 편의 특성 · 스킬 (🏃 대쉬 · 😤 투혼 · 🐺 광란 · 🦘 회피 질주 · 🎐 마나 분출)";SDESC["◆ 이동 속도"]="👟 신발 옵션(일반·고유)으로 이동 속도가 % 만큼 늘어나요.";/* 이동 속도 꾹 = 올리는 길 목록 (2026-11-15 A안: 👟 편의 특성 없앰 → 신발 일반 옵션) */
 let hm={x0:180,y0:290,x1:180,y1:290,t0:0,dur:0},arrive=0,fld=[],fadeF=[],fieldFl=null,hFace=1;
 function posAt(o,t){const p=o.dur>0?Math.max(0,Math.min(1,(t-o.t0)/o.dur)):1;return [o.x0+(o.x1-o.x0)*p,o.y0+(o.y1-o.y0)*p]}
@@ -10224,13 +10254,32 @@ function pr1AtGo(){const d=$("pr1at"),A=d&&d._a;pr1AtX();if(!A||!S||S.cls!==A.c)
 function cpStBtn(){try{const n=(eqpG().st||[]).length;return n?'<button class="icst" onclick="cpStWin()" title="다른 프리셋이 쓰는 장비 '+n+'">🔖'+n+'</button>':''}catch(e){return ""}}
 function cpStU(E,it){const u=[];E.list.forEach((L,k)=>{if(k!==E.cur&&L&&L.eq&&Object.values(L.eq).includes(it.id))u.push(k+1)});return u}
 function cpStWin(m){const E=eqpG(),r=it=>cpStU(E,it),mh=m?'<div style="margin-bottom:6px;font-size:12.5px;font-weight:700;color:'+(m[1]?'#ff9a8a':'#9be7a0')+'">'+m[0]+'</div>':'';
-  popup("🔖 다른 프리셋이 쓰는 장비 "+E.st.length,mh+'<div class="cpstl">'+E.st.map((it,j)=>'<div class="cpsti"><span class="ic">'+iic(it)+'</span><span class="nm">'+iname(it)+'</span><small>프리셋 '+r(it).join("·")+'</small><button type="button" class="btn" style="flex:none;min-width:58px;min-height:40px;padding:0 8px;font-size:13px" onclick="cpStEq('+j+')">끼우기</button></div>').join("")+'</div><small style="color:var(--mut)">다른 프리셋에서만 쓰는 장비예요 · [끼우기] = 지금 프리셋도 같이 써요 · 가방 100칸에 안 세요 · 그 프리셋을 고르면 다시 껴요 ·쓰는 동안 팔기·분해는 막혀요 · 보석은 보석함에 (고를 때 다시 끼워요)</small>',[["닫기",closePop]])}
+  popup("🔖 다른 프리셋이 쓰는 장비 "+E.st.length,mh+cpStAH(E)+'<div class="cpstl">'+E.st.map((it,j)=>'<div class="cpsti"><span class="ic">'+iic(it)+'</span><span class="nm">'+iname(it)+'</span><small>프리셋 '+r(it).join("·")+'</small><button type="button" class="btn" style="flex:none;min-width:58px;min-height:40px;padding:0 8px;font-size:13px" onclick="cpStEq('+j+')">끼우기</button></div>').join("")+'</div><small style="color:var(--mut)">다른 프리셋에서만 쓰는 장비예요 · [끼우기] = 지금 프리셋도 같이 써요 · 가방 100칸에 안 세요 · 그 프리셋을 고르면 다시 껴요 ·쓰는 동안 팔기·분해는 막혀요 · 보석은 보석함에 (고를 때 다시 끼워요)</small>',[["닫기",closePop]])}
 /* 🔖 [끼우기] (사용자 12-14 "1"): 보관함 장비를 지금 프리셋에 끼움 = 가방에서 끼울 때와 같은 길 (equipIt: 방패·유니크 막힘 글 그대로) · 다른 프리셋도 그대로 씀 · 빠진 장비는 가방/보관함 (eqpBagFix) */
 function cpStEq(j){const E=eqpG(),it=E.st[j];if(!it)return cpStWin();const u=cpStU(E,it);E.st.splice(j,1);S.inv.push(it);let w="";const _l=log;log=function(t,c){if(c==="b")w=t;return _l.apply(this,arguments)};
   try{equipIt(S.inv.length-1)}catch(e){console.error(e)}finally{log=_l}
   if(S.eq[it.sl]!==it){const k=S.inv.indexOf(it);if(k>=0)S.inv.splice(k,1);if(!E.st.includes(it))E.st.splice(j,0,it);return cpStWin([w||"이 장비는 지금 낄 수 없어요",1])}
   try{bsDirty()}catch(e){}try{eqSig=""}catch(e){}render();try{renderSheet()}catch(e){}const q=iname(it)+" 끼움 · 프리셋 "+u.concat(E.cur+1).sort((a,b)=>a-b).join("·")+"이 같이 써요";
   if(E.st.length)cpStWin(["✅ "+q,0]);else{closePop();try{gToastNow("🔖 "+q,"")}catch(e){}}}
+/* 🔖 맨 위 [프리셋 N 「이름」 장비 전부 끼우기] (사용자 12-14 밤 "장비만 !" → "1" · 12-15 "응응 1" · 기획 docs/팀/게시판/뼈대/3바퀴/9z_프리셋_통째로.md)
+   = 지금 프리셋의 장비 + 보석 배치를 그 프리셋과 똑같이 (그 프리셋의 빈 칸은 여기도 빔 · 방패·유니크 짝이 그대로 옴) · 스킬·특성 비율·프리셋 번호는 그대로 · 장비는 같이 씀 (복사 X) · 강화(★)는 칸에 붙어 그대로
+   빠진 장비 = 프리셋 바꿀 때와 같은 길 (03 eqpApply·eqpBagFix: 다른 프리셋이 쓰면 🔖, 아니면 가방 · 보석은 보석함) · 모자란 보석 = 빈칸 + 빨간 점 (E.ms 기억 = 그 프리셋 것을 베낌)
+   줄 = 🔖에 장비가 있는 프리셋만 · 누르면 한 번 묻기 (되돌리기 없음) · 빌드가 바뀌면 (17y prfSig) 프리셋을 바꿀 때처럼 싸움 새로 시작 (12-15 기획+팀장 · 사용자 12-14 "층을 새로 시작하면 꼼수가 언되자나") = 17y cpStAllGo 감싸기 · 묻는 창 한 줄 = cpStCh */
+function cpStK(E){const q=new Set(E.st.map(x=>x&&x.id)),r=[];E.list.forEach((L,k)=>{if(k!==E.cur&&L&&L.eq&&Object.values(L.eq).some(id=>id&&q.has(id)))r.push(k)});return r}
+function cpStAH(E){const ks=cpStK(E);if(!ks.length)return "";return '<div class="cpsta">'+ks.map(k=>{const nm=pnm(k,"e");return '<button type="button" class="btn" onclick="cpStAll('+k+')"><span><i>프리셋 '+(k+1)+'</i>'+(nm?'「'+nm+'」':'')+'</span><b>장비 전부 끼우기</b></button>'}).join("")+'</div>'}
+/* 끼우면 빠질 장비 수 (가방 · 🔖) */
+function cpStOut(E,k){const L=E.list[k],w=new Set(Object.values(L&&L.eq||{}).filter(Boolean)),o=[];for(const sl of SLK){const it=S.eq[sl];if(it&&!w.has(it.id))o.push(it)}let st=0;for(const it of o)if(E.list.some((X,j)=>j!==E.cur&&X&&X.eq&&Object.values(X.eq).includes(it.id)))st++;return {n:o.length,st,bag:o.length-st}}
+/* 끼우면 빌드가 바뀌나 (칸마다 장비 id · 보석 배치가 지금과 다름 = 17y prfSig가 바뀜) → 묻는 창에 "싸움 새로 시작" 한 줄 */
+function cpStCh(E,k){const L=E.list[k];if(!L||!L.eq)return 0;const c=eqpSnap(),J=x=>JSON.stringify(x||null);for(const sl of SLK)if((L.eq[sl]||null)!==(c.eq[sl]||null)||J((L.so||{})[sl])!==J(c.so[sl]))return 1;return 0}
+function cpStAll(k){const E=eqpG(),L=E.list[k];if(!L||k===E.cur)return cpStWin();const o=cpStOut(E,k),lk=bsLk(k),nb=S.inv.length+o.bag,nm=pnm(k,"e"),t=o.n?'지금 장비 '+o.n+'개가 빠져요 → '+[o.bag?'가방 '+o.bag+'개':'',o.st?'🔖 '+o.st+'개':''].filter(Boolean).join(' · '):'빠지는 장비는 없어요';
+  popup("프리셋 "+(k+1)+(nm?" 「"+nm+"」":"")+" 장비 끼우기",'<div class="pr1m"><div class="pr1nt" style="color:var(--tx)">이 프리셋의 장비·보석을 지금 '+pr1Q(E.cur)+'에 똑같이 끼울까요?</div><div class="pr1nt">'+t+'</div>'+(o.bag&&nb>INVMAX?'<div class="pr1nt pr1ntk">가방이 '+nb+'/'+INVMAX+' 칸이 돼요 · 넘치면 새 장비는 분해돼요</div>':'')+(lk?'<div class="pr1nt pr1ntk">💎 보석 '+lk+'개가 모자라요 → 빈칸 (생기면 끼워요)</div>':'')+(cpStCh(E,k)?'<div class="pr1nt">🔄 끼우면 싸움이 새로 시작돼요</div>':'')+'<div class="pr1nt">스킬은 그대로 · 장비는 두 프리셋이 같이 써요</div></div>',[["아니요",()=>cpStWin()],["끼우기",()=>cpStAllGo(k)]])}
+function cpStAllGo(k){const E=eqpG(),L=E.list[k];if(!L||k===E.cur){closePop();return}const J=x=>JSON.parse(JSON.stringify(x)),c=E.cur,o=cpStOut(E,k);let r={n:0,mn:0};
+  E.list[c]=eqpSnap();window._cpSwT=performance.now();E.ms[c]=J(E.ms[k]||{});_bsSw=1;
+  try{r=eqpApply(J(L),c);E.list[c]=eqpSnap();eqpBagFix()}finally{_bsSw=0}
+  try{gemDirty()}catch(e){}S.hp=Math.min(S.hp,mhp());if(S.mp!=null)S.mp=Math.min(S.mp,mmp());bsDirty();tip=null;try{eqSig=""}catch(e){}
+  const q="프리셋 "+(k+1)+" 장비 전부 끼움",z=o.n?"빠진 장비 "+o.n+"개 → "+[o.bag?"가방 "+o.bag:"",o.st?"🔖 "+o.st:""].filter(Boolean).join(" · "):"",g=r.mn?"💎 보석 "+r.mn+"개 부족 → 빈칸 (생기면 끼워요)":"";
+  log(q+" (지금 "+pr1Q(c)+" · 스킬은 그대로)"+(z?" · "+z:"")+(g?" · "+g:""),r.mn?"b":"o");save();render();try{renderSheet()}catch(e){}
+  if(E.st.length)cpStWin(["✅ "+q+(r.mn?" · 💎"+r.mn+" 부족":""),0]);else{closePop();try{gToastNow("🔖 "+q,[z,r.mn?"💎"+r.mn+" 부족":""].filter(Boolean).join(" · "))}catch(e){}}}
 /* ===== 옛 저장 옮기기 (지금 직업을 처음 열 때 한 번, E.v=3 · 아무것도 안 사라짐) =====
    95 빌드 프리셋(E.v=2): 찬 빌드 N → 🎒 N(장비·보석) + 📜 N(스킬·탄/원소) + 🧩 N(🎒N·📜N + 보석 배치·대신 낀 기억 + 비율 + 탄/원소) · 이름 셋 다 같게 · 🔗 켬
    95 전(E.link·E.bag): 🎒·📜·🔗·이름 그대로 · 프리셋별 가방 → 보관함 하나로 · 🧩: 옛 🔗 켰던 사람 = 찬 🎒 번호마다 🧩 N(N·N, 비율 = 그 번호 비율) / 끈 사람 = 지금 세팅만 🧩 1
@@ -24585,7 +24634,7 @@ function ls6CmpH(it,cur){const req=ireq(it),ok=clsOk(it),wx=wtX(it),ub=ok?uqBad(
     /* 옵션: 02 itemCard opDiff와 같은 값 (꺼진 고유옵션은 빼고 회색 줄) */const uo=uqOffV(it),uc=cur&&cur.op?uqOffV(cur):"",A={},Bv={},N={},U={},OF={};
     (it.op||[]).forEach(x=>{const u=isUq(it,x);if(u)U[x.k]=1;if(x.u)N[x.k]=opNmU(x,it);if(uo&&u){OF[x.k]=(OF[x.k]||0)+x.v;return}A[x.k]=(A[x.k]||0)+x.v});
     (cur&&cur.op||[]).forEach(x=>{const u=isUq(cur,x);if(u){U[x.k]=1;if(x.u&&!N[x.k])N[x.k]=opNmU(x,cur)}if(!(uc&&u))Bv[x.k]=(Bv[x.k]||0)+x.v});
-    const ks=[...new Set([...Object.keys(A),...Object.keys(OF),...Object.keys(Bv)])],pv=k=>v=>opV(k,v),row=k=>{const so=N[k]&&opSkOff(k);return '<tr'+(U[k]?' class="uq"':'')+'><td>'+(N[k]||opNm(k))+(so?' <small>('+so+')</small>':'')+'</td><td>'+(Bv[k]?'+'+opV(k,Bv[k]):zr)+'</td><td>'+(A[k]?'+'+opV(k,A[k]):OF[k]?'<s>+'+opV(k,OF[k])+'</s>':zr)+'</td>'+(!A[k]&&OF[k]?'<td class="zr">꺼짐</td>':dd((A[k]||0)-(Bv[k]||0),pv(k),1e-4))+'</tr>'};
+    const ks=[...new Set([...Object.keys(A),...Object.keys(OF),...Object.keys(Bv)])],pv=k=>v=>opV(k,v),row=k=>{const so=N[k]&&opSkOff(k);return '<tr'+(U[k]?' class="uq"':'')+'><td>'+(N[k]||opNm(k))+(so?' <small>('+so+')</small>':'')+'</td><td>'+(Bv[k]?'+'+opV(k,Bv[k])+opRgK(cur,k,x=>!(uc&&isUq(cur,x)),1):zr)+'</td><td>'+(A[k]?'+'+opV(k,A[k])+opRgK(it,k,x=>!(uo&&isUq(it,x)),1)/* 14b 범위 */:OF[k]?'<s>+'+opV(k,OF[k])+'</s>':zr)+'</td>'+(!A[k]&&OF[k]?'<td class="zr">꺼짐</td>':dd((A[k]||0)-(Bv[k]||0),pv(k),1e-4))+'</tr>'};
     ks.filter(k=>!U[k]).forEach(k=>h+=row(k));const uk=ks.filter(k=>U[k]);if(uk.length){h+='<tr class="hd"><td colspan="4">✦ 고유옵션'+(uo?' <span class="dn">· 꺼짐: '+uo+'</span>':'')+'</td></tr>';uk.forEach(k=>h+=row(k));{const q=uqTblL(it);if(q)h+='<tr><td colspan="4">'+q+'</td></tr>'}/* 고유옵션 표 70% 규칙 (14 uqTblL) */}
     /* 소켓·보석 (opDiff와 같음: 빈 소켓이 있으면 새 장비로 이동, 없으면 보석함으로) */const so=(cur&&cur.so||[]).filter(Boolean);let e=(it.so||[]).filter(x=>!x).length;
     h+='<tr class="hd"><td colspan="4">💎 소켓 '+(cur?(cur.so||[]).length:0)+' → '+(it.so||[]).length+'</td></tr>';so.forEach(g=>{const mv=e>0;if(mv)e--;h+='<tr class="gm"><td colspan="4"><span class="otag '+(mv?'mv">이동':'rm">보석함으로')+'</span>'+GEM[g.gk].ic+' '+gemDesc(g.gk,g.gg)+'</td></tr>'})}
@@ -27412,7 +27461,7 @@ function psvDr(f,th,a){const r0=Math.random;PSVD.r0=r0;Math.random=psvRn;try{ret
  stepProj=L(stepProj);fAggStep=L(fAggStep);spStep=L(spStep);smStep=L(smStep);mqStep=L(mqStep);bpStep=L(bpStep);dqStep=L(dqStep);auAggro=L(auAggro);regenStep=L(regenStep);bossIntroStep=L(bossIntroStep);arcStep=L(arcStep);splStep=L(splStep);trpStep=L(trpStep);turStep=L(turStep);burnStep=L(burnStep);stepWorld=L(stepWorld);txGc=L(txGc);dmMg=L(dmMg);dpsTick=L(dpsTick);dcTick=L(dcTick);lsFlush=L(lsFlush);camUpd=L(camUpd);hkqRxUp=L(hkqRxUp)}
 
 /* ===== 🔄 프리셋을 바꾸면 싸움을 새로 시작 (12-14 밤 · 사용자 "프리셋 바뀌면 해당층 재시작 해야할듯? 싸움중에 바뀌니까 이상한데" · "층을 새로 시작하면 꼼수가 언되자나" → 1번 "추천으로 해보자" · 기획 docs/팀/게시판/뼈대/3바퀴/9z_프리셋_층재시작.md) =====
-   부르는 곳 = 15l cpUse (맨 위 프리셋 줄 · ⋯ 창 [이 프리셋으로 바꾸기] · 빈 칸 · 빌드 창 bsPick) 감싸기 하나 · 스킬 하나·장비 하나·⚡ 자동으로 끼기는 그대로 (cpUse를 안 지남)
+   부르는 곳 = 15l cpStAllGo ([프리셋 N 장비 전부 끼우기] · 12-15 · 빌드가 바뀔 때만 · 아래 감싸기) · 15l cpUse (맨 위 프리셋 줄 · ⋯ 창 [이 프리셋으로 바꾸기] · 빈 칸 · 빌드 창 bsPick) 감싸기 하나 · 스킬 하나·장비 하나·⚡ 자동으로 끼기는 그대로 (cpUse를 안 지남)
    같은 빌드로 바뀌면 (복사해서 새로 = 장비·스킬·특성·보석·탄/원소가 다 같음) 새로 하지 않음 = prfSig
    새로 = 화면의 몹 (같은 한 방에 HP 0이 된 적은 먼저 처치 = 07 spawn #44와 같음) · 날던 탄 · 몹 공격 줄 · 버프 (buf) · 대기 (scd · 07 cdReset = 보스 시작과 같은 줄) · 내 상태 이상 · 🎃 허수아비
      · 스킬 파일의 싸움 상태 (모은 수·켜짐·시계·소환수·포대·장판·덫·줄) = 게임을 켠 순간의 값으로 되돌림 (PRFG 표 · 켠 순간 = 이 파일이 맨 뒤라 16 load 뒤 · 첫 그림 전)
@@ -27464,17 +27513,20 @@ function prfFoe(n){if(!S||dead>0||!(S.hp>0))return 0;const dg=typeof GDG!="undef
   if(wb&&bossMode){bossEnd=E0;if(T0!=null)window._tpS=T0}S.hp=Math.min(h0,mhp());if(m0!=null)S.mp=Math.min(m0,mmp());
   prfN(wb?"boss":dg?"dg":"foe");return 1}
 const PRFT="🔄 싸움 새로 시작";
-function prfGo(){if(!S||!S.cls||(typeof rbBusy!="undefined"&&rbBusy))return 0;const n=gnow();PRFQ.go++;
+function prfGo(t){if(!S||!S.cls||(typeof rbBusy!="undefined"&&rbBusy))return 0;const n=gnow();PRFQ.go++;
   try{prfDue()}catch(e){console.error(e)}
   try{buf={};scd={}}catch(e){console.error(e)}
   try{prfPut()}catch(e){console.error(e)}
   try{dc=null;meZsClr();combo=0;tkW=1;tkA=-1e9}catch(e){console.error(e)}
   try{cdReset(n)}catch(e){console.error(e)}
   let f=0;try{f=prfFoe(n)}catch(e){console.error(e)}
-  try{log("🔄 프리셋을 바꿔서 싸움을 새로 시작해요 (층 막대는 그대로)","o");if(f)addText(PX,PY-100*Math.max(.8,SZ),PRFT,"#9fd8ff",0,1)}catch(e){}
+  try{log(t||"🔄 프리셋을 바꿔서 싸움을 새로 시작해요 (층 막대는 그대로)","o");if(f)addText(PX,PY-100*Math.max(.8,SZ),PRFT,"#9fd8ff",0,1)}catch(e){}
   Promise.resolve().then(()=>{try{const e=$("gtoast"),s=e&&!e.hidden&&e.querySelector("small");if(s&&s.textContent.indexOf(PRFT)<0){const o=s.textContent;s.textContent=PRFT;if(o)s.append(document.createElement("br"),o)}}catch(er){}});/* 따로 한 줄 (360에서 한 줄로 이으면 알림이 화면 밖으로) · 다음 알림이 textContent를 덮으면 br도 사라짐 */
   return 1}
 {const _cu=cpUse;cpUse=function(k,q){let a=null,c0=null;try{if(S&&S.cls){a=prfSig();c0=eqpG().cur}}catch(e){}const r=_cu.apply(this,arguments);try{if(a!=null&&eqpG().cur!==c0&&prfSig()!==a)prfGo()}catch(e){console.error(e)}return r}}
+/* 🔖 [프리셋 N 장비 전부 끼우기] = 빌드가 바뀌면 (prfSig) 프리셋을 바꿀 때처럼 새로 · 알림이 뜨면 아랫줄 앞 PRFT (prfGo) · 🔖 창이 다시 열리면 (알림 X) 그 창 맨 위 글 아래에 PRFT */
+{const _ca=cpStAllGo;cpStAllGo=function(k){let a=null,M=null,r;const W=cpStWin;try{if(S&&S.cls)a=prfSig()}catch(e){}cpStWin=function(m){M=m||null;return W.apply(this,arguments)};try{r=_ca.apply(this,arguments)}finally{cpStWin=W}
+  try{if(a!=null&&prfSig()!==a&&prfGo("🔄 장비를 바꿔서 싸움을 새로 시작해요 (층 막대는 그대로)")&&M&&!M[1])cpStWin([M[0]+"<br>"+PRFT,0])}catch(e){console.error(e)}return r}}
 try{prfSnap()}catch(e){console.error(e)}
 
 /* ===== 🔄 다시 붙는 보스 = 싸움을 새로 시작 (12-15 · 사용자 "보스 계속 잡을때 (층이 새로 시작하는거니 초기화 되어야 되지 않을까!? )" → 1번 "다시 붙는 보스만" · 기획 docs/팀/게시판/뼈대/3바퀴/9z_보스계속_새로시작.md) =====
@@ -27501,7 +27553,9 @@ window._bfrV=()=>({n:BFRQ.n,k:BFRQ.k});
    나가기 = 밀기 막대를 옆으로 끝까지 · 폰 뒤로 단추 (절전만 풂, "게임을 끌까요?" 창 X) · 그냥 누름은 안 먹음 · 상태는 저장 안 함 (새로고침 = 평소 화면)
    그림 끔 = 개발 스위치 psvOn()/psvOff() (17xz · 있을 때만 부름, 없으면 까만 판만 덮음) · 화면 켜 두기 (17l kscSet)는 끄지 않음 · 싸움·피해 숫자·난수는 안 건드림 (Math.random 안 씀)
    이름 = 접두어 slp/SLP (psv… = 개발 스위치 · ps… = 스킬 칸이라 피함) */
-const SLP={on:0,t0:0,i:0,k:0,g:0,n:0,tm:null,el:null,b:null,q:{},x:0,dn:null};
+const SLP={on:0,t0:0,i:0,k:0,g:0,n:0,tm:null,el:null,b:null,q:{},x:0,dn:null,ft:null};
+/* 부드럽게 (12-15 사용자 "절전모드 들어갈때랑 풀릴때 부드럽게 되면 좋겠음") = 까만 판 흐려짐 (css .slp-v) · [들어감 ms = 다 까매진 뒤 그림 끔, 풀림 ms = 다 걷힌 뒤 숨김] · 그동안도 판이 누름을 막음 */
+const SLPF=[360,320];
 /* 1분마다 옮길 자리 (난수 X = 싸움 난수 차례를 안 건드림) · [글 묶음 x, y, 밀기 막대 x] px */
 const SLPM=[[0,0,0],[-12,-14,-6],[10,12,5],[-8,16,-3],[13,-10,7],[-14,6,-7],[6,-18,3],[0,14,0]];
 const SLPB=[1,-1,-3,-1];/* 반디 위아래 (px) · 1초에 한 칸 */
@@ -27521,7 +27575,7 @@ function slpEl(){if(SLP.el)return SLP.el;const o=document.createElement("div");o
   o.addEventListener("touchmove",e=>{e.stopPropagation();if(e.cancelable)e.preventDefault()},{passive:false});
   /* 밀기 막대: 막대 어디서 시작해도 손잡이가 손가락을 따라 옆으로 · 끝 85% 넘게 밀고 떼면 풂 · 덜 밀면 제자리로 */
   const sl=o.querySelector(".slp-sl"),k=o.querySelector(".slp-k"),mx=()=>Math.max(1,sl.clientWidth-8-k.offsetWidth),put=x=>{SLP.x=x;k.style.transform=x?"translateX("+x+"px)":""};
-  const end=e=>{if(!SLP.dn||(e&&e.pointerId!==SLP.dn.id))return;const ok=SLP.x>=mx()*.85;SLP.dn=null;if(ok){put(0);slpOff();return}k.classList.add("slp-bk0");put(0)};
+  const end=e=>{if(!SLP.dn||(e&&e.pointerId!==SLP.dn.id))return;const ok=SLP.x>=mx()*.85;SLP.dn=null;if(ok){slpOff();return}/* 손잡이는 끝에 둔 채 흐려짐 (다음 들어갈 때 slpGo가 제자리로) */k.classList.add("slp-bk0");put(0)};
   sl.addEventListener("pointerdown",e=>{if(!SLP.on||SLP.dn)return;SLP.dn={id:e.pointerId,x:e.clientX};k.classList.remove("slp-bk0");try{sl.setPointerCapture(e.pointerId)}catch(er){}});
   sl.addEventListener("pointermove",e=>{const d=SLP.dn;if(!d||e.pointerId!==d.id)return;put(Math.max(0,Math.min(mx(),e.clientX-d.x)))});
   sl.addEventListener("pointerup",end);sl.addEventListener("pointercancel",e=>{if(SLP.dn&&e.pointerId===SLP.dn.id){SLP.dn=null;k.classList.add("slp-bk0");put(0)}});
@@ -27539,12 +27593,18 @@ function slpDraw(){const o=SLP.el;if(!o||!S)return;const q=SLP.q;
   {const y=SLPB[SLP.i%SLPB.length]+"px",bo=o.querySelector(".slp-bo"),t="translateY("+y+")";if(bo.style.transform!==t)bo.style.transform=t}
   {const M=SLPM[Math.floor(SLP.i/60)%SLPM.length],k=M.join(",");if(q.mv!==k){q.mv=k;o.style.setProperty("--slp-dx",M[0]+"px");o.style.setProperty("--slp-dy",M[1]+"px");o.style.setProperty("--slp-sx",M[2]+"px")}}}
 function slpTk(){if(!SLP.on)return;SLP.i++;try{slpDraw()}catch(e){console.error(e)}}
-function slpGo(){if(SLP.on||!S||!S.cls)return;const o=slpEl();SLP.on=1;SLP.t0=Date.now();SLP.i=SLP.k=SLP.g=SLP.n=0;SLP.q={};SLP.dn=null;SLP.x=0;{const k=o.querySelector(".slp-k");k.classList.remove("slp-bk0");k.style.transform=""}
-  try{if(typeof ls6Mn=="function")ls6Mn(false)}catch(e){}kscSet(true)/* 화면은 켜 둠 (까맣게) */;slpDraw();o.hidden=false;
-  try{if(typeof psvOn=="function")psvOn()}catch(e){console.error(e)}clearInterval(SLP.tm);SLP.tm=setInterval(slpTk,1000)}
-function slpOff(){if(!SLP.on)return;SLP.on=0;clearInterval(SLP.tm);SLP.tm=null;SLP.dn=null;try{if(typeof psvOff=="function")psvOff()}catch(e){console.error(e)}if(SLP.el)SLP.el.hidden=true}
-/* 폰 뒤로 단추 (자바 → 17l arcadiaBack): 절전 중이면 절전만 풂 (묻기 창 X) */
-{const _b=window.arcadiaBack;window.arcadiaBack=function(){if(SLP.on){slpOff();return true}return _b?_b.apply(this,arguments):false}}
+function slpGo(){if(SLP.on||!S||!S.cls)return;const o=slpEl(),w=o.hidden;SLP.on=1;SLP.t0=Date.now();SLP.i=SLP.k=SLP.g=SLP.n=0;SLP.q={};SLP.dn=null;SLP.x=0;{const k=o.querySelector(".slp-k");k.classList.remove("slp-bk0");k.style.transform=""}
+  try{if(typeof ls6Mn=="function")ls6Mn(false)}catch(e){}kscSet(true)/* 화면은 켜 둠 (까맣게) */;slpDraw();
+  /* 흐려지며 까매짐 (풀리는 중이었으면 그 자리에서 되돌아옴) → 다 까매진 뒤 그림 끔 = 그동안 게임은 그대로 그려져 아래에서 어두워짐 */
+  clearTimeout(SLP.ft);o.hidden=false;if(w){o.classList.remove("slp-v");void o.offsetWidth}o.classList.add("slp-v");
+  SLP.ft=setTimeout(()=>{SLP.ft=null;if(!SLP.on)return;try{if(typeof psvOn=="function")psvOn()}catch(e){console.error(e)}},SLPF[0]);
+  clearInterval(SLP.tm);SLP.tm=setInterval(slpTk,1000)}
+/* 풀기 = 그림 먼저 켬 (판 아래 게임이 다시 그려짐) → 판이 걷힘 → 숨김 · 걷히는 동안도 판이 누름을 막음 */
+function slpOff(){if(!SLP.on)return;SLP.on=0;clearInterval(SLP.tm);SLP.tm=null;SLP.dn=null;clearTimeout(SLP.ft);SLP.ft=null;try{if(typeof psvOff=="function")psvOff()}catch(e){console.error(e)}
+  const o=SLP.el;if(!o)return;o.classList.remove("slp-v");SLP.ft=setTimeout(()=>{SLP.ft=null;if(!SLP.on&&SLP.el)SLP.el.hidden=true},SLPF[1])}
+function slpFo(){return !SLP.on&&!!SLP.el&&!SLP.el.hidden}/* 걷히는 중 */
+/* 폰 뒤로 단추 (자바 → 17l arcadiaBack): 절전 중이면 절전만 풂 (묻기 창 X) · 걷히는 0.3초 동안 한 번 더 = 먹기만 (두 번 눌러 "게임을 끌까요?"가 바로 뜨지 않게) */
+{const _b=window.arcadiaBack;window.arcadiaBack=function(){if(SLP.on){slpOff();return true}if(slpFo())return true;return _b?_b.apply(this,arguments):false}}
 /* 🌙 단추 · 세로·큰 화면 = 🔍 보통(#camb, 15n camBtn) 바로 아래 같은 모양 */
 function slpBtn(){const c=$("camb");if(!c)return;let b=SLP.b;if(!b){b=SLP.b=document.createElement("button");b.id="slpb";b.type="button";b.className="spd";b.innerHTML='<i class="slp-mn"></i>절전';b.onclick=slpGo}if(c.nextElementSibling!==b)c.after(b)}
 {const _c=camBtn;camBtn=function(){const r=_c.apply(this,arguments);try{slpBtn()}catch(e){console.error(e)}return r}}
