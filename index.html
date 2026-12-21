@@ -4491,6 +4491,9 @@ body.npg-op #tuc,body.npg-op #tucr,body.npg-op #tucd,body.npg-op #tucm,body.npg-
 #npg-ch button{flex:none;min-width:82px;height:40px;padding:0 12px;border:1px solid var(--ln0);border-radius:6px;background:var(--pan2);font-size:13px;white-space:nowrap}
 #npg .npg-go{background:var(--gd);border-color:var(--gd);color:var(--ong);font-weight:700}
 #npg-mp{grid-area:mp;position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse 75% 60% at 50% 48%,#141126,#0a0816 55%,#040309)}
+#npg.npg-lk #npg-cv,#npg.npg-lk #npg-fx,#npg.npg-lk #npg-nm{opacity:.35;filter:grayscale(.7)}
+#npg.npg-lk #npg-mp::after{content:attr(data-lk);position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:8px 16px;border:1px solid var(--ln0);border-radius:8px;background:#0a0816e6;color:#fff;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+.bnav .mbtn.npg-lkb{opacity:.5}
 #npg-mp canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:auto;border:0;margin:0;max-width:none}
 #npg-fx,#npg-nm{pointer-events:none}
 #npg-zm{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
@@ -5080,13 +5083,13 @@ body.ls6 .cstm-p{flex-direction:column;gap:0;padding:4px 2px 0}
 :is(#_b#_b#_b,body.bru) #sheet .stz-tb>button.on:not(:where(.pks *,#tip *)){border-color:#0000!important;border-radius:0!important;box-shadow:none!important;background:var(--bru-g) 40% 50%/110% 110% no-repeat border-box!important;color:#fff6dc!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
 
 /* 🔆 전투 칸 아래 띠 밝게 (사용자 12-21 밤 "이부분 새카매서 잘 안보이고") = DPS · fps · 현재 세팅 · 등반/던전 막대 · 분당/시간당 · 경험치 줄
-   색·바탕·그림자·투명도만 (자리·크기·여백·테두리 폭·글자 크기 X) · 앞말 :is(#_b#_b#_b#_b,body) = 붓결(brush.css 4칸)·옛 스킨 !important를 이기는 무게 · 맨 끝에 붙음 */
-:is(#_b#_b#_b#_b,body) #rtw:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #rtw.mcl:not(:where(.pks *,#tip *)){background:linear-gradient(90deg,#232a3cf2,#1d2333ea 70%,#1d233399)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 1px 3px #000a!important}
-:is(#_b#_b#_b#_b,body) #rtw .rth b:not(:where(.pks *,#tip *)){color:#ffe2a0!important}
+   색·바탕·그림자·투명도만 (자리·크기·여백·테두리 폭·글자 크기 X) · 앞말 :is(#_b#_b#_b#_b,body) = 붓결(brush.css 4칸)·옛 스킨 !important를 이기는 무게 · 맨 끝에 붙음 · 12-21 밤 둘째 "하단부분 계속 가림" → 띠 전체 바탕은 비우고 글 칸·막대에만 바탕 */
+:is(#_b#_b#_b#_b,body) #rtw:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #rtw.mcl:not(:where(.pks *,#tip *)){background:none!important;box-shadow:none!important}
+:is(#_b#_b#_b#_b,body) #rtw .rth b:not(:where(.pks *,#tip *)){color:#ffe2a0!important;background:#1d2333e6!important;border-radius:3px;box-shadow:0 0 0 2px #1d2333e6!important;text-shadow:0 1px 2px #000!important}
 :is(#_b#_b#_b#_b,body) #rtw .rtp:not(:where(.pks *,#tip *)){background:#3a4256!important;box-shadow:0 0 0 1px #aab8d888,inset 0 1px 2px #0008!important}
 :is(#_b#_b#_b#_b,body) #rtwf:not(:where(.pks *,#tip *)){opacity:1!important;background:linear-gradient(90deg,#c27a1e,#ffc94a 70%,#fff2c4)!important}
 :is(#_b#_b#_b#_b,body) #rtwp:not(:where(.pks *,#tip *)){color:#fff!important;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000!important}
-:is(#_b#_b#_b#_b,body) #rtw .rte:not(:where(.pks *,#tip *)){color:#d4dbe8!important}
+:is(#_b#_b#_b#_b,body) #rtw .rte:not(:where(.pks *,#tip *)){color:#d4dbe8!important;background:#1d2333e6!important;border-radius:4px!important;box-shadow:0 0 0 1px #aab8d855!important}
 :is(#_b#_b#_b#_b,body) #rtw .rte b:not(:where(.pks *,#tip *)){color:#fff!important}
 :is(#_b#_b#_b#_b,body) #rtw .rts:not(:where(.pks *,#tip *)){filter:none!important}
 :is(#_b#_b#_b#_b,body) #dpsb:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #sstb:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #fpsb:not(:where(.pks *,#tip *)){background:#262d40f0!important;box-shadow:0 0 0 1px #aab8d866,0 1px 3px #000a!important}
@@ -5095,6 +5098,9 @@ body.ls6 .cstm-p{flex-direction:column;gap:0;padding:4px 2px 0}
 :is(#_b#_b#_b#_b,body) .expbar:not(:where(.pks *,#tip *)){background:#2c3346!important;box-shadow:inset 0 1px 0 #ffffff22!important}
 :is(#_b#_b#_b#_b,body) .expbar i:not(:where(.pks *,#tip *)){background:linear-gradient(90deg,#c27a1e,#ffc94a 80%,#fff2c4)!important}
 :is(#_b#_b#_b#_b,body) .expbar span:not(:where(.pks *,#tip *)){color:#fff!important;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000!important}
+/* 주인공 몸이 겹친 칸만 흐리게 (js 17zz_botfade · 투명도만 = 자리 0px) */
+:is(#_b#_b#_b#_b,body) :is(#sstb,#rte,#dpsb,#fpsb,#rtwt):not(:where(.pks *,#tip *)){transition:opacity .25s}
+:is(#_b#_b#_b#_b,body) :is(#sstb,#rte,#dpsb,#fpsb,#rtwt).bbfd:not(:where(.pks *,#tip *)){opacity:.25!important}
 
 </style>
 </head>
@@ -5592,10 +5598,10 @@ const TTB={t1:{atk:.001},t2:{hp:.001},t3:{atk:.001},t4:{gold:.002},t5:{exp:.002}
 /* 🎁 드롭률 칭호 (사용자 12-20 "1 / 칭호는 많아질테니") = 한 칭호 한 줄 [id, 이름, 색, 얻는 법, 지금 수, 필요한 수, 덤] · 새 칭호도 여기에 한 줄만 (덤 글·합계·상세 능력치 몫은 저절로) · 저장에 이미 있는 수만 셈 = 옛 진행도 바로 · 숫자 [임시] */
 const TTD={drop:.002};function legN(){return (S.leg||0)+((S.adl||{}).n||0)}/* 얻은 전설 이상 = 가방·받은 장비 (S.leg) + 🔨 전설 자동 분해 (17zr_rift_drop) */
 for(const [id,n,c,d,f,N,b] of [
-  ["tr1","균열에 발 들인 자","#b98cff","🌀 균열 1단계 깸",()=>(S.rft||{}).b,1,TTD],
-  ["tr5","틈새를 걷는 자","#b98cff","🌀 균열 5단계 깸",()=>(S.rft||{}).b,5,TTD],
-  ["tr10","균열의 사냥꾼","#b98cff","🌀 균열 10단계 깸",()=>(S.rft||{}).b,10,TTD],
-  ["tr25","균열의 지배자","#d9b3ff","🌀 균열 25단계 깸",()=>(S.rft||{}).b,25,TTD],
+  ["tr1","균열에 발 들인 자","#b98cff","🌀 균열 1단계 깸",()=>rftAB(),1,TTD],
+  ["tr5","틈새를 걷는 자","#b98cff","🌀 균열 5단계 깸",()=>rftAB(),5,TTD],
+  ["tr10","균열의 사냥꾼","#b98cff","🌀 균열 10단계 깸",()=>rftAB(),10,TTD],
+  ["tr25","균열의 지배자","#d9b3ff","🌀 균열 25단계 깸",()=>rftAB(),25,TTD],
   ["tl10","전설을 쫓는 자","#ff9a3a","전설 등급 이상 장비 10개 획득",legN,10,TTD],
   ["tl100","전설의 창고지기","#ff9a3a","전설 등급 이상 장비 100개 획득",legN,100,TTD],
   ["tg10","대장간의 단골","#ffb86b","🛡️ 장비 던전 10단계 깸",()=>(S.dgB||{}).gear,10,TTD],
@@ -6251,15 +6257,16 @@ function killMon(){frzKill();dpsAcc(mon);const m=mon,firstB=m.kind=="b"&&(S.fl||
   if(kd>0&&m._wa&&gnow()>=marrive&&!wb&&kind!="e"){let t1=gnow()+(1-Math.min(.999,Math.max(0,mAcc)))*mIv(m);while(t1<gnow()+kd){dQ.push({at:t1,m});t1+=mIv(m)}}
   m._lx=MX;m._ly=MY;ghosts.push({m,t0:gnow()+kd,x:MX,y:MY});kfxKill(m,MX,MY,kd);mSplit(m,MX,MY,kd);
   if(m.add){if(kd>0)rQ.push({at:gnow()+kd,f:()=>sapRw(m),dc:window._dc||0});else sapRw(m);spawn(Math.max(0,kd-prExtra()));saveK();render();return}
-  const rw=()=>{const G=gemSum(),lk=Math.random()<G.luck,LR=lowR(),dm=dropX()*LR,QR=gdqR(),QN=QR*gdqF()/* 💎 GDQ */,mg=LR<1?Math.round(m.g*LR):m.g,mx=LR<1?Math.round(m.x*LR):m.x/* 📉 lowR 골드·경험치 */;S.gold+=mg*(lk?2:1);effRec(mx*(lk?2:1),mg*(lk?2:1),kind);if(lk)addText(m._lx,m._ly-55,"🍀 x2","#8fff8f",0);log(m.n+" 처치 (+"+mg+"G, "+xTxt(mx)+")","g");gain(mx*(lk?2:1));/* 🍀 행운석 = 경험치도 2배 (2026-11-11) */if(S.hp>0){const h0=S.hp;S.hp=Math.min(mhp(),S.hp+Math.floor(mhp()*KHP));khpTx(S.hp-h0)}S.km++;S.tk=(S.tk||0)+1;
-    if(wb){log("👑 보스를 쓰러뜨렸습니다!","o");S.bs++;S.bk=(S.bk||0)+1;gdqG(1,LR*QR*Math.max(1,gdqF()))/* 👑 보스 특수 = 1등급 · 1000층 2개 (9z9c ②) */;for(let i=0;i<GDQ.b;i++)gdqG(0,LR*QN);if(lowOk(LR))kxDrop(gdqBd(firstB))/* 🎁 보스 상자 = 같은 dropIt을 상자에 담음 (16b kxDrop · 12-07) · 👑 보스 장비 1개 확정 (성장 2차 a1): 희귀↑, 그 층 첫 처치면 영웅↑ */}
-    else if(kind=="e"){S.ek=(S.ek||0)+1;if(Math.random()<idr(.2)*dm)dropIt(1);gdqG(0,GDQ.g*dm*QN*fpM("g"),1);gdqG(1,GDQ.sg*dm*QR*fpM("g"),1)}
-    else{if(kind=="el"){S.elk=(S.elk||0)+1;const ed=lowOk(LR),eg=ed?dropIt(2):null;gdqG(0,LR*QN*GDQ.e);gdqG(1,GDQ.se*dm*QR*fpM("g"),1);log("✨ 정예 몬스터 처치!"+(ed?" "+(eg?"희귀 이상 장비":"장비 파편")+" 획득":""),"o")}for(let r=0;r<(lk?2:1);r++){if(Math.random()<idr(.08)*dm)dropIt(0);gdqG(0,GDQ.n*dm*QN*fpM("g"),1);gdqG(1,GDQ.s*dm*QR*fpM("g"),1)}}
-    if(Math.random()<.35)S.etc[zone]=(S.etc[zone]||0)+1;checkQ()};
+  const rw=()=>kmRw(m,kind,firstB);
   if(wb){rw();bossMode=false;if((S.fl||1)>=TOPF)topWin();_fhF=S.fl||1;_fhT=gnow()+kd+bdEnd(m);floorClear()}
   else if(kind=="e"){rw();window._skipN=crushN(m);floorClear()}
   else{flAdd(m,S.fk||0)/* 🟪 층 막대 = 무게만큼 (보통 1 · 정예 FLB.w) */;if(S.fk==FLK()&&!owNow()){log("⚠️ 문지기가 나타났습니다!","b");addText(MX,MY-45,"⚠️ 문지기 출현!","#ffcc33",kd+300,1)}if(kd>0)rQ.push({at:gnow()+kd,f:rw,dc:window._dc||0});else rw()}
   spawn(Math.max(0,kd-prExtra())+(wb?bdEnd(m):kind=="e"?450:0));/* (2026-11-15 사용자 "쉬는 시간 없게") 처치 뒤 숨 고르기 250/(1+공속) 없앰 = 칼이 닿는 순간 다음 적에게 */saveK();render()}
+function kmRw(m,kind,firstB){/* 처치 보상 (killMon 안 rw를 밖으로 · 12-21 👑 정상 결전 승리 = 1000층 주인 처치 보상과 같게 17zs sftLord가 부름) */const wb=kind=="b";const G=gemSum(),lk=Math.random()<G.luck,LR=lowR(),dm=dropX()*LR,QR=gdqR(),QN=QR*gdqF()/* 💎 GDQ */,mg=LR<1?Math.round(m.g*LR):m.g,mx=LR<1?Math.round(m.x*LR):m.x/* 📉 lowR 골드·경험치 */;S.gold+=mg*(lk?2:1);effRec(mx*(lk?2:1),mg*(lk?2:1),kind);if(lk)addText(m._lx,m._ly-55,"🍀 x2","#8fff8f",0);log(m.n+" 처치 (+"+mg+"G, "+xTxt(mx)+")","g");gain(mx*(lk?2:1));/* 🍀 행운석 = 경험치도 2배 (2026-11-11) */if(S.hp>0){const h0=S.hp;S.hp=Math.min(mhp(),S.hp+Math.floor(mhp()*KHP));khpTx(S.hp-h0)}S.km++;S.tk=(S.tk||0)+1;
+    if(wb){log("👑 보스를 쓰러뜨렸습니다!","o");S.bs++;S.bk=(S.bk||0)+1;gdqG(1,LR*QR*Math.max(1,gdqF()))/* 👑 보스 특수 = 1등급 · 1000층 2개 (9z9c ②) */;for(let i=0;i<GDQ.b;i++)gdqG(0,LR*QN);if(lowOk(LR))kxDrop(gdqBd(firstB))/* 🎁 보스 상자 = 같은 dropIt을 상자에 담음 (16b kxDrop · 12-07) · 👑 보스 장비 1개 확정 (성장 2차 a1): 희귀↑, 그 층 첫 처치면 영웅↑ */}
+    else if(kind=="e"){S.ek=(S.ek||0)+1;if(Math.random()<idr(.2)*dm)dropIt(1);gdqG(0,GDQ.g*dm*QN*fpM("g"),1);gdqG(1,GDQ.sg*dm*QR*fpM("g"),1)}
+    else{if(kind=="el"){S.elk=(S.elk||0)+1;const ed=lowOk(LR),eg=ed?dropIt(2):null;gdqG(0,LR*QN*GDQ.e);gdqG(1,GDQ.se*dm*QR*fpM("g"),1);log("✨ 정예 몬스터 처치!"+(ed?" "+(eg?"희귀 이상 장비":"장비 파편")+" 획득":""),"o")}for(let r=0;r<(lk?2:1);r++){if(Math.random()<idr(.08)*dm)dropIt(0);gdqG(0,GDQ.n*dm*QN*fpM("g"),1);gdqG(1,GDQ.s*dm*QR*fpM("g"),1)}}
+    if(Math.random()<.35)S.etc[zone]=(S.etc[zone]||0)+1;checkQ()}
 /* 보스 쓰러짐 연출 길이(ms, 사라짐 포함) = frame의 ghosts 지우는 시각과 같음. 이때까지 다음 층 배경·몬스터를 미룸 (최소 450 = 예전 간격) */
 function bdEnd(m){const D=m&&MSP[m.sp];return D?Math.max(450,(D.dd||600)+(D.dd?350:250)):450}
 function killDue(){const m=mon;if(projMode())return true;if(m.doomAt)return gnow()>=m.doomAt;if(m.kind=="b"||m.kind=="e"){const kd=pHit+impEnd()-gnow();if(kd>0){m.doomAt=gnow()+kd;return false}}return true}
@@ -11891,9 +11898,9 @@ function chNew(k,nm){save();CH.ch.push({_new:k,cnm:nm,t:Date.now()});CH.cur=CH.c
 function chGo(i){if(!CH||!CH.ch[i]||i===CH.cur){closePop();return}save();CH.ch[i].t=Date.now();CH.cur=i;chW();window._noSv=1;location.reload()}
 /* ⚡ 칭호 = 그 캐릭터 ⚡1 각성 이름 (얻은 것만 · 무기 회색 판정은 지금 캐릭터만) */
 function chAwT(x){try{const id=Array.isArray(x.awl)?x.awl[0]:null,a=id&&typeof AWI!='undefined'?AWI[id]:null;if(!a||!x.awk||!x.awk[id])return '';if(x===S&&awWhyW(id))return '';return ' <i style="font-style:normal;font-size:var(--fs-small,10px);vertical-align:1px;color:#1a1208;background:linear-gradient(#ffe08a,#d9a43a);border-radius:6px;padding:0 4px;font-weight:800;white-space:nowrap">⚡ '+escH(a.n)+'</i>'}catch(e){return ''}}
-function chList(){const L=chLive(),SN={};for(const it of S.sto||[])if(it&&it.c){const q=SN[it.c]=SN[it.c]||[0,0];q[it.sb?0:1]++};/* 📦 직업마다 창고 장비 수 · 🌙 방치는 지금 캐릭터만 (성장 2차 8c) */const rows=L.map(([x,i])=>{const c=CLS[x.cls||x._new],cur=i===CH.cur,sn=SN[x.cls||x._new]||[0,0];return '<div class="chrw"><button class="chrc'+(cur?' cur':'')+'" onclick="chGo('+i+')"><span class="ci">'+c.ic+'</span><span class="ct"><b>'+escH(x.cnm||c.n)+chAwT(x)+'</b><small>'+c.n+' · Lv '+(x.lv||1)+' · '+(x.fl||1)+'층 (최고 '+(x.best||0)+')</small><small>'+(cur?'<span style="color:#9fd8ff">🌙 방치 보상 받는 중</span>':'💤 방치 X')+(sn[0]+sn[1]?' · <span style="color:#ffd77a">'+[sn[0]?'📦 '+sn[0]:'',sn[1]?'📮 '+sn[1]:''].filter(Boolean).join(' · ')+'</span>':'')+'</small></span><small class="cg">'+(cur?'지금':'바꾸기')+'</small></button>'+(L.length>1?'<button class="chdl" onclick="chDelAsk('+i+')" aria-label="지우기">🗑️</button>':'')+'</div>'});
+function chList(){const L=chLive(),SN={};for(const it of S.sto||[])if(it&&it.c){const q=SN[it.c]=SN[it.c]||[0,0];q[it.sb?0:1]++};/* 📦 직업마다 창고 장비 수 · 🌙 방치는 지금 캐릭터만 (성장 2차 8c) */const rows=L.map(([x,i])=>{const c=CLS[x.cls||x._new],cur=i===CH.cur,sn=SN[x.cls||x._new]||[0,0];return '<div class="chrw"><button class="chrc'+(cur?' cur':'')+'" onclick="chGo('+i+')"><span class="ci">'+c.ic+'</span><span class="ct"><b>'+escH(x.cnm||c.n)+chAwT(x)+'</b><small>'+c.n+' · Lv '+(x.lv||1)+' · '+(x.fl||1)+'층 (최고 '+Math.max(x.best||0,x.bev||0)+')'+(x.rft&&x.rft.b>0?' · 🌀 '+Math.floor(x.rft.b)+'단계':'')+'</small><small>'+(cur?'<span style="color:#9fd8ff">🌙 방치 보상 받는 중</span>':'💤 방치 X')+(sn[0]+sn[1]?' · <span style="color:#ffd77a">'+[sn[0]?'📦 '+sn[0]:'',sn[1]?'📮 '+sn[1]:''].filter(Boolean).join(' · ')+'</span>':'')+'</small></span><small class="cg">'+(cur?'지금':'바꾸기')+'</small></button>'+(L.length>1?'<button class="chdl" onclick="chDelAsk('+i+')" aria-label="지우기">🗑️</button>':'')+'</div>'});
   if(L.length<CHMAX)rows.push('<button class="chrc em" onclick="chMake()"><span class="ci">＋</span><span class="ct"><b>새 캐릭터</b><small>직업을 골라 1층부터</small></span></button>');
-  popup("👥 캐릭터 "+L.length+"/"+CHMAX,'<div class="chac">🌟 환생 '+(S.rb||0)+' · 🏔️ 최고 '+abF()+'층 · '+(trOn()?'🌟 특성 포인트 '+trPtA():'영혼 각성 '+(typeof tr=="function"?tr("soul"):0))+'점 · 스킬 칸 '+psOpen()+' · 📦 '+stoC(1)+' · 📮 '+stoC(0)+'</div><div class="chls">'+rows.join("")+'</div><small class="chft">'+gmTx('환생·최고 층·각성·스킬 칸·편의 특성·보석·창고 = 모두 같이')+' · 레벨·장비·★·노드·골드·층 = 캐릭터마다<br>🌙 방치 보상은 마지막으로 플레이한 캐릭터만 받아요</small>',[["닫기",closePop]])}
+  popup("👥 캐릭터 "+L.length+"/"+CHMAX,'<div class="chac">🌟 환생 '+(S.rb||0)+' · 🏔️ 최고 '+abF()+'층 · '+(rftAB()>0?'🌀 균열 최고 '+rftAB()+'단계 · ':'')+(trOn()?'🌟 특성 포인트 '+trPtA():'영혼 각성 '+(typeof tr=="function"?tr("soul"):0))+'점 · 스킬 칸 '+psOpen()+' · 📦 '+stoC(1)+' · 📮 '+stoC(0)+'</div><div class="chls">'+rows.join("")+'</div><small class="chft">'+gmTx('환생·최고 층·균열 최고 단계·각성·스킬 칸·편의 특성·보석·창고 = 모두 같이')+' · 레벨·장비·★·노드·골드·층·균열 단계 = 캐릭터마다<br>🌙 방치 보상은 마지막으로 플레이한 캐릭터만 받아요</small>',[["닫기",closePop]])}
 /* 🗑️ 캐릭터 지우기: 장비는 📮 받은 장비로 (넘치면 분해) · 마지막 하나는 못 지움 · 지금 캐릭터면 다른 캐릭터로 */
 function chDelAsk(i){const x=chAt(i);if(!x||chLive().length<2)return;const c=CLS[x.cls||x._new];popup("🗑️ 캐릭터 지우기",'<div style="text-align:center;line-height:1.6"><b>'+c.ic+' '+escH(x.cnm||c.n)+'</b> (Lv '+(x.lv||1)+')을(를) 지울까요?<br><small style="color:var(--mut)">장비 (안 연 상자 속 장비도)는 📮 받은 장비로 가요 (가득 차면 유니크 말고는 분해) · 레벨·골드·노드·★는 사라져요 · 되돌릴 수 없어요</small></div>',[["아니요",chList],["예",()=>chDel(i)]])}
 function chDel(i){const x=chAt(i);if(!x||chLive().length<2)return;const V=new Set(),ids=new Set((S.sto||[]).map(itId));let n=0,d=0,sh=0;S.sto=S.sto||[];
@@ -13205,7 +13212,7 @@ function mfTop(c,t){if(!S||dead||!(S.hp>0)||!mfBOn(t))return;nsLbl(c,PX,PY-184*S
 const XRPN=3,XRPD=120,XRPC=4000,XRPT=220,/* 🧿 3마리↑ · 밀쳐내는 거리 · 대기 4초 ÷ (1+늘어난 이속) · 미끄러지는 ms (둘레 = 12 bxR: 근접 = 공격 사거리 ×2.6, 원거리 120) */
   XTTW=3000,XTTV=.4,/* 🐢 안 움직인 3초 · 받는 피해 −40% (2026-11-13 다시 재기 .3→.4) */
   XEDT=2000,XEDV=.3,/* 🦘 회피 뒤 2초 · 이동 속도 +30% */
-  XBSC=6000,XBSR=150,XBSK=.5,XBST=400,XBSF=50,XBSM=40,/* 🦶 (XBSM = 벽 40 안쪽에 떨어지면 막힌 걸로) 대기 6초 ÷ (1+늘어난 이속) · XBSR = 옛 문 "사거리 150 이상" (12-14 모든 몸에 엶 = 🦶은 안 씀 · 15zn_bow_swarm 🔃 회색 글만 읽음) · 사거리 절반 = 반 걸음 · 한 번 물러나는 데 0.4초 (팀장 2026-11-13 "빠르게") ÷ (1+늘어난 이속) · 바닥 XBSF 0.05초 [임시] (사용자 12-15 "650을 기준으로 잡고 최소치를 잡으면" = 이속 +650%까지 비례 · 0.05초 = +700%부터 · 30fps 한 장보다 김 · 12-15 사용자 "이속 비례해서 빠르게 뒷걸음" · docs/기획/방패돌진_의견_2026-12-15.md 덧) */
+  XBSC=6000,XBSR=150,XBSL0=60,XBSLM=135,XBST=400,XBSF=50,XBSM=40,/* 🦶 (XBSM = 벽 40 안쪽에 떨어지면 막힌 걸로) 거리 = XBSL0 60 × (1+늘어난 이속) · 끝 XBSLM 135 [임시] (사용자 12-21 "이속 비례로 가야 공평" → "1로 해주되 상한은 있어야해" → "석궁 정도" = 지금 석궁 뒷걸음 135) 대기 6초 ÷ (1+늘어난 이속) · XBSR = 옛 문 "사거리 150 이상" (12-14 모든 몸에 엶 = 🦶은 안 씀 · 15zn_bow_swarm 🔃 회색 글만 읽음) · 한 번 물러나는 데 0.4초 (팀장 2026-11-13 "빠르게") ÷ (1+늘어난 이속) · 바닥 XBSF 0.05초 [임시] (사용자 12-15 "650을 기준으로 잡고 최소치를 잡으면" = 이속 +650%까지 비례 · 0.05초 = +700%부터 · 30fps 한 장보다 김 · 12-15 사용자 "이속 비례해서 빠르게 뒷걸음" · docs/기획/방패돌진_의견_2026-12-15.md 덧) */
   XBSW=1,/* 🦶 칼 몸 (NS.km): 다 물러난 뒤 바로 노리는 적에게 다시 걸어감 (1 = 켬 · 밀린 뒤 15zzj·⏪ 15p와 같은 걸음) · 0 = 가만히 섬 → 다가오는 적을 기다림 (그러면 🐂 돌진이 거의 안 나감) · 12-14 사용자 "규칙에 맞으면 추천으로" → 1 */
   XSNN=3;/* 🪢 탄 3발마다 묶음 (묶는 시간·보스 0.5초·다시 안 묶이는 2초 = 15c 🕸️ netFx 그대로) */
 const XU={rpT:-1e9,rpE:-1e9,lx:null,ly:null,st:0,edU:0,bsT:-1e9,bsE:-1e9,sn:0,seenT:0,sf:0,sfT:-1e9,tgS:0};
@@ -13216,7 +13223,7 @@ PSK.push(
   {id:"xrp",n:"반발 파동",ic:"🧿",cls:"all",rb:0,cat:"sv",sh:"둘레에 "+XRPN+"마리↑ 모이면 "+XRPD+" 밀쳐냄",ef:{},d:"(폭발) 내 둘레에 적이 "+XRPN+"마리 이상 모이면 충격파로 "+XRPD+" 밀쳐내요 (피해 없음 · 둘레 = 원거리 120, 근접은 공격 사거리 ×2.6) · 대기 "+XRPC/1000+"초 ÷ (1+늘어난 이동 속도) · 문지기·보스는 버팀 · 내가 노리는 적은 안 밀려요"},
   {id:"xtt",n:"거북 등껍질",ic:"🐢",cls:"all",rb:0,cat:"sv",sh:XTTW/1000+"초 안 움직이면 받는 피해 -"+Math.round(XTTV*100)+"%",ef:{},d:XTTW/1000+"초 동안 안 움직이면 받는 피해 -"+Math.round(XTTV*100)+"% (움직이면 꺼지고 다시 "+XTTW/1000+"초) · 머리 위 🐢"},
   {id:"xed",n:"회피 질주",ic:"🦘",cls:"all",rb:0,cat:"sv",sh:"회피하면 "+XEDT/1000+"초 이동 속도 +"+Math.round(XEDV*100)+"%",ef:{},d:"공격을 회피하면 "+XEDT/1000+"초 동안 이동 속도 +"+Math.round(XEDV*100)+"% · 머리 위 🦘 · 회피가 있어야 해요"},
-  {id:"xbs",n:"뒷걸음",ic:"🦶",cls:"all",rb:0,cat:"sv",sh:"적이 몸에 닿으면 반 걸음 물러남",ef:{},get d(){let L="",T="";try{L=" · 지금 "+Math.round(xbsL())}catch(e){}try{T=" · 지금 "+(xbsDur()/1000).toFixed(2)+"초"}catch(e){}return "적이 내 몸에 닿으면 반 걸음 (사거리 절반"+L+") 뒤로 물러나요 (막히면 옆으로) · 이동 속도만큼 빨리 물러남 ("+XBST/1000+"초 ÷ (1+늘어난 이동 속도), 최소 "+XBSF/1000+"초"+T+") · 대기 "+XBSC/1000+"초 ÷ (1+늘어난 이동 속도)"}});
+  {id:"xbs",n:"뒷걸음",ic:"🦶",cls:"all",rb:0,cat:"sv",sh:"적이 몸에 닿으면 뒤로 물러남",ef:{},get d(){let L="",T="";try{L=" · 지금 "+Math.round(xbsL())}catch(e){}try{T=" · 지금 "+(xbsDur()/1000).toFixed(2)+"초"}catch(e){}return "적이 내 몸에 닿으면 뒤로 물러나요 (막히면 옆으로) · 거리 "+XBSL0+" × (1+늘어난 이동 속도), 최대 "+XBSLM+L+" · 이동 속도만큼 빨리 물러남 ("+XBST/1000+"초 ÷ (1+늘어난 이동 속도), 최소 "+XBSF/1000+"초"+T+") · 대기 "+XBSC/1000+"초 ÷ (1+늘어난 이동 속도)"}});
 SKE.push(["xrp","net"],["xrp","dc"],["xtt","xtw"],["xtt","tur"],["xed","xev"],["xbs","ds"]);
 /* 꺼짐 이유 */
 {const _xo=xOffS;xOffS=function(s){const r=_xo(s);if(r||!s||!S||XN3[s.id]==null)return r;
@@ -13269,8 +13276,8 @@ function xttOn(t){return !!(XS.on.xtt&&t-XU.st>=XTTW)}
 /* ===== 🦘 회피 질주 ===== */
 {const _xe=xEvd;xEvd=function(m){_xe(m);try{if(XS.on.xed){const t=gnow();if(!(XU.edU>t))addText(PX,PY-140*SZ,"🦘 질주!","#c8ff7a",0);XU.edU=t+XEDT;xN("xed")}}catch(e){}}}
 {const _hs=hSpd;hSpd=function(){const v=_hs();return XU.edU>0&&XS.on.xed&&XU.edU>gnow()?v*(1+XEDV):v}}
-/* ===== 🦶 뒷걸음: 적이 몸에 닿으면(몬스터 공격 거리) 한 번 사거리 절반 뒤로 · 막히면 옆으로 ===== */
-function xbsL(){return hRange()*XBSK}/* 물러나는 거리 = 반 걸음 (카드 "지금 N"도 이 값) */
+/* ===== 🦶 뒷걸음: 적이 몸에 닿으면(몬스터 공격 거리) 한 번 60×(1+늘어난 이속) (최대 135) 뒤로 · 막히면 옆으로 ===== */
+function xbsL(){return Math.min(XBSLM,XBSL0*(1+xuSpd()))}/* 물러나는 거리 = 60 × (1+늘어난 이속 · 시간·대기와 같은 값) · 끝 135 · 벽이면 더 짧게 (카드 "지금 N"도 이 값 · 12-21 사거리 비례 → 이속 비례) */
 function xbsDur(){return Math.max(XBSF,XBST/(1+xuSpd()))}/* 물러나는 시간 = 0.4초 ÷ (1+늘어난 이속 · 대기와 같은 값) · 바닥 0.05초 (카드 "지금 N초"도 이 값) */
 function xbsStep(t){if(!XS.on.xbs||t<XU.bsE||t-bossWarn<2200||t<hm.t0+hm.dur||t<arrive)return;if(hkvOn()&&(meHold(t)||PZS.rt>t))return;/* 물결 2 나4: 😵 기절·밀리는 중·⛓️ 묶임 동안 = 안 물러남 (대기도 안 씀 · 15zzj 내 손 멈춤) */let cx=0,cy=0,n=0;
   for(const m of spAll()){if(m._dieAt||t<(m.born||0))continue;if(!(m.agg||(m===mon&&m.kind!="n")))continue;const [X,Y]=mPos(m);if(Math.hypot(X-PX,Y-PY)<=MR+16){cx+=X;cy+=Y;n++}}if(!n)return;
@@ -25810,7 +25817,7 @@ for(const id of ["ysh","nrt","ysg"])if(HPLT[id]){/* 🌵 🪞 = 걸음 2부터 �
    몹 곡선 = mobDn (문 켜짐만) · 화면 (4-2)은 이 함수만 부름: trVal trNext trCost trBack trBuy trSell trOver trMpT trPts trFree trPS trSw trReset trZero trSig · 줄 묶음 TRG */
 const TRV={pf:4/* 한 층 점수 */,cap:4000/* 탑 점수 끝 */,r1:100,rs:10/* [임시] 🌀 새로 깬 균열 단계 = 1단계 r1점 · 한 단계마다 +rs (사용자 12-20 "20점은 너무 짠거같다" · 10단계까지 1,450 · 끝 없음 · cap 밖) */,lb:200,lp:5/* [임시] Lv lb 위 한 레벨마다 그 캐릭터에 lp점 (12-20) */,msd:4.85/* 📉 몹 곡선 내림 = max(1, √층 ÷ msd) · w70 ④ */,L:{
   asp:{n:"⚡ 공격 속도",v:1,u:"%",w:10,max:200},mvs:{n:"👟 이동 속도",v:.5,u:"%",w:0,max:Infinity/* 상한 없음 + 늘 1점 = 1단계 (사용자 12-20 "구지 따지자면 편의 특성이라서 공속처럼 많이 잡아먹을 필요가 없다고 생각함" · 옛 = 20단계마다 1점씩 비싸짐 · 이미 산 단계는 그대로, 더 낸 점수는 남은 점수로 저절로 = trFree가 지금 값으로 셈) */},mg:{n:"💧 MP 재생",v:.02/* [임시] 1점마다 MP 회복 1초에 +0.02 (MP 뼈대 7-1 가1 · 사용자 12-13 물음판 10번 "1점마다 늘 같은 만큼" · 옛 = 단계마다 +1% · ⌈단계/20⌉점 · 단위 글 없음 = 393에서 "1점마다 +0.02/초"가 잘림 → 아래 줄 "1초에 회복 N"이 단위) */,u:"",w:0,max:Infinity},mtk:{n:"🫙 MP 통",v:.5/* [임시] 1점마다 MP 통 +0.5 (MP 뼈대 7-1 나1 · 통 = 15zzg mpP) */,u:"",w:0,max:Infinity},crc:{n:"💥 치명타 확률",v:.5,u:"%",w:20,max:180},
-  atk:{n:"⚔ 공격력",v:2,u:"",w:0,max:Infinity},mp:{n:"🔮 마력",v:8,u:"",w:0,max:Infinity},def:{n:"🛡 방어력",v:2,u:"",w:0,max:Infinity},hp:{n:"❤ 최대 HP",v:12,u:"",w:0,max:Infinity},crd:{n:"💢 치명타 피해",v:.1,u:"%",w:0,max:Infinity},res:{n:"🛡️ 모든 원소 저항",v:.2/* [임시] 12-20 균열에서만 (17zr_rift_elem) */,u:"",w:0,max:Infinity},
+  atk:{n:"⚔ 공격력",v:2,u:"",w:0,max:Infinity},mp:{n:"🔮 마력",v:2/* [임시] 12-21 사용자 "아니 마력도 2올라가야 되는거 아냐?" → 2 (⚔ 공격력과 같음 · 옛 8) */,u:"",w:0,max:Infinity},def:{n:"🛡 방어력",v:2,u:"",w:0,max:Infinity},hp:{n:"❤ 최대 HP",v:12,u:"",w:0,max:Infinity},crd:{n:"💢 치명타 피해",v:.1,u:"%",w:0,max:Infinity},res:{n:"🛡️ 모든 원소 저항",v:.2/* [임시] 12-20 균열에서만 (17zr_rift_elem) */,u:"",w:0,max:Infinity},
   gold:{n:"💰 골드 획득",v:4,u:"%",w:0,max:100},exp:{n:"✨ 경험치 획득",v:4,u:"%",w:0,max:100},drop:{n:"🎁 아이템 드롭률",v:.5/* [임시] 12-20 사용자 "환생 특성 드롭률을 하향시키자" (옛 1 = 100단계 +100%) */,u:"%",w:0,max:100},pot:{n:"🧪 물약 회복량",v:2,u:"%",w:0,max:50}}};
 const TRG={b:["asp","mvs","crc"],p:["atk","mp","mg","mtk","def","hp","crd"]/* 💧 = 1점마다 같은 값 → 힘 칸 · 👟도 1점마다 같은 값이지만 자리는 바탕 그대로 (비싸지는 줄만 제 줄에 글 · 16 tw5Row) */,e:["gold","exp","drop","pot"],r:["res"]/* 🌀 균열 칸 */},TRK=[...TRG.b,...TRG.p,...TRG.e,...TRG.r],TRQ={ov:null/* 🧩 미리 셈 (15l bsAt) 동안 읽을 칸 */,noMg:0/* 14 opPR (장비 줄 표시) 동안 💧 특성을 안 더함 */,c:{}};
 function trOn(){try{return HPQ.on===1}catch(e){return false}}/* 문 = 11b hpNew (불러오는 중 = 꺼짐) */
@@ -25826,7 +25833,7 @@ function trPtT(){return Math.min(TRV.cap,Math.floor(((S&&S.abR)||0)*TRV.pf))}/* 
 try{ACK.add("rfR")}catch(e){console.error(e)}
 function trRfS(n){n=Math.max(0,Math.floor(n||0));return n*TRV.r1+TRV.rs*n*(n-1)/2}/* 🌀 1~n단계 점수 합 */
 function trRfB(){return Math.max(0,Math.floor((S&&S.rfR)||0))}/* 계정이 환생으로 이미 받은 단계 */
-function trRfN(){const R=trRfB(),b=trOn()?rftBest():0,n=Math.max(b,R);return {b,R,k:n-R,p:trRfS(n)-trRfS(R),nx:TRV.r1+TRV.rs*n,ns:n+1}}/* 지금 환생하면: b 이 캐릭터가 깬 최고 · k 새 단계 수 · p 점수 · 그다음 단계 ns와 그 점수 nx */
+function trRfN(){const R=trRfB(),b=trOn()?rftBest():0,n=Math.max(b,R);return {b,R,k:n-R,p:trRfS(n)-trRfS(R),nx:TRV.r1+TRV.rs*n,ns:n+1}}/* 지금 환생하면: b 이 캐릭터가 깬 최고 (탑 S.best처럼 · 사용자 12-21 "탑이랑 똑같이" · 받은 단계 R = 계정 한 번) · k 새 단계 수 · p 점수 · 그다음 단계 ns와 그 점수 nx */
 function trRfP(){return trRfS(trRfB())}
 function trLvP(l){return trOn()?Math.max(0,Math.floor(l==null?(S&&S.lv)||1:l)-TRV.lb)*TRV.lp:0}
 function trPtA(){return trPtT()+trRfP()}/* 계정 몫 (탑 + 균열) */
@@ -26318,7 +26325,7 @@ function openSheet(n){if(n=="ps"&&$("sheet").hidden){window._skSel=null;window._
 function closeSheet(){sheetName=null;$("sheet").hidden=true}
 function resetAll(){closeSheet();popup("⚠️ 게임 초기화","정말 처음부터 다시 시작할까요?<br><small style='color:var(--mut)'>모든 캐릭터와 계정(환생·보석·창고)이 모두 사라져요.</small>",[["취소",closePop],["초기화",doReset]])}
 function doReset(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();migrate();S.hp=mhp();tip=null;encMsg=null;efx=null;skCd=0;invTab="eq";eqSig="";bossMode=false;dead=0;combo=0;logs=[];applyFloor();spawn();save();closePop();portDone=false;chooseClass();render();log("새 모험을 시작합니다.","o")}
-function rbSame(){const sb=$("sbody");if(!sb.childElementCount)window._trRst=window._tw5Z=0;const g=JSON.stringify([!!window._trRst,window._tw5Z||0,S.rp,S.rb,S.best,S.rbM,S.abf,S.abR,S.rbF,S.sumR,S.rfR,rftBest(),S.tr,S.cls,S.soR&&S.soR[S.cls],canRb(),rbGain(),!!window._rbiOpen,trSig(),trOn()?tw5Sig():0]);if(sb.childElementCount&&sb._rbs===g)return true;sb._rbs=g;return false}
+function rbSame(){const sb=$("sbody");if(!sb.childElementCount)window._trRst=window._tw5Z=0;const g=JSON.stringify([!!window._trRst,window._tw5Z||0,S.rp,S.rb,S.best,S.rbM,S.abf,S.abR,S.rbF,S.sumR,S.rfR,rftBest(),rftAB(),S.tr,S.cls,S.soR&&S.soR[S.cls],canRb(),rbGain(),!!window._rbiOpen,trSig(),trOn()?tw5Sig():0]);if(sb.childElementCount&&sb._rbs===g)return true;sb._rbs=g;return false}
 function soFmt(n){return Math.round(n).toLocaleString("ko-KR")}
 /* 🌟 환생 포인트 세 줄 (2026-11-25 명세 1, 03 rbParts) · 환생 창(환생 단추 위)·환생 확인 창 · 영혼 막대 soTotH = 각성 카드 위 (두 곳 같은 rpTot) */
 function rbLnH(){const P=rbParts(),f=soFmt,L=(a,b,c,k)=>"<div class='rbl"+(k?" "+k:"")+"'><span>"+a+"</span><b>"+b+"</b>"+(c?"<small>"+c+"</small>":"")+"</div>",pc=Math.round(RBRC*100)+"%",o=trOn(),NP=o?TRV.pf:RBNP,MX=o?TRV.cap:SOMAX,W=o?"받은 포인트":"영혼",sm=()=>"<div class='rbl rbtop'>🏔️ 정상 환생 → 칭호 《정상에서 돌아온 자》 ("+tbTxt((TT.find(t=>t.id=="tsum")||{b:{}}).b)+")</div>";/* 문 켜짐 = 특성 점수 (15zzz TRV · 4-2) · 꺼짐 = 옛 글 그대로 */
@@ -26394,7 +26401,7 @@ function tw5UI(sb){const fr=trFree(),us=trSpent();
   const p=document.createElement("div");p.className="tw5pst";p.innerHTML="<div class='tw5pn'>남은 포인트 <b>"+soFmt(fr)+"</b><br><span>쓴 포인트 <b>"+soFmt(us)+"</b></span></div>"+tw5AmH();sb.append(p);
   {const h=document.createElement("div");h.className="tw5hint";h.innerHTML="<b>+</b> <b>−</b> 꾹 누르면 이어서 · <b>−</b> <b>0으로</b> = 포인트 돌려받기";sb.append(h)}/* 9z93 7 (사용자 "특성초기화 개별 초기화") = 이미 있는 [−]를 첫 줄에서 알림 · 12-14 꾹 = [+]·[−] 둘 다 이어서 */
   for(const s of TW5){const e=document.createElement("div");e.className="tw5sec";e.id="tw5s-"+s[0];if(!s[4])e.innerHTML="<div class='tw5h'><b>"+s[2]+"</b><small>"+s[3]+"</small></div>";/* 바탕·힘·벌이 = 머리 없이 이어짐 (칸 div·id는 가로 칸 나누기 17_ls_ui용) · 균열만 머리 */
-    if(s[4])for(const k of TRG[s[4]])e.append(tw5Row(k,s[4]));if(s[0]=="rift"){const o=rftOpen(),r=trRfN();e.insertAdjacentHTML("beforeend",o||r.R?"<div class='tw5rf'><span class='tw5lk'>🌀</span><span><b>균열에서 받은 포인트 "+soFmt(trRfP())+"점</b><small>"+(r.k>0?"지금 환생하면 +"+soFmt(r.p)+"점 (새로 깬 "+r.k+"단계)":r.ns+"단계를 깨고 환생하면 +"+soFmt(r.nx)+"점")+"</small></span></div>":"<div class='tw5rf'><span class='tw5lk'>🔒</span><span><b>균열 포인트 · 잠김</b><small>1000층 뒤에 열려요</small></span></div>");if(o||tr("res")>0)for(const k of TRG.r)e.append(tw5Row(k,"p"))/* 🛡️ 원소 저항 */}sb.append(e)}
+    if(s[4])for(const k of TRG[s[4]])e.append(tw5Row(k,s[4]));if(s[0]=="rift"){const o=rftOpen(),r=trRfN();e.insertAdjacentHTML("beforeend",o||r.R?"<div class='tw5rf'><span class='tw5lk'>🌀</span><span><b>균열에서 받은 포인트 "+soFmt(trRfP())+"점</b><small>"+(r.k>0?"지금 환생하면 +"+soFmt(r.p)+"점 (새로 깬 "+r.k+"단계)":r.ns+"단계를 깨고 환생하면 +"+soFmt(r.nx)+"점")+"</small></span></div>":"<div class='tw5rf'><span class='tw5lk'>🔒</span><span><b>균열 포인트 · 잠김</b><small>"+(rftSeen()?"이 캐릭터로 정상 결전을 깨면 열려요":"1000층 뒤에 열려요")+"</small></span></div>");if(o||tr("res")>0)for(const k of TRG.r)e.append(tw5Row(k,"p"))/* 🛡️ 원소 저항 */}sb.append(e)}
   trRstRow(sb);window._tw5Pop=0;tw5Fit();
   {const h=document.querySelector("#sheet .shh");let t=$("tw5top");if(h&&!t){t=document.createElement("span");t.id="tw5top";h.insertBefore(t,h.querySelector(".l6-wal")||$("sx"))}if(t){t.hidden=false;t.innerHTML="<span class='tw5tp'>남은 포인트 <b>"+soFmt(fr)+"</b> · <span>쓴 포인트 <b>"+soFmt(us)+"</b></span></span>"+tw5AmH()}
     if(h&&h.parentElement===sb.parentElement&&getComputedStyle(h).position=="sticky")p.style.top=h.offsetHeight+"px"}}/* 세로: 창 머리 (붙음) 바로 아래에 붙음 */
@@ -27650,7 +27657,7 @@ const TUT=[
  /* 🌟 반디 (9z70 13_답뒤 3·4절 · 사용자 12-07 "멘트 성의있게" · "해당 상황이 나왔을때 타이밍"): bd = 반디 말 두 줄 (l1·l2) · 시계로 뜨지 않음 · 카드 사이 쉼 (TGAP) 안 씀 · 막힘이 풀린 순간 뜸
     ed = 그 일이 끝났나 (본 뒤면 끝 · 안 보고 지나갔으면 다음에 같은 일이 생길 때로 = 기다림 지움) */
  {id:"G1",g:1,bd:1,ro:1,pri:-3,n:"반디와 만나기",w:()=>TC.kl>0/* 첫 인사도 방향마다 한 자리 (옛 주인공 피하기 av 뺌 · 9z85 개발 ① 뒤 "띠 자리") */,l1:()=>"천층의 탑에 잘 오셨어요. 길잡이 반디예요.",l2:()=>"싸움은 저절로 돼요. 세지는 길만 골라 주세요.",bt:[["같이 가요",()=>{}]]},
- {id:"G2",g:1,gf:1,bd:1,fo:1,lv:1,pri:-2,n:"첫 빛 켜기",ok:["npg"],get nd(){return npgIs()},cw:()=>TC.cur=="G2"||npgN()>0||!npgWhy(),w:()=>npgN()<1&&!npgWhy()/* 1층을 깨고 첫 빛 값이 모인 순간 (17zn NPGC) */,dn:()=>NPG.any>0&&!npgIs()/* 사용자 12-08 "단련창 x까지"와 같이: 칸을 켜고 판을 닫으면 끝 */,
+ {id:"G2",g:1,gf:1,bd:1,fo:1,lv:1,pri:-2,n:"첫 빛 켜기",ok:["npg"],get nd(){return npgIs()},cw:()=>TC.cur=="G2"||npgN()>0||!npgWhy(),w:()=>npgN()<1&&!npgWhy()/* Lv 150 (17zn NPGLV 문)이 되고 첫 빛 값이 모인 순간 (17zn NPGC) */,lk:()=>npgLk()?"Lv "+NPGLV+"에 열려요":"",dn:()=>NPG.any>0&&!npgIs()/* 사용자 12-08 "단련창 x까지"와 같이: 칸을 켜고 판을 닫으면 끝 */,
   ph:[{pd:()=>npgN()>0,c:[[tcNpM,"아래 <b>노드</b>를 눌러요"],[()=>tcNpV("#npg-ch .npg-go"),"위 <b>빛 열기</b>를 눌러요"],[()=>tcNpV("#npg-sb [data-a=pay]:not(:disabled)"),"아래 <b>빛 열기</b>를 눌러요"]]},
    {pd:()=>NPG.any>0,c:[[tcNpM,"아래 <b>노드</b>를 눌러요"],[tcNpZ,"<b>전체</b>를 눌러요"],[tcNpC,"빛나는 <b>칸</b>을 눌러요"],[()=>tcNpV("#npg-sb [data-a=on],#npg-sb [data-a=pre]"),"<b>켜기</b>를 눌러요"]]},{c:[[()=>tcNpV("#npg-hd .npg-x"),"<b>✕</b>를 눌러 닫아요"]]}],
   l1:()=>["모은 골드로 첫 빛을 열 수 있어요.","빛이 열렸어요. 켤 칸을 하나 골라요.","잘 하셨어요. 탑을 오르면 빛을 또 열어요."][tcPI(TS.G2)],l2:()=>{const i=tcPI(TS.G2);return i==0?npgWhy()||"칸을 켜면 다음 몬스터가 더 빨리 쓰러져요.":i==1?"어디로 가도 돼요. 나중에 공짜로 옮겨요.":"<b>✕</b>를 눌러 닫아요."},
@@ -27729,7 +27736,7 @@ const TUT=[
   t:()=>"능력치 이름이 낯설 수 있어요.",b:()=>"줄을 꾹 누르면 무슨 뜻인지 알려 드려요.",rs:()=>["✔ 꾹 누르면 뜻이 나와요"]},
  {id:"T17",g:3,ev:1,n:"🧩 캐릭터 프리셋",dn:()=>!!S.cpGd||(typeof cpG=="function"&&cpG().cur>=0),tg:{p:"#eqp .cpsv",l:'[data-l6="pc"]'},
   t:()=>tcGmW("장비·스킬·보석","장비·스킬")+"을 한 벌로 묶을 수 있어요.",b:()=>"저장을 눌러야 남아요. 한 번에 갈아입어요.",bt:[["자세히",()=>{cpGuide(1)}]],rs:()=>["✔ 한 벌을 저장했어요"]},
- {id:"T18",g:3,n:"⭐ ★ 강화",fgt:"st",ok:["fg"],cw:()=>TC.cur=="T18"||tcStUp(),w:()=>tcD().G2===1&&tcStUp(),base:()=>tcSum(S.slv),dn:()=>{const o=typeof fgVis=="function"&&fgVis();if(o&&TC.cur=="T18")TC.t18o=1;return tcSum(S.slv)>(TC.b.T18||0)||!!TC.t18o&&!o}/* 가8 (9z85 · 기-C8 · 궁-S3): 창을 한 번 열었다 닫으면 끝 */,tg:{p:tcT18E,l:tcT18E},
+ {id:"T18",g:3,n:"⭐ ★ 강화",fgt:"st",ok:["fg"],cw:()=>TC.cur=="T18"||tcStUp(),w:()=>(tcD().G2===1||npgLk())&&tcStUp(),base:()=>tcSum(S.slv),dn:()=>{const o=typeof fgVis=="function"&&fgVis();if(o&&TC.cur=="T18")TC.t18o=1;return tcSum(S.slv)>(TC.b.T18||0)||!!TC.t18o&&!o}/* 가8 (9z85 · 기-C8 · 궁-S3): 창을 한 번 열었다 닫으면 끝 */,tg:{p:tcT18E,l:tcT18E},
   t:()=>"장비 칸을 강화할 골드가 모였어요.",b:()=>"강화는 칸에 남아요. 장비를 바꿔도 그대로예요.",rs:()=>["✔ 강화했어요","이 칸은 계속 세요"]},
  {id:"T19",g:3,ev:1,n:"📦 창고",ro:1,cw:()=>!!S.tcSto/* 9z95: 기다림은 계정 → 창고 일이 이 캐릭터에서 생겼을 때만 (둘째 캐릭터에 점 X · 9z93 ㄹ과 같은 cw) */,tg:{p:'#eqp [data-tab="sto"]',l:'[data-l6="eq"]'},t:()=>"다른 직업 장비가 나와서 창고에 뒀어요.",b:()=>"그 직업 캐릭터를 만들면 꺼내 쓸 수 있어요."},
  {id:"T20",g:3,n:"👥 새 캐릭터",ro:1,w:()=>(S.sto||[]).length>=3/* 가16 (9z85 · 마-헷9): 고리 X (☰엔 새 캐릭터 칸이 없음) · 글 = 진짜 길 (16 설정 맨 위 👥 캐릭터 [보기] → 17h ＋ 캐릭터 생성) */,t:()=>"창고에 다른 직업 장비가 "+(S.sto||[]).length+"개 모였어요.",b:()=>"☰ → ⚙️ 설정 → 👥 캐릭터 [보기] → ＋ 캐릭터 생성 · "+tcGmW("환생·보석·창고","환생·창고")+"를 같이 써요."},
@@ -27995,7 +28002,7 @@ setInterval(()=>{try{tcTick()}catch(e){console.error(e)}},500);
 setInterval(()=>{try{tcFx()}catch(e){}},200);
 /* ── 10 (9z93 · 사용자 12-08 "강해지는 방법에 대한 꿀팁을 열어볼수 있게"): ① 17p 다음 한 가지 줄 = 장비 ▲ · 첫걸음 선물 다음 · 목표 앞에 (첫 빛 걸음 G2 뒤부터) "★ 강화할 수 있어요" (17p scr3Next 감싸기 · 17p 글은 안 고침) ② 📘 도움말 맨 위 "강해지는 법" = 지금 할 수 있는 것부터 · 누르면 그 창 ── */
 function tcStUp(){try{return SLK.some(k=>S.eq[k]&&slv(k)<MAXE&&!stNo(k))}catch(e){return false}}
-if(typeof scr3Next=="function"){const _n=scr3Next;scr3Next=function(){const r=_n.apply(this,arguments);try{if((!r||r.c=="gl")&&S&&S.cls&&tcD().G2===1&&tcStUp())return {t:"<b>★</b> 강화할 수 있어요",k:()=>fgOpen("st"),c:"eq"}}catch(e){}return r}}
+if(typeof scr3Next=="function"){const _n=scr3Next;scr3Next=function(){const r=_n.apply(this,arguments);try{if((!r||r.c=="gl")&&S&&S.cls&&(tcD().G2===1||npgLk())&&tcStUp())return {t:"<b>★</b> 강화할 수 있어요",k:()=>fgOpen("st"),c:"eq"}}catch(e){}return r}}
 function tcUpL(){const L=[],add=(ic,n,d,ok,go)=>L.push({ic,n,d,ok:ok?1:0,go});
   try{const o=psOpen(),f=(S.psl||[]).slice(0,o).filter(Boolean).length;if(o>0)add("📜","스킬 칸 채우기",o>f?"빈 칸 "+(o-f)+"개 · 스킬이 싸움을 바꿔요":"칸이 다 찼어요",o>f,"ps")}catch(e){}
   try{const n=scr3Gear();add("🎒","더 좋은 장비 끼기",n>0?"가방에 ▲ "+n+"칸":"지금 낀 것이 가장 좋아요",n>0,"eq")}catch(e){}
@@ -28437,7 +28444,7 @@ function tsnDur(ms){const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/6e4);re
 function tsnRS(){tsnSelOk();const L=tsnLive(),i0=TSN.sel,x=chAt(i0),lt=tsnLite();$("tsnSc").textContent=L.length+"/"+CHMAX;
   let so=0,o=0;try{o=trOn();so=o?trPtA():tr("soul")}catch(e){}/* 문 켜짐 = 🌟 특성 포인트 (계정 · 4-2) */
   $("tsnSa").innerHTML='<span>환생 <b>'+(S.rb||0)+'</b></span> · <span>'+(o?'특성 포인트':'영혼 각성')+' <b>'+so.toLocaleString()+'</b></span> · <span>스킬 칸 <b>'+psOpen()+'</b></span> · <span>창고 <b>'+stoC(1)+'</b></span> · <span>우편 <b>'+stoC(0)+'</b></span><button id="tsnAi" aria-label="같이 쓰는 것">같이 써요 ⓘ</button>';
-  $("tsnAi").onclick=()=>tsnPop("👥 같이 쓰는 것",'<b style="color:#ffd77a">모든 캐릭터가 같이</b><br>🌟 환생·포인트 · '+(o?'🌟 특성 포인트':'🔮 영혼 각성·편의 특성')+' · 🧩 스킬 칸'+gmTx(' · 💎 보석·⚙️ 파편')+' · 📦 창고 · 🏅 칭호·스킨<br><br><b style="color:#ffd77a">캐릭터마다 따로</b><br>레벨 · 장비 · ⭐ 강화 · 🛤️ 노드 · 💰 골드 · 🗼 층'+(o?' · 🌟 찍은 특성 (🎒 프리셋마다)':'')+'<br><br><small style="color:var(--mut)">🌙 방치 보상은 마지막으로 플레이한 캐릭터만 받아요</small>');
+  $("tsnAi").onclick=()=>tsnPop("👥 같이 쓰는 것",'<b style="color:#ffd77a">모든 캐릭터가 같이</b><br>🌟 환생·포인트 · '+(o?'🌟 특성 포인트':'🔮 영혼 각성·편의 특성')+' · 🧩 스킬 칸'+gmTx(' · 💎 보석·⚙️ 파편')+' · 📦 창고 · 🏅 칭호·스킨 · 🏆 최고 층·🌀 균열 최고 단계 (기록)<br><br><b style="color:#ffd77a">캐릭터마다 따로</b><br>레벨 · 장비 · ⭐ 강화 · 🛤️ 노드 · 💰 골드 · 🗼 층 · 🌀 균열 단계'+(o?' · 🌟 찍은 특성 (🎒 프리셋마다)':'')+'<br><br><small style="color:var(--mut)">🌙 방치 보상은 마지막으로 플레이한 캐릭터만 받아요</small>');
   const H=[];for(const i of L){const y=chAt(i),k=y.cls||y._new,c=CLS[k],on=i==i0;
     H.push('<button class="tsn-sl tsc-cl'+(on?' on':'')+'" data-i="'+i+'" style="'+tsnCS(TSNC[k])+'">'+tsnAn(tsnK(y),"",on||!lt?1:0)+'<span class="tsc-in"><b>'+escH(y.cnm||c.n)+'</b><small>'+c.n+' · '+tsnWN(y)+'</small><span class="tsc-fr"><small>Lv '+(y.lv||1)+'</small>'+(y.fl||1)+'층</span></span></button>')}
   for(let n=L.length;n<CHMAX;n++)H.push('<button class="tsn-sl tsc-cl tsc-emp" data-e="1" aria-label="빈 자리 '+(n+1)+'"><span>＋ 빈 자리</span></button>');
@@ -28446,7 +28453,7 @@ function tsnRS(){tsnSelOk();const L=tsnLive(),i0=TSN.sel,x=chAt(i0),lt=tsnLite()
   gr.querySelectorAll(".tsn-sl[data-e]").forEach(b=>b.onclick=()=>$("tsnNew").onclick());
   const bd=$("tsnDt");
   if(x&&(x.cls||x._new)){const k=x.cls||x._new,c=CLS[k],cur=i0===CH.cur&&S.cls,om=cur?tsnOffMs():0,fl=x.fl||1;bd.className="tsc-bd";bd.setAttribute("style",tsnCS(TSNC[k]));
-    bd.innerHTML='<div class="tsc-bgm" style=\'background-image:'+tsnUrl(tsnZU(fl))+'\'></div><div class="tsc-hdw">'+tsnAn(tsnK(x))+'</div><div class="tsc-in"><b>'+escH(x.cnm||c.n)+(x.cls?chAwT(x):'')+'</b><small>'+c.n+' · '+tsnWN(x)+' · Lv '+(x.lv||1)+'</small><span class="tsc-fr">'+fl+'<small>층</small></span><small>'+(x.cls?'최고 '+Math.max(fl,x.best||0)+'층':'새 캐릭터 · 1층부터')+'</small>'+(cur?'<em>'+(om>=6e4?'방치 보상 '+tsnDur(om):'방치 보상 받는 중')+'</em>':'')+'</div>';
+    bd.innerHTML='<div class="tsc-bgm" style=\'background-image:'+tsnUrl(tsnZU(fl))+'\'></div><div class="tsc-hdw">'+tsnAn(tsnK(x))+'</div><div class="tsc-in"><b>'+escH(x.cnm||c.n)+(x.cls?chAwT(x):'')+'</b><small>'+c.n+' · '+tsnWN(x)+' · Lv '+(x.lv||1)+'</small><span class="tsc-fr">'+fl+'<small>층</small></span><small>'+(x.cls?'최고 '+Math.max(fl,x.best||0,x.bev||0)+'층'+(x.rft&&x.rft.b>0?' · 🌀 균열 '+Math.floor(x.rft.b)+'단계':''):'새 캐릭터 · 1층부터')+'</small>'+(cur?'<em>'+(om>=6e4?'방치 보상 '+tsnDur(om):'방치 보상 받는 중')+'</em>':'')+'</div>';
     $("tsnGo").innerHTML='게임 시작<small>'+fl+'층에서</small>'}
   else{bd.className="tsc-bd tsc-none";bd.removeAttribute("style");bd.innerHTML='<div class="tsc-in">캐릭터가 없어요 · 새로 만들어 주세요</div>';$("tsnGo").textContent="게임 시작"}
   $("tsnDel").disabled=L.length<2;$("tsnGo").disabled=!x}
@@ -29182,12 +29189,15 @@ function scr3BT(c,t){const B=SCR3.B;if(!B.length)return;c.save();c.textAlign="ce
   return _a.apply(this,arguments)}}
 /* ── 나. 세진 숫자 ── 공격력 (atk0 = 장비·노드·레벨·보석·특성, 잠깐 버프 뺌)이 오른 순간 · 1.5초 안에 또 오르면 처음 값 → 새 값 · 내려가면 안 띄움 (기준만 바꿈) */
 function scr3PwK(){return (S.cls||"")+"|"+(S.rb||0)+"|"+(S.nm||S.name||"")}
-function scr3Pw(){if(!S||!S.cls||(typeof TSN!="undefined"&&TSN.on)){SCR3.pS=null;return}let v;try{v=atk0()}catch(e){return}const k=scr3PwK();
+/* 띄울 능력치 = 내 피해가 가장 많이 비례한 것 (상세 능력치 "피해 출처" 줄과 같은 몫 17k dzObs · 기록이 적으면 든 무기 계열: 지팡이·마도서 = 마력) · 사용자 12-21 "마법사는 주력이 마력 이 90% 인데 공격력이 바뀐다고 뜨네" · 1초마다 다시 고름 */
+function scr3PwS(){const t=performance.now();if(SCR3.sS===S&&t-SCR3.sT<1000&&SCR3.sK)return SCR3.sK;let s="a";try{const o=dzObs();if(dzRdy(o))s=o.m>o.a&&o.m>=o.d?"m":o.d>o.a&&o.d>o.m?"d":"a";else s=wpFam().f=="g"?"m":"a"}catch(e){}SCR3.sS=S;SCR3.sT=t;SCR3.sK=s;return s}
+const SCR3N={a:["공격력",()=>atk0()],m:["마력",()=>mmp()],d:["방어력",()=>defC()]};
+function scr3Pw(){if(!S||!S.cls||(typeof TSN!="undefined"&&TSN.on)){SCR3.pS=null;return}const s=scr3PwS();let v;try{v=SCR3N[s][1]()}catch(e){return}const k=scr3PwK()+"|"+s;SCR3.pN=SCR3N[s][0];
   if(SCR3.pS!==S||SCR3.pK!==k){SCR3.pS=S;SCR3.pK=k;SCR3.pV=v;return}if(v===SCR3.pV)return;const t=performance.now();
   if(v>SCR3.pV){if(!(SCR3.pO&&t-SCR3.pT<1500))SCR3.pA=SCR3.pV;SCR3.pB=v;SCR3.pT=t;SCR3.pO=1;scr3PwShow()}SCR3.pV=v}
 function scr3PwAnc(){for(const q of [".ls6-dps","#dpsb"]){const e=document.querySelector(q);if(e&&e.offsetParent){const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return r}}return null}
 function scr3PwShow(){const v=document.querySelector(".view");if(!v)return;let e=document.getElementById("scr3p");if(!e){e=document.createElement("div");e.id="scr3p";e.setAttribute("aria-live","polite");v.append(e)}
-  const V=v.getBoundingClientRect(),A=scr3PwAnc(),f=n=>hudN(n);e.innerHTML='<span class="scr3p-k">공격력</span> '+f(SCR3.pA)+' <i>→</i> <b>'+f(SCR3.pB)+'</b> <em>▲</em>';
+  const V=v.getBoundingClientRect(),A=scr3PwAnc(),f=n=>hudN(n);e.innerHTML='<span class="scr3p-k">'+(SCR3.pN||"공격력")+'</span> '+f(SCR3.pA)+' <i>→</i> <b>'+f(SCR3.pB)+'</b> <em>▲</em>';
   const L=A?A.left-V.left:8,M=A?A.top-V.top+A.height/2:V.height-40;e.style.left=Math.max(4,Math.min(L,V.width-e.offsetWidth-4))+"px";e.style.top=M+"px";e.className="";void e.offsetWidth;e.className="on";
   clearTimeout(SCR3.pH);SCR3.pH=setTimeout(()=>{SCR3.pO=0;e.className=""},1500)}
 /* ── 다. 다음 한 가지 ── */
@@ -30372,17 +30382,23 @@ function npgDk(k,kd){if(k=="xbn"||k=="ybc")return "dX";const T=HTAG[k]||HTAG[kd]
 /* 🌟 특성 창 "지금 통" 글에 노드 몫도 · 자세한 능력치의 처치 회복도 */
 {const _t=tw5Row;tw5Row=function(k,g){const d=_t.apply(this,arguments);try{const v=npgV("mtk"),e=v&&k==="mtk"&&d&&d.querySelector(".tw5t");if(e)e.innerHTML=e.innerHTML.replace(")<br>"," · 노드 +"+v+")<br>")}catch(e){}return d}}
 {const _s=statDetail;statDetail=function(){let h=_s.apply(this,arguments);const v=npgV("kh");if(v&&typeof h=="string")h=h.replace(/(처치 회복[\s\S]{0,160}?)(\d+(?:\.\d+)?)%/,(a,b,c)=>b+(Math.round((+c+v*100)*10)/10)+"%");return h}}
+/* ===== 🔒 노드 문 = 캐릭터 Lv NPGLV (사용자 12-21 밤 "레벨 150 정도 되면 열리는게" → 물음 "1" · 기획 2026-12-21_노드_열리는_때.md) · 레벨은 환생해도 그대로 (03) = 한 번 열리면 계속
+   잠긴 동안 = 빛을 못 삼 (npgWhy 첫 줄) · 판은 흐리게 + 한 줄 (17zn_npg_ui) · 이미 켠 빛은 그대로 (옮기는 코드 X) */
+const NPGLV=150;
+function npgLk(){return !!S&&((S.lv||1)<NPGLV)}
 /* ===== 빛 값 (65_ 5절 · 골드는 적힌 점 사이를 이어 두 자리로 반올림 · 전부 [임시]) =====
-   NPGC[i] = (i+1)째 빛 = {f 깬 층, g 골드, r 크리스탈, w 기다림 ms} */
-const NPGC=(()=>{const A=[[60,7e4],[90,16e4],[120,28e4],[150,43e4],[450,34e5],[480,38e5],[990,153e5]],L=[[1,100,0,0],[5,1000,0,0],[10,4000,1,1],[30,18000,2,5]],gd=f=>{let i=1;while(A[i][0]<f&&i<A.length-1)i++;const [a,x]=A[i-1],[b,y]=A[i],v=x*Math.pow(y/x,Math.log(f/a)/Math.log(b/a)),u=Math.pow(10,Math.floor(Math.log10(v))-(v>=1e7?2:1));return Math.round(v/u)*u};
-  for(let f=60;f<=990;f+=30)L.push([f,gd(f),3,f<=120?(f-30)/3:f<=300?60:f<=450?120:240]);return L.map(x=>({f:x[0],g:x[1],r:x[2],w:x[3]*6e4}))})();
+   NPGC[i] = (i+1)째 빛 = {f 깬 층, g 골드, r 크리스탈, w 기다림 ms}
+   12-21 밤 다시 폄 [임시] = 문 (Lv 150 ≈ NPGF0층) 앞 빛 4개는 층 조건 없이 바로 (골드 = NPGF0층 값의 몫 · 기다림 짧게) · 남은 32개는 NPGF0층 ~ 990층에 고르게 (골드 = 그 층 값 · 크리스탈·기다림 = 옛 표의 같은 차례 그대로) */
+const NPGF0=600;
+const NPGC=(()=>{const A=[[60,7e4],[90,16e4],[120,28e4],[150,43e4],[450,34e5],[480,38e5],[990,153e5]],rd=v=>{const u=Math.pow(10,Math.floor(Math.log10(v))-(v>=1e7?2:1));return Math.round(v/u)*u},gd=f=>{let i=1;while(A[i][0]<f&&i<A.length-1)i++;const [a,x]=A[i-1],[b,y]=A[i];return rd(x*Math.pow(y/x,Math.log(f/a)/Math.log(b/a)))},g0=gd(NPGF0),L=[[1,rd(g0*.1),0,0],[1,rd(g0*.2),0,0],[1,rd(g0*.35),1,1],[1,rd(g0*.55),2,5]];
+  for(let j=1;j<=32;j++){const f=Math.round(NPGF0+(990-NPGF0)*j/32),o=30+30*j;L.push([f,gd(f),3,o<=120?(o-30)/3:o<=300?60:o<=450?120:240])}return L.map(x=>({f:x[0],g:x[1],r:x[2],w:x[3]*6e4}))})();
 function npgFl(){return Math.max(S.bev||0,S.best||0)}/* 이 캐릭터가 깬 가장 높은 층 */
 /* 내 다른 캐릭터가 이미 연 개수까지는 기다림 없음 */
 function npgAcc(){let m=0;try{CH.ch.forEach((c,i)=>{if(i!==CH.cur&&c&&c.npg)m=Math.max(m,Math.floor(c.npg.n)||0)})}catch(e){}return m}
 function npgWt(i){return i<npgAcc()?0:NPGC[i].w}
 /* 다음에 살 빛 (여는 중·예약까지 셈) · null = 다 엶 */
 function npgNx(){const i=npgN()+npgS().q.length;return i<NPGC.length?Object.assign({i},NPGC[i],{w:npgWt(i)}):null}
-function npgWhy(){const c=npgNx();if(!c)return "빛을 모두 열었어요";if(npgS().q.length>1)return "예약은 하나까지예요";if(npgFl()<c.f)return c.f+"층을 깨면 열 수 있어요";if((S.gold||0)<c.g)return "골드가 "+hudC(c.g-(S.gold||0))+" 모자라요";if((S.ruby||0)<c.r)return "크리스탈이 "+(c.r-(S.ruby||0))+"개 모자라요";return ""}
+function npgWhy(){const c=npgNx();if(!c)return "빛을 모두 열었어요";if(npgLk())return "Lv "+NPGLV+"에 열려요 (지금 Lv "+(S.lv||1)+")";if(npgS().q.length>1)return "예약은 하나까지예요";if(npgFl()<c.f)return c.f+"층을 깨면 열 수 있어요";if((S.gold||0)<c.g)return "골드가 "+hudC(c.g-(S.gold||0))+" 모자라요";if((S.ruby||0)<c.r)return "크리스탈이 "+(c.r-(S.ruby||0))+"개 모자라요";return ""}
 /* 열기 (여는 중이 있으면 예약) · 값은 누를 때 냄 · id = 다 되면 그쪽으로 저절로 켤 칸 */
 function npgBuy(id){npgTick();const w=npgWhy();if(w)return w;const c=npgNx(),q=npgW(),t=Date.now();S.gold-=c.g;S.ruby=(S.ruby||0)-c.r;q.q.push({i:c.i,id:id||"",pr:npgPr()});if(q.q.length==1){q.q[0].t0=t;q.q[0].t1=t+c.w}npgTick();save();return ""}
 /* 다 된 빛 → 그 프리셋 길에 켬 (고른 칸까지 닿는 만큼 · 못 켜면 남은 빛) · 앱을 꺼 둔 동안도 흐름 · 시계를 뒤로 돌리면 남은 시간이 처음 값을 넘지 않게 */
@@ -30420,7 +30436,9 @@ function npgIs(){return !!(NPGB&&NPGB.on)}
 NPG.ui={on:npgIs,up(){if(npgIs())NPGB.up()},lit(L){if(npgIs())NPGB.lit(L)}};
 /* 빨간 ! = 지금 빛을 열 수 있거나, 연 빛이 남아 있을 때 */
 function npgBd(){try{if(!S||!S.cls)return false;return npgN()>NPG.any||(!npgS().q.length&&!npgWhy())}catch(e){return false}}
-{const _b=ls6MnBd;ls6MnBd=function(){const r=_b.apply(this,arguments),a=document.querySelector('.bnav [data-m="npg"] .apb'),on=npgBd();if(a&&a.hidden==on)a.hidden=!on;return r}}
+{const _b=ls6MnBd;ls6MnBd=function(){const r=_b.apply(this,arguments),a=document.querySelector('.bnav [data-m="npg"] .apb'),on=npgBd();if(a&&a.hidden==on)a.hidden=!on;const m=a&&a.parentNode,k=npgLkD();if(m&&m.classList.contains("npg-lkb")!=k)m.classList.toggle("npg-lkb",k);return r}}
+/* 🔒 잠긴 판 = Lv 150 전 + 연 빛이 없음 (이미 연 캐릭터는 판을 그대로 씀 · 사는 것만 막힘) */
+function npgLkD(){try{return !!S&&!!S.cls&&npgLk()&&!npgN()&&!npgS().q.length}catch(e){return false}}
 {const _o=openSheet;openSheet=function(k){if(k=="npg"){npgOpen();return}if(npgIs())npgClose();return _o.apply(this,arguments)}}
 /* 길을 바꾼 순간 = 🔄 재정비 까닭 글 (07 rtTag) · 첫 빛이면 켜기 앞뒤 공격력 (마법사는 마력 · 17f G2 ✔ 줄) */
 {const _s=npgSet;npgSet=function(){const n=NPG.any,k=CL().ms=="INT"?"mp":"atk",a=n?0:tcGst(k),r=_s.apply(this,arguments);if(S.rt)rtTag("노드");if(!n&&NPG.any)TC.gr={n:k=="mp"?"마력":"공격력",a,b:tcGst(k)};return r}}
@@ -30640,7 +30658,7 @@ function exV(){return head("예시 길","고르면 지도에서 길이 자라나
 function regV(r){const s0=full(),b=r.big;return head(esc(r.icon+" "+r.name),"켠 칸 "+r.ns.filter(n=>s0.has(n.id)).length+" / "+r.ns.length)+'<p class="npg-gv">'+esc(r.desc)+"</p>"+(r.need?nt("낀 스킬에 "+esc(r.need+eul(r.need))+" 있어야 일해요",!HAS.has(r.need)):"")+(r.clusters?nt("무리: "+esc(r.clusters.join(" · "))):"")+'<ul class="npg-sum"><li class="npg-f"><b>'+esc(b.name)+"</b>"+esc(b.text)+(b.lose?"<i>잃는 것: "+esc(b.lose)+"</i>":"")+"</li></ul>"}
 /* 위 띠 = 다음 빛 (여는 중이면 남은 시간) · 1초마다 글만 */
 /* 글과 단추를 따로 바꿈 (누르는 사이 단추를 새로 만들면 누름이 사라짐) */
-function strip(){const e=$("ch"),q=npgS().q,c=npgNx();let h,k;if(q.length){const a=q[0],p=Math.max(0,Math.min(1,(Date.now()-a.t0)/Math.max(1,a.t1-a.t0)));h='<b>빛 여는 중 · '+npgTm(a.t1-Date.now())+' 남음</b><div class="npg-bar"><i style="width:'+(p*100).toFixed(1)+'%"></i></div>';k=btn("buy",q.length>1?"예약 1개":"다음 빛 예약",q.length<2&&!npgWhy())}
+function strip(){const e=$("ch"),q=npgS().q,c=npgNx(),lk=npgLkD();if(el.classList.contains("npg-lk")!=lk)el.classList.toggle("npg-lk",lk);if(lk){const t="🔒 Lv "+NPGLV+"에 열려요";if(mp.dataset.lk!==t)mp.dataset.lk=t}let h,k;if(q.length){const a=q[0],p=Math.max(0,Math.min(1,(Date.now()-a.t0)/Math.max(1,a.t1-a.t0)));h='<b>빛 여는 중 · '+npgTm(a.t1-Date.now())+' 남음</b><div class="npg-bar"><i style="width:'+(p*100).toFixed(1)+'%"></i></div>';k=btn("buy",q.length>1?"예약 1개":"다음 빛 예약",q.length<2&&!npgWhy())}
  else if(c){const w=npgWhy();h='<b>'+nth(c.i)+"번째 빛</b><small>"+(w?esc(w):"골드 "+hudC(c.g)+(c.r?" · 크리스탈 "+c.r+"개":"")+" · 기다림 "+(c.w?npgTm(c.w):"없음"))+"</small>";k=btn("buy","빛 열기",!w)}
  else{h='<b>빛 '+MAXL+"개를 모두 열었어요</b><small>길은 언제든 공짜로 옮겨요</small>";k=btn("buy","자세히")}if(!e.firstChild)e.innerHTML='<div class="npg-nl"></div><span></span>';if(e._h!==h){e._h=h;e.firstChild.innerHTML=h}if(e._k!==k){e._k=k;e.lastChild.innerHTML=k}}
 /* 빛 열기 판 1초마다 = 단추가 그대로면 글만 바꿈 */
@@ -30789,8 +30807,16 @@ function sftEnd(){if(SFT.g<0)return;const h=Math.max(0,S.hp)/Math.max(1,mhp());S
 const SFTRW=3500;
 function sftRift(s){const me=S,go=n=>{if(S!==me||GDG.on||S.lrp||(S.fl||1)<TOPF||RFT.on)return;if((DGD.ph||rftCan(s,1))&&n<30){setTimeout(()=>go(n+1),500);return}try{closePop()}catch(e){}rftGo(s,1)};setTimeout(()=>go(0),SFTRW)}
 function sftPay(R){if(sftWkD())return;S.sftW=sftWk();ckAdd(S,"sftL",S.sftW,S.sftW);R.wk=1;R.esh=sftEsh();mbxWeek(S.sftW,[["ess",SFTV.ess],["esh",R.esh]])}/* 늘 우편함으로 (사용자 12-20 "매주 선물받는건 우편이 나은거같아" · 17zt) */
+/* 🎁 이길 때마다 = 옛 1000층 주인 처치 보상 그대로 (사용자 12-21 "정상결전 왜 클리어 하면 상자 안줌?? 여기서 유니크 뜰 확률도 미약하게 있잖아"): 07 kmRw 한 번 = 골드·경험치 · 👑 보스 특수 보석 · 보스 상자 (유니크 굴림 15zzzu 포함 · 이번 판 처음 1000층이면 영웅↑) · 보스 셈 · 재료
+   1000층 주인 하나만 (아홉 보스 = 탑의 910~990층에서 저마다 그대로 · 결전 안에서는 안 떨어뜨림) · 어디서 들어갔든 (탑 · 던전 창) 1000층 값으로 셈 · 결과 창 한 줄 + 로그 (kxDrop·kmRw 로그 그대로) */
+function sftLord(R){const f0=S.fl,z0=zone,fb=(S.best||0)<TOPF,g0=S.gold||0,B=kxB(),c0=B?B.ch.length:0,_dg=dropGem;let ng=0,m=null;S.fl=TOPF;zone=Math.min(3,chOf(TOPF));
+  dropGem=function(){if(gmOk())ng++;return _dg.apply(this,arguments)};try{m=mkMon("b");if(!m)return;m._lx=MX;m._ly=MY;kmRw(m,"b",fb)}finally{dropGem=_dg;S.fl=f0;zone=z0}
+  R.lb={g:Math.max(0,(S.gold||0)-g0),gm:ng,bx:B&&B.ch.length>c0?(fb?"영웅↑":"희귀↑"):"",n:m?m.n:""}}
+function sftLordT(L,pk){if(!L)return "";const a=L.bx?"🎁 보스 상자 ("+L.bx+")":"",b="💰 "+L.g.toLocaleString()+"G"+(L.gm?" · 💎 보석 "+L.gm:"");/* pk = 17zu_popskin 이긴 창 (선물 칸 꼴) */
+  return pk?'<div class="pks-gs" style="margin:0 0 4px">👑 군주 처치 · '+(a?'<b style="color:var(--pk-h)">'+a+"</b> · ":"")+b+'</div>':'<div class="gdu-ln">'+(L.n||"👑 공허의 군주")+' 처치 · '+(a?"<b>"+a+"</b> · ":"")+b+'</div>'}
 /* ===== 깸 (17vz gdgFin 안 · 탑은 이미 되돌림 · 탑 spawn 앞) ===== */
 function sftWin(R){const V=S.sftV&&typeof S.sftV=="object"?S.sftV:(S.sftV={n:0,r:{}});V.r=V.r||{};V.n=(V.n||0)+1;S.sftB=SFTN;const wk=TPWK[wtNm()],o=wk&&V.r[wk],t=Math.round(R.el);R.rec=!!wk&&(!o||t<o.t);R.old=o?o.t:0;if(!R.re)s3Seen(4);/* 끝 장면을 다 본 판만 */if(R.rec)V.r[wk]={t,sk:psEqList().map(s=>s.id),d:Date.now()};
+  try{sftLord(R)}catch(e){console.error(e)}
   if((S.best||0)<TOPF){S.retry=null;S.rt=null;S.fl=TOPF;S.fk=0;window._skipN=0;try{floorClear()}catch(e){console.error(e)}}/* 이번 판 처음 = 1000층 클리어 (기록 · 층 첫 돌파 몫 · 정상 = 09 topClr) · 환생 뒤 다시 오른 1000층도 */
   sftPay(R);R.rf=SFT.tp&&!S.lrp&&rftOpen()?rftBest()+1:0;if(R.rf)sftRift(R.rf);
   log("👑 정상 결전 승리! "+awTm(R.el)+(R.rec?" · 새 기록":"")+(R.wk?" · ✉️ 주간 선물을 우편함으로 보냈어요":""),"g")}
@@ -30818,14 +30844,14 @@ function sftBar(){let e=$("sftb");const on=sftIn(),B=document.body;if(B.classLis
 /* ===== 화면 ③ 결과 창 ===== */
 function sftTbl(R){return '<div class="sft-t">'+S3G.map((g,j)=>{const b=SFT.b[j],x=b&&j==R.gi&&!R.ok;return '<span class="'+(b?x?"x":"dn":"")+'"><i>'+(j<3?j+1:"👑")+'</i><em>'+g.map(i=>'<u'+(SFT.d[i]!=null?' class="k"':"")+'>'+(i==9?"공허의 군주":s3Sh(i))+'</u>').join(" · ")+'</em><b>'+(b?x?"✖ "+R.ghp+"%":(b[0]/1000).toFixed(1)+"초":"—")+'</b></span>'}).join("")+'</div>'}
 {const _r=dguRes;dguRes=function(R){if(!R||R.id!="summit")return _r.apply(this,arguments);if(R.lv||R.vd)return;
-  if(R.ok){popup("👑 정상 결전 승리!",'<div class="gdu-rs"><div class="gdu-big">'+awTm(R.el)+'<small>'+(R.rec?"새 기록!":"기록 "+awTm(R.old))+'</small></div>'+(R.wk?'<div class="mbx-win"><span>이번 주 선물</span>'+mbxGf([["ess",SFTV.ess],["esh",R.esh]])+'<b>우편함으로 보냈어요</b></div>':"")+(R.nw?'<div class="gdu-ln"><b>균열로 가는 길이 열렸어요</b></div>':"")+sftTbl(R)+'<div class="gdu-sub">'+(R.wk?"":"이번 주 선물은 이미 보냈어요 · ")+(R.rf?'곧 균열 '+R.rf+'단계로 올라가요':'탑 '+S.fl+'층으로 돌아가요')+'</div></div>',[[R.rf?"확인":"탑으로",closePop]].concat(R.wk?[["우편함 열기",mbxOpen]]:[]));return}
+  if(R.ok){popup("👑 정상 결전 승리!",'<div class="gdu-rs"><div class="gdu-big">'+awTm(R.el)+'<small>'+(R.rec?"새 기록!":"기록 "+awTm(R.old))+'</small></div>'+sftLordT(R.lb)+(R.wk?'<div class="mbx-win"><span>이번 주 선물</span>'+mbxGf([["ess",SFTV.ess],["esh",R.esh]])+'<b>우편함으로 보냈어요</b></div>':"")+(R.nw?'<div class="gdu-ln"><b>균열로 가는 길이 열렸어요</b></div>':"")+sftTbl(R)+'<div class="gdu-sub">'+(R.wk?"":"이번 주 선물은 이미 보냈어요 · ")+(R.rf?'곧 균열 '+R.rf+'단계로 올라가요':'탑 '+S.fl+'층으로 돌아가요')+'</div></div>',[[R.rf?"확인":"탑으로",closePop]].concat(R.wk?[["우편함 열기",mbxOpen]]:[]));return}
   popup("정상 결전 · "+S3N[Math.min(3,R.gi)]+"에서 멈춤",'<div class="gdu-rs"><div class="gdu-safe">잃는 것은 없어요</div><div class="gdu-why"><span>까닭</span> '+(R.by?R.by+"에 쓰러졌어요":dguWhy(R.why))+'<br><span>남은 보스</span> '+(R.lf||S3N[Math.min(3,R.gi)])+' · 체력 '+R.ghp+'%<div class="gdu-bar"><i style="width:'+Math.max(0,Math.min(100,R.ghp))+'%"></i></div></div>'+sftTbl(R)+'<div class="gdu-sub">탑 '+S.fl+'층으로 돌아가요</div></div>',[["탑으로",closePop],["다시 도전",()=>dguNxt(1,"summit")]]);const b=$("popf")&&$("popf").lastChild;if(b)b.classList.add("gdu-nxt")}}
 {const _w=dguWhy;dguWhy=function(w){return w=="보스 시간 끝"?"제한 시간이 다 됐어요 (셋마다 "+S3V.g/1000+"초 · 군주 "+S3V.l/1000+"초)":_w.apply(this,arguments)}}
 /* 옛 저장이 1000층 보스 앞에서 꺼졌다면 (처음 오르는 캐릭터) 이 파일 앞에서 나온 주인 대신 결전으로 */
 setTimeout(()=>{try{if(sftDue()&&!(dead>0))spawn()}catch(e){console.error(e)}},1500);
 /* ===== 🌀 층 이동 창 (16 "zone") 맨 위 = 균열 단계 (사용자 12-21 "상단에 맵 이동하는곳에 균열 안넣음?") · 1000층이 있는 쪽 (구역 칸 첫째)에만 · 도전 단계 + 깬 단계 (방치) 최근 SFTZN개 + 잠긴 다음 단계 · 누르면 17zr rftGo 그대로 ===== */
 const SFTZN=10;
-function sftZRift(){if(sheetName!="zone"||!S||!rftOpen()||(window._zPg||0))return;const sb=$("sbody");if(!sb||sb.querySelector(".rfz"))return;const b=rftBest(),n=b+1,c0=sb.children.length,cur=RFT.on&&!RFT.ch?RFT.s:0;
+function sftZRift(){if(sheetName!="zone"||!S||!(rftOpen()||rftSeen())||(window._zPg||0))return;const sb=$("sbody");if(!sb||sb.querySelector(".rfz"))return;if(!rftOpen()){const c0=sb.children.length;rbRow("<span>🌀 <b>균열</b> · "+TOPF+"층 위<br><small>"+RFLK+"</small></span>");sb.lastChild.classList.add("rfz");const L=[...sb.children].slice(c0),g=sb.querySelector(".shp-seg");if(g)for(let i=L.length-1;i>=0;i--)g.after(L[i]);else{const a=sb.children[c0-1]||null;L.forEach(x=>a?a.before(x):0)}return}const b=rftBest(),n=b+1,c0=sb.children.length,cur=RFT.on&&!RFT.ch?RFT.s:0;
   rbRow("<span>🌀 <b>균열</b> · "+TOPF+"층 위<br><small>도전을 깨면 그 단계가 방치로 열려요 · 방치는 끝없이 이어져요</small></span>");sb.lastChild.classList.add("rfz");
   srow("🔒 균열 "+(n+1)+"단계","균열 "+n+"단계 도전을 깨면 열려요","🔒",true,()=>{});
   {const w=rftCan(n,1);srow("🌀 균열 "+n+"단계"+(RFT.on&&RFT.ch&&RFT.s==n?" (현재)":""),"도전 · "+Math.round(RFV.lim/60000)+"분 안에 깨기"+(w&&!RFT.on?" · "+w:""),RFT.on&&RFT.ch&&RFT.s==n?"현재":"도전",!!w,()=>{closeSheet();rftGo(n,1)})}
@@ -32247,13 +32273,20 @@ function rftRoll(sd,ch){const R=rftRng(sd),M=rftMobs(),Z=rftShuf([0,1,2,3,4,5,6,
 const RFV={h0:4,xg:4,gb:2,mb:1.5,cx:1e7,hp:1.1,at:1.05,lim:600000,fall:3,sh:.04,bs:40,w:{s:15,d:7,b:3},dx:200,dl:300,gdl:900,tin:240,tout:420,max:5000,say:1800};/* h0 = 1단계부터 균열 몹 체력 × · xg = 몹마다 경험치·골드 × · gb·mb = 균열의 주인·중간 보스 체력 × 더 · cx = 균열 끝 경험치 (단계마다 ×hp) (사용자 12-21 "더 어렵게 균열" · 밸런스 2026-12-21_균열_1000층.md) · 단계마다 체력·공격 × · 도전 제한 ms · 쓰러짐 수 · 💎 껍질 끝 · 보스가 나오는 가장 낮은 막대 · 물결 마리 · 나오는 거리 · 겹 끝/문지기 뒤 쉼 · 찢어짐 닫힘·열림·그림 기다림 끝 · 글 ms */
 const RFT={on:0,ch:0,s:0,R:null,ly:0,dn:[],ou:[],pt:0,gt:0,fall:0,el:0,lt:0,id:0,sd:1,bq:-1,rs:0,km:null,zz:null,nl:0,res:null,sv:null,tr:null,bk:0,pu:{},pn:0,pre:-1,hon:0,ht:0,bt:-1e9,bx:0,by:0,clr:0,rst:0,kc:{n:0,g:0,e:0,b:0,o:0},tm:[],sel:0,nx:null};
 function rftD(){if(!S.rft||typeof S.rft!="object")S.rft={b:0};return S.rft}
-function rftBest(){return Math.max(0,Math.floor((S&&S.rft&&S.rft.b)||0))}
-function rftOpen(){return !!S&&(bestAll()>=TOPF||(S.abf||0)>=TOPF)}/* [임시] 1000층 결전 (⑦)이 들어오면 그 깸으로 바꿈 = 이 줄 하나 */
+function rftBest(){return Math.max(0,Math.floor((S&&S.rft&&S.rft.b)||0))}/* 이 캐릭터가 깬 최고 = 고르는 창·자리 (탑의 S.best처럼) */
+/* 🌀 계정 균열 최고 S.rfAB (사용자 12-21 "탑이랑 똑같이" → "1" · 탑 S.abf처럼) = 기록·칭호·환생 포인트만 · 고르는 창은 캐릭터마다 (rftBest) · 처음 켤 때 모든 캐릭터의 최고를 한 번 모음 */
+try{ACK.add("rfAB")}catch(e){console.error(e)}
+function rftAB(){return S?Math.max(0,Math.floor(S.rfAB||0),rftBest()):0}
+try{if(S&&typeof CH!="undefined"&&CH&&Array.isArray(CH.ch)){let m=Math.floor(S.rfAB||0);for(const c of CH.ch)if(c&&c.rft&&c.rft.b>0)m=Math.max(m,Math.floor(c.rft.b));m=Math.max(m,rftBest());if(m>0)S.rfAB=m}}catch(e){console.error(e)}
+{const _x=save;save=function(){try{if(S&&S.cls){const m=rftAB();if(m>0)S.rfAB=m}}catch(e){console.error(e)}return _x.apply(this,arguments)}}
+function rftOpen(){return !!S&&(bestAll()>=TOPF||(typeof sftClrMe=="function"&&sftClrMe())||rftBest()>0)}/* 🌀 캐릭터마다 (사용자 12-21 "1. 그 캐릭터가 직접 정상 결전을 깨야" → "1" · 탑과 같음): 이 캐릭터가 1000층을 깸 (bev·best) 또는 정상 결전을 깸 (dgB.summit) · 옛 저장에서 이미 균열 단계를 깬 캐릭터 (rft.b>0)는 그대로 열림 */
+function rftSeen(){return !!S&&(S.abf||0)>=TOPF}/* 계정의 누군가가 1000층을 깸 = 잠긴 칸을 까닭과 함께 보여 줌 */
+const RFLK="🔒 이 캐릭터로 정상 결전을 깨면 열려요";
 function rftL(){return RFT.R&&RFT.R.ly[RFT.ly]}
 function rftPz(){return !!(RFT.tr&&RFT.tr.pz)}
 function rftPts(){return RFT.gt?RFLY*3:RFT.ly*RFLY+RFT.pt}
 function rftHas(s){const c=S&&S.rft&&S.rft.c;return c&&c.s===s?c:null}
-function rftCan(s,ch){if(!S||!S.cls)return "직업을 먼저 골라요";if(!rftOpen())return "🔒 1000층 주인을 잡으면 열려요";if(GDG.on)return "던전 안이에요";s=Math.floor(s);if(!(s>=1))return "없는 단계예요";if(ch?s!==rftBest()+1:s>rftBest())return "🔒 "+(ch?s-1:s)+"단계 도전을 먼저 깨요";if(RFT.on&&RFT.ch)return "도전 중이에요";if(RFT.on&&!ch&&RFT.s===s)return "지금 도는 중이에요";if(RFT.res||rftPz())return "잠깐만요";if((typeof rbBusy!="undefined"&&rbBusy)||paused())return "지금은 못 들어가요";return ""}
+function rftCan(s,ch){if(!S||!S.cls)return "직업을 먼저 골라요";if(!rftOpen())return RFLK;if(GDG.on)return "던전 안이에요";s=Math.floor(s);if(!(s>=1))return "없는 단계예요";if(ch?s!==rftBest()+1:s>rftBest())return "🔒 "+(ch?s-1:s)+"단계 도전을 먼저 깨요";if(RFT.on&&RFT.ch)return "도전 중이에요";if(RFT.on&&!ch&&RFT.s===s)return "지금 도는 중이에요";if(RFT.res||rftPz())return "잠깐만요";if((typeof rbBusy!="undefined"&&rbBusy)||paused())return "지금은 못 들어가요";return ""}
 /* ===== 장소 (층 1000의 구역 = 지금 겹) ===== */
 function rftZ(){const l=rftL();return RFT.zz!=null?RFT.zz:l?l.z:9}
 function rftIn(f){return RFT.on>0&&Math.max(1,f||1)===TOPF}
@@ -32332,7 +32365,7 @@ function rftWin(){RFT.kc.o++;const cx=rftCX(RFT.s);try{effRec(cx,0,"o");gain(cx)
 function rftRe(dl){if(!(RFT.nx&&RFT.nx.f))rftNx({sd:rftSeedN()},0);const c=RFT.nx.c;rftTear(dl,()=>rftRdy(4),()=>{RFT.nx=null;rftNew(c)})}
 function rftOver(r){if(!RFT.on||RFT.res)return;r.s=RFT.s;r.ly=RFT.ly;r.gt=RFT.gt;r.p=rftPts()/(RFLY*3);r.el=RFT.el;r.ghp=r.gt&&mon&&mon.max>0?Math.max(0,Math.ceil(Math.max(0,mon.hp)/mon.max*100)):0;r.ch=RFT.ch;r.bk=RFT.bk;RFT.res=r;rftTear(r.now?0:RFV.gdl,null,()=>rftFin(r),1)}
 function rftFin(r){const R=RFT;if(!R.on)return;const v=R.sv;rftKeep();rftOut();R.on=0;R.res=null;R.gt=0;R.rs=0;R.pre=-1;R.nx=null;R.km=null;try{rftPyOff()}catch(e){}S.fl=v.fl;S.fk=v.fk;S.elF=v.elF;S.retry=v.retry;S.revU=v.revU;window._topB=v.tb;Object.assign(FLE,v.fle);FLX.q=null;fieldFl=null;zone=Math.min(3,chOf(S.fl||1));eqSig="";dead=0;S.hp=v.hp>0?Math.min(mhp(),v.hp):mhp();S.mp=Math.min(mmp(),Math.max(0,v.mp||0));R.sv=null;
-  if(r.ok&&r.ch){const D=rftD();r.nw=r.s>rftBest();D.b=Math.max(rftBest(),r.s);delete D.wn;log("✅ 균열 "+r.s+"단계 도전 성공! · "+r.s+"단계가 방치로 열렸어요","g")}
+  if(r.ok&&r.ch){const D=rftD();r.nw=r.s>rftBest();D.b=Math.max(rftBest(),r.s);S.rfAB=rftAB();delete D.wn;log("✅ 균열 "+r.s+"단계 도전 성공! · "+r.s+"단계가 방치로 열렸어요","g")}
   if(r.sw)return;rftDraw();spawn();save();render();rftHud();if(r.q||!r.ch||r.lv)return;if(r.bk)rftIn0(r.bk,0);rftRes(r)}
 function rftLeave(){if(!RFT.on||RFT.res||rftPz())return;popup("🌀 균열 나가기","탑으로 돌아갈까요?<br><small style='color:var(--mut)'>"+(RFT.ch?"도전은 처음부터 다시 해요":"하던 균열은 그대로 남아요 (막대 · 쓰러진 횟수)")+" · 탑은 그 층 그대로</small>",[["아니요",closePop],["나가기",()=>{closePop();if(RFT.on&&!RFT.res)rftOver({lv:1,now:1})}]])}
 /* ===== 찢어짐 (#rftear · 코드 도형) : 쉼 → 닫힘 (싸움 멈춤) → 그림이 다 왔으면 바꿈 → 열림 (싸움 다시) ===== */
@@ -32420,7 +32453,7 @@ function rftCard(f){const B=$("sbody");if(!B||!S)return;{const t=$("stitle");if(
 {const _x=renderSheet;renderSheet=function(){if(sheetName!="rft")return _x.apply(this,arguments);try{rftCard()}catch(e){console.error(e)}}}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#sbody .rft-w [data-rs],#sbody .rft-w [data-rg]");if(!t)return;e.stopPropagation();if(t.dataset.rs){if(!t.disabled)RFT.sel=+t.dataset.rs;rftCard(1);return}if(t.disabled)return;const ch=+t.dataset.rg,s=ch?rftBest()+1:rftSel();if(rftCan(s,ch)){rftCard(1);return}closeSheet();rftGo(s,ch)},true);
 {const _x=ls6Fr;ls6Fr=function(m){if(m=="rft")return '<span class="fr" style="font-size:20px">🌀</span>';return _x.apply(this,arguments)}}
-L6MN.splice(1,0,["rft",null,"균열",{v:()=>rftOpen(),o:()=>openSheet("rft")}]);
+L6MN.splice(1,0,["rft",null,"균열",{v:()=>rftOpen()||rftSeen(),o:()=>openSheet("rft")}]);
 
 /* ===== 🌀 균열 빛기둥 (2026-12-20 · 기획 68_균열_설계.md 4절) =====
    정예를 잡을 때 10% (한 판 둘까지 · 어느 정예가 무엇을 주는지는 17zr_rift_roll이 판과 같이 정함) → 내가 싸우는 자리에 내리꽂히고 바로 켜짐 (몸이 걸어가지 않음) · 20초 · 머리 위 아이콘 + 남은 초
@@ -32731,7 +32764,7 @@ function rlkDraw(c){const t=performance.now(),x0=FLO-10,x1=FLO+W/FLZ+10,lt=fxLit
   /* 금 */for(const o of RLK.C){const z=o.s,w=320*z,h=120*z;if(o.x+w/2<x0||o.x-w/2>x1)continue;const k=.6+.4*Math.sin(t*.0016+o.p);c.save();c.translate(o.x,o.y);c.scale(o.f,1);c.globalAlpha=.92;c.drawImage(RLK.c[o.i*2],-w/2,-h*.56,w,h);c.globalCompositeOperation="lighter";c.globalAlpha=.25+.4*k;c.drawImage(RLK.c[o.i*2+1],-w/2,-h*.56,w,h);c.restore()}
   /* 돌 (멀수록 천천히) */for(let i=0;i<RLK.R.length;i++){if(lt&&i%2)continue;const o=RLK.R[i],x=o.x+(md-o.x)*(.18-o.z*.4);if(x<x0-30||x>x1+30)continue;c.globalAlpha=1;rlkRk(c,o,t,x)}
   /* 티끌 */c.globalCompositeOperation="lighter";for(let i=0;i<RLK.M.length;i++){if(lt&&i%3)continue;const o=RLK.M[i];o.p+=dt*o.v/70;if(o.p>=1)o.p-=1;if(o.x<x0||o.x>x1)continue;c.globalAlpha=Math.sin(o.p*3.14)*.85;c.fillStyle=o.c?"#c98bff":"#ffc6f2";c.fillRect(o.x+Math.sin(o.p*6+i)*6,o.y-o.p*70,o.z,o.z*1.5)}c.restore()}
-{const _x=torchDraw;torchDraw=function(c,t){if(!rlkOn()||FLW<=W)return _x.apply(this,arguments);if(FLO<W)_x.call(this,c,t);if(FLO>0){c.save();c.translate(W*2,0);c.scale(-1,1);if(floor)c.drawImage(floor,0,0,W,H);_x.call(this,c,t);c.restore()}try{rlkDraw(c)}catch(e){console.error(e)}RLK.dr=1;W=FLW/* 여기부터 (티끌·번쩍·이름판 끝 맞춤) 넓은 판 = dpsTick에서 되돌림 */}}
+{const _x=torchDraw;torchDraw=function(c,t){if(!rlkOn()||FLW<=W)return _x.apply(this,arguments);if(FLO<W)_x.call(this,c,t);if(FLO+W/FLZ>W){/* 오른쪽 거울 반쪽 = 창 오른 끝이 W를 넘으면 (🔍 멀리는 FLO 0에서도 W/FLZ까지 보임 · 옛 FLO>0 = 그 자리가 안 그려져 지난 장이 남고 빛이 쌓여 하얘짐) */c.save();c.translate(W*2,0);c.scale(-1,1);if(floor)c.drawImage(floor,0,0,W,H);_x.call(this,c,t);c.restore()}try{rlkDraw(c)}catch(e){console.error(e)}RLK.dr=1;W=FLW/* 여기부터 (티끌·번쩍·이름판 끝 맞춤) 넓은 판 = dpsTick에서 되돌림 */}}
 /* ===== 넓은 싸움터 ===== */
 const RLKW=W;
 {const _x=bossZoom;bossZoom=function(c){if(FLZ<1)c.scale(FLZ,FLZ);if(FLO||FLY)c.translate(-FLO,FLY);return _x.apply(this,arguments)}}
@@ -33345,8 +33378,8 @@ const UXB={nr:0,fx:[],n:{shot:0}};
 function uxbOn(){const w=S&&S.eq&&S.eq.weapon;return !!w&&w.unq==="uxb"&&unqPct("uxb")>0}
 {const _r=hRange;hRange=function(){const r=_r.apply(this,arguments);if(!UXB.nr||!uxbOn())return r;if(UXB.nr===2)UXB.nr=0;return r*UXBV.rch}}
 function uxbNr(f){return function(){if(!uxbOn())return f.apply(this,arguments);const o=UXB.nr;UXB.nr=1;try{return f.apply(this,arguments)}finally{UXB.nr=o}}}
-/* 서는 자리 (걷기 · 서로 다가오기 · 🐂 돌진 · 🚂 · 🛼 · 🦶 뒷걸음 · 보스가 밀려난 뒤) · 쏘나 검사 (걸으며 쏘기 · 🔃) · 상세 능력치 "사거리" 줄 */
-approach=uxbNr(approach);rushIn=uxbNr(rushIn);nsChGo=uxbNr(nsChGo);zicGo=uxbNr(zicGo);ybaStep=uxbNr(ybaStep);xbsL=uxbNr(xbsL);bpAway=uxbNr(bpAway);mvShot=uxbNr(mvShot);ybcGo=uxbNr(ybcGo);hqoBand=uxbNr(hqoBand);statDetail=uxbNr(statDetail);stRows=uxbNr(stRows);
+/* 서는 자리 (걷기 · 서로 다가오기 · 🐂 돌진 · 🚂 · 🛼 · 보스가 (🦶 뒷걸음 = 12-21부터 사거리를 안 읽음 → 뺌) 밀려난 뒤) · 쏘나 검사 (걸으며 쏘기 · 🔃) · 상세 능력치 "사거리" 줄 */
+approach=uxbNr(approach);rushIn=uxbNr(rushIn);nsChGo=uxbNr(nsChGo);zicGo=uxbNr(zicGo);ybaStep=uxbNr(ybaStep);bpAway=uxbNr(bpAway);mvShot=uxbNr(mvShot);ybcGo=uxbNr(ybcGo);hqoBand=uxbNr(hqoBand);statDetail=uxbNr(statDetail);stRows=uxbNr(stRows);
 /* nr 2 = 첫 물음 하나만 짧게 (🐂 가는 길에 대상이 죽었을 때 "닿는 거리 안의 새 대상" · 15zzk_x1b) */
 {const _q=nsQ;nsQ=function(e){const z=uxbOn()&&zchDead(e);if(!UXB.nr&&!z)return _q.apply(this,arguments);const o=UXB.nr;UXB.nr=z?2:0;try{return _q.apply(this,arguments)}finally{UXB.nr=o}}}
 {const _h=hSlw;hSlw=function(){const r=_h.apply(this,arguments);return uxbOn()?r/(1+unqPct("uxb")):r}}
@@ -33437,7 +33470,7 @@ function przLoc(B){const M=new Map();for(const sl in B.eq)if(B.eq[sl])M.set(B.eq
 function przDo(o,fn){if(PRZ.d||PRZ.no||!S||!S.cls||window._pr1No)return fn();const b=przTake(),f0=PRFQ.go;PRZ.d=1;PRZ.at=null;let r;try{r=fn()}finally{PRZ.d=0}
   try{const a=przTake(),la=przLoc(b),lb=przLoc(a),mv=[];for(const [it,w] of lb)if(la.get(it)!==w)mv.push(it);const sg=[];for(const [it,s] of a.so)if(b.so.has(it)&&b.so.get(it)!==s)sg.push([it,b.so.get(it),s]);
     if(!mv.length&&!sg.length&&a.ms===b.ms&&a.list===b.list)return r;const dg={};for(const G of [a.gems||{},b.gems||{}])for(const k in G)dg[k]=((a.gems||{})[k]||0)-((b.gems||{})[k]||0);
-    Object.assign(o,{b,eq1:a.eq,loc:lb,mv,sg,dg,cur:b.cur,at:PRZ.at,fr:PRFQ.go!==f0,sa:przSig(),t:Date.now()});PRZ.S=PRZ.S.filter(x=>x.k!="auto").slice(-40);PRZ.S.push(o);przBar()}catch(e){console.error(e)}return r}
+    Object.assign(o,{b,eq1:a.eq,loc:lb,mv,sg,dg,cur:b.cur,at:przAtL(b,a)||PRZ.at,fr:PRFQ.go!==f0,sa:przSig(),t:Date.now()});PRZ.S=PRZ.S.filter(x=>x.k!="auto").slice(-40);PRZ.S.push(o);przBar()}catch(e){console.error(e)}return r}
 /* 되돌릴 수 있나 ("" = 됨) */
 function przNo(o){if(!o||!S||!S.cls||przSig()!==o.sa)return "그 뒤에 장비가 바뀌었어요";if(o.un)return "";const now=new Set(przIn()),G=S.gems||{};if(o.mv.some(it=>!now.has(it))||o.sg.some(x=>!now.has(x[0])||JSON.stringify(x[0].so)!==x[2]))return "그 뒤에 장비가 바뀌었어요";for(const k in o.dg)if((G[k]||0)<o.dg[k])return "그 뒤에 보석을 써서 되돌릴 수 없어요";return ""}
 /* 맨 위 일 하나 되돌림 → 까닭 ("" = 됐음) */
@@ -33475,8 +33508,12 @@ function przFix(){_bsSw=1;try{eqpBagFix()}finally{_bsSw=0}try{gemDirty()}catch(e
 function przKs(ks,sl,X,Y){const it=bsIdx(S.cls).get(Y),x=bsIdx(S.cls).get(X);if(!it||sl=="weapon"&&(!x||przWt(x)!==przWt(it)))return [];return ks.filter(k=>!przCan(k,it))}
 {const _a=pr1At;pr1At=function(sl,X,Y,ks){ks=przKs(ks,sl,X,Y);if(!ks.length)return;if(PRZ.d&&przAnc()){PRZ.at={sl,X,Y,ks};return}return _a.call(this,sl,X,Y,ks)}}
 {const _m=pr1Mem;pr1Mem=function(w){if(w=="e"&&PRZ.d&&przAnc())return;return _m.apply(this,arguments)}}/* 끼운 뒤 줄이 프리셋 이름을 말함 */
-function przAll(A){const E=eqpG(),it=bsIdx(S.cls).get(A.Y);if(!it)return [];const ks=przKs(A.ks,A.sl,A.X,A.Y).filter(k=>E.list[k]&&E.list[k].eq&&E.list[k].eq[A.sl]===A.X);if(!ks.length)return [];
-  przDo({k:"at",ks,it},()=>{for(const k of ks)przSet(k,it);przFix()});log(ks.map(k=>k+1).join("·")+"번 프리셋도 새 "+jsRo(SL[A.sl][0])+" 바꿈","o");return ks}
+/* 여러 칸이 한 번에 바뀐 일 (⚡ 일괄 장착 · 좋은 장비 자동 끼기 · 사용자 12-21 "다른 프리셋도 적용 이렇게 나와야 되는거 아녀?" → "추천으로") = 바뀐 칸마다 같은 잣대 (przKs) → 둘 이상이면 {A:[칸…], ks:번호 합} · 하나면 예전 꼴 · 한 칸만 바뀐 일은 예전 길 (pr1At) 그대로 */
+function przAtL(b,a){if(!przAnc())return null;const E=eqpG(),R=[];let n=0;for(const sl of SLK){const X=itId(b.eq[sl]||null),Y=itId(a.eq[sl]||null);if(X===Y)continue;n++;if(!X||!Y)continue;const ks=przKs(E.list.map((L,k)=>k!==b.cur&&L&&L.eq&&L.eq[sl]===X?k:-1).filter(k=>k>=0),sl,X,Y);if(ks.length)R.push({sl,X,Y,ks})}
+  if(n<2||!R.length)return null;return R.length==1?R[0]:{A:R,ks:[...new Set(R.flatMap(x=>x.ks))].sort((p,q)=>p-q)}}
+function przAll(A){const E=eqpG(),R=[];for(const x of A.A||[A]){const it=bsIdx(S.cls).get(x.Y);if(!it)continue;const ks=przKs(x.ks,x.sl,x.X,x.Y).filter(k=>E.list[k]&&E.list[k].eq&&E.list[k].eq[x.sl]===x.X);if(ks.length)R.push([x,it,ks])}if(!R.length)return [];
+  const ks=[...new Set(R.flatMap(r=>r[2]))].sort((p,q)=>p-q),M=R.length>1;
+  przDo({k:"at",ks,it:R[0][1],its:M?R.map(r=>r[1]):null},()=>{for(const [x,it,q] of R)for(const k of q)przSet(k,it);przFix()});log(ks.map(k=>k+1).join("·")+"번 프리셋도 "+(M?"장비 "+R.length+"개":"새 "+jsRo(SL[R[0][0].sl][0]))+" 바꿈","o");return ks}
 pr1AtGo=function(){const d=$("pr1at"),A=d&&d._a;pr1AtX();if(!A||!S||S.cls!==A.c)return;const ks=przAll(A);if(ks.length&&!przAnc())try{gToastNow(ks.map(k=>k+1).join("·")+"번 프리셋도 새 "+jsRo(SL[A.sl][0])+" 바꿈","")}catch(e){}};
 /* ── 일 감싸기 ── */
 {const _e=equipIt;equipIt=function(i){const it=S&&S.inv&&S.inv[i];return przDo({k:"eq",it},()=>{const r=_e.apply(this,arguments);if(it&&S.eq[it.sl]===it)PRZ.ng.delete(it);return r})}}
@@ -33487,7 +33524,7 @@ pr1AtGo=function(){const d=$("pr1at"),A=d&&d._a;pr1AtX();if(!A||!S||S.cls!==A.c)
 {const _c=chooseClass;chooseClass=function(){PRZ.no++;try{return _c.apply(this,arguments)}finally{PRZ.no--}}}/* 새 캐릭터 첫 무기 */
 /* ── 글 ── */
 function przSls(o){const a=[];for(const sl of SLK)if((o.b.eq[sl]||null)!==(o.eq1[sl]||null))a.push(sl);return a}
-function przTxt(o){if(o.tx)return o.tx;const r={t:"",b:"",s:""};if(o.k=="at"){r.t=o.ks.map(k=>k+1).join("·")+"번도 바꿨어요";r.b='<u>'+przE(o.it.n)+'</u>';r.n="보석 배치는 그대로 옮겼어요";return r}
+function przTxt(o){if(o.tx)return o.tx;const r={t:"",b:"",s:""};if(o.k=="at"){r.t=o.ks.map(k=>k+1).join("·")+"번도 바꿨어요";r.b='<u>'+(o.its?o.its.map(it=>SL[it.sl][0]).join(" · "):przE(o.it.n))+'</u>';r.n="보석 배치는 그대로 옮겼어요"+(o.its?" · 되돌리면 "+o.ks.map(k=>k+1).join("·")+"번만 돌아가요":"");return r}
   const A=przSls(o),w0=o.b.eq.weapon,w1=o.eq1.weapon,off=A.filter(sl=>!o.eq1[sl]),on=A.filter(sl=>o.eq1[sl]);r.t=o.k=="auto"?"자동으로 끼웠어요":"바꿨어요";
   if(A.includes("weapon")&&przWn(w0)!=przWn(w1)){r.b=przAr(przWn(w0),przWn(w1));const z=on.filter(s=>s!="weapon");if(z.length)r.s=z.map(s=>SL[s][0]).join(" · ")+"도 바뀌었어요"}
   else r.b=on.length==1?'<u>'+przE(o.eq1[on[0]].n)+'</u>':on.length?'<u>'+on.map(s=>SL[s][0]).join(" · ")+'</u>':"";
@@ -33516,9 +33553,10 @@ function przBar(){if(!S||!S.cls||PRZ.d)return;try{const C=G10.mode=="P"&&G10.cmp
   const tut=typeof TC!="undefined"&&TC.cur,v=o&&!C&&!(G10.mode=="L"&&G10.cmp)&&!tut&&!przHold();if(!v){b.hidden=true;b._k="";return}
   const k=[PRZ.S.length,o.sa.length,o.t,o.at?1:0,eqpG().cur].join("|")+o.k;if(b._k!==k){b._k=k;b.innerHTML=przAftH(o);b.className="pks pks-a prz"+(o.mini?" prz-m":"")}b.hidden=false;b.classList.toggle("prz-z",!!(przAnc(o)||{}).z);if(!przPos(b,o.mini,o))b._k=""}catch(e){console.error(e)}}
 function przAftH(o){const T=przTxt(o),E=eqpG(),A=o.at,ot=E.list.some((L,k)=>L&&k!==E.cur),u='<button type="button" class="prz-bt go prz-u" data-prz="undo">되돌리기</button><button type="button" class="prz-x" data-prz="x" aria-label="닫기">✕</button>',t='<i class="prz-t" style="animation-duration:'+PRZV.ms+'ms;animation-delay:-'+(Date.now()-o.t)+'ms"></i>';
-  if(o.mini)return '<div class="prz-h">'+przCh(o.to>=0?o.to:E.cur)+'<span class="prz-q">'+T.t+'<small>'+T.b.replace(/<\/?u>/g,"")+'</small></span>'+u+'</div>'+t;
+  const aH=A?'<div class="prz-a"><span>'+A.ks.map(k=>k+1).join("·")+'번은 옛 '+(A.A?"장비":SL[A.sl][0])+' 그대로예요</span><button type="button" class="prz-bt" data-prz="at">다른 프리셋도 바꾸기</button></div>':"";
+  if(o.mini)return '<div class="prz-h">'+przCh(o.to>=0?o.to:E.cur)+'<span class="prz-q">'+T.t+'<small>'+T.b.replace(/<\/?u>/g,"")+'</small></span>'+u+'</div>'+aH+t;
   return '<div class="prz-h">'+(o.k=="at"||o.g?'':przCh(o.cur))+'<span class="prz-q">'+T.t+'</span>'+u+'</div>'+(T.b?'<div class="prz-w">'+T.b+'</div>':'')+(T.s?'<div class="prz-o">'+T.s+'</div>':'')+(T.n?'<div class="prz-s">'+T.n+'</div>':'')+
-    (A?'<div class="prz-a"><span>'+A.ks.map(k=>k+1).join("·")+'번은 옛 '+SL[A.sl][0]+' 그대로예요</span><button type="button" class="prz-bt" data-prz="at">다른 프리셋도 바꾸기</button></div>':ot&&o.k!="at"&&!o.g?'<div class="prz-s">다른 프리셋은 그대로예요</div>':'')+t}
+    (A?aH:ot&&o.k!="at"&&!o.g?'<div class="prz-s">다른 프리셋은 그대로예요</div>':'')+t}
 {const _r=renderEq;renderEq=function(){const r=_r.apply(this,arguments);if(!psvIs())przBar();return r}}
 {const _r=renderTip;renderTip=function(){const r=_r.apply(this,arguments);if(!psvIs()&&($("przq")||{})._k!==undefined)przBar();return r}}
 setInterval(()=>{if(PRZ.S.length&&!document.hidden&&!psvIs())przBar()},250);
@@ -33643,7 +33681,7 @@ function pksUp(e,v){const L=e.classList;L.toggle("pks",!!v);L.toggle("pks-a",v==
 {mbxGf=function(at,tl){return '<div class="mbx-gf pks-gf">'+at.map(([k,n])=>pksIt(k,n)).join("")+(tl||"")+'</div>'}}
 {const _r=mbxRow;mbxRow=function(m){const h=_r.apply(this,arguments),now=m.cl&&Date.now()-m.cl<600;return h.replace('class="mbx-l','class="mbx-l'+(now?" pks-pop":"")).replace('<div class="mbx-h">','<div class="mbx-h">'+pksEnv(!!m.cl)).replace('<em>',!m.cl&&m.ex&&m.ex-Date.now()<864e5?'<em class="pks-hot">':'<em>')}}
 /* ── ② 정상 결전 승리 ── (보스 시간 표 = 17zs sftTbl 그대로 부름 → 그 표가 바뀌면 여기도 바뀜) */
-function pksWin(R){return '<div class="pks-win"><div class="pks-w1">'+pksCr()+'<div class="pks-big">승리!</div><div class="pks-rec"><span>'+(R.rec?"":"걸린 시간")+'</span><b>'+awTm(R.el)+'</b>'+(R.rec?'<em class="pks-new">새 기록!</em>':'<small>최고 '+awTm(R.old)+'</small>')+'</div></div><div class="pks-w2">'+
+function pksWin(R){return '<div class="pks-win"><div class="pks-w1">'+pksCr()+'<div class="pks-big">승리!</div><div class="pks-rec"><span>'+(R.rec?"":"걸린 시간")+'</span><b>'+awTm(R.el)+'</b>'+(R.rec?'<em class="pks-new">새 기록!</em>':'<small>최고 '+awTm(R.old)+'</small>')+'</div></div><div class="pks-w2">'+(typeof sftLordT=="function"?sftLordT(R.lb,1):"")/* 🎁 군주 처치 보상 (17zs sftLord · 12-21) */+
   (R.wk?'<div class="pks-gift"><div class="pks-gh">이번 주 선물</div><div class="pks-gf">'+pksIt("ess",SFTV.ess,1)+pksIt("esh",R.esh,1)+'</div><div class="pks-gs">우편함으로 보냈어요</div></div>':'<div class="pks-gs">이번 주 선물은 이미 보냈어요</div>')+
   (R.nw?'<div class="pks-way">균열로 가는 길이 열렸어요</div>':"")+'<details class="pks-fold"><summary>보스마다 걸린 시간</summary>'+sftTbl(R)+'</details><div class="pks-bk">'+(R.rf?'곧 균열 '+R.rf+'단계로 올라가요':'탑 '+S.fl+'층으로 돌아가요')+'</div></div></div>'}
 {const _d=dguRes;dguRes=function(R){if(!R||R.id!="summit"||!R.ok||R.lv||R.vd)return _d.apply(this,arguments);popup("👑 정상 결전 승리!",pksWin(R),[["탑으로",closePop]].concat(R.wk?[["우편함 열기",mbxOpen]]:[]));$("popt").textContent="정상 결전"}}
@@ -33938,7 +33976,7 @@ function awyM(){const m=S&&S.awy&&S.awy.m;return m&&AWYM[m]&&(m!="rift"||!awyRfW
 function awyDef(){return AWYV.def}
 function awySet(m){if(!AWYM[m]||AWYM[m].ok())return false;awyD().m=m;save();log(AWYT.hd()+": "+AWYT[m]()[1],"o");return true}
 /* 🌀 균열을 고를 수 있나 = 열림 + 잡은 기록이 있음 (새 단계는 안 감) */
-function awyRfW(){if(!S||!rftOpen())return "1000층을 깨면 열려요";if(!rftBest()||!rfoRate(rftSel()))return "균열을 한 번 돌고 나면 고를 수 있어요";return ""}
+function awyRfW(){if(!S||!rftOpen())return "이 캐릭터로 정상 결전을 깨면 열려요";if(!rftBest()||!rfoRate(rftSel()))return "균열을 한 번 돌고 나면 고를 수 있어요";return ""}
 {const _x=rfoSt;rfoSt=function(){const s=_x.apply(this,arguments);return s||(!RFT.on&&!AWY.on&&S&&S.awy&&S.awy.m=="rift"&&!awyRfW()?rftSel():0)}}
 /* 나간 때 지키기: 켠 뒤 ~ 셈이 끝날 때까지의 저장이 S.t를 덮어도 남음 */
 function awyPend(){try{const p=CH&&CH.awp,n=CH?CH.ch.length:0;if(!G8.oT||RFO.p){if(p)delete CH.awp;return}if(p&&p.i===CH.cur&&p.n===n&&p.t>0&&p.t<G8.oT)G8.oT=p.t;CH.awp={i:CH.cur,n,t:G8.oT}}catch(e){console.error(e)}}
@@ -34605,7 +34643,7 @@ try{if(S&&S.awo>0&&G8.oT&&!RFO.p){G8.oT-=S.awo;delete S.awo;if(CH&&CH.awp)CH.awp
 function wonPay(){if(!S||!S.cls)return;const w=S.gdwn,D=S.rft,q=D&&D.wn;
   if(w&&!GDG.on){if(!w.r||!DGX[w.r.id])delete S.gdwn;else{const R=Object.assign({},w.r,{q:1,re:1}),d=DGX[R.id],t=gnow();GDG.sv={fl:S.fl,fk:S.fk,elF:S.elF,hp:S.hp,mp:S.mp,retry:S.retry,revU:S.revU,tb:window._topB,fle:{c:FLE.c,f:FLE.f,r:FLE.r}};
     Object.assign(GDG,{on:1,d,rwd:w.rw,s:R.s,el:R.el,t0:t,lt:t,res:R});if(w.x&&d.rs)d.rs(w.x);gdgFin();log("🎁 지난번에 이긴 "+d.nm+" 보상을 지금 받았어요","g");AWQ.w.push(()=>gdgRes(R))}}
-  if(q){const r=q.r;D.wn=null;delete D.wn;if(r&&r.s>0){D.b=Math.max(rftBest(),r.s);if(q.c){const A=D.ra||(D.ra={});A[r.s]=Object.assign({},A[r.s],{c:q.c});rfoTrim(A)}log("✅ 지난번에 이긴 균열 "+r.s+"단계 도전 · 방치로 열렸어요","g");AWQ.w.push(()=>rftRes(Object.assign({},r,{bk:0})))}save()}}
+  if(q){const r=q.r;D.wn=null;delete D.wn;if(r&&r.s>0){D.b=Math.max(rftBest(),r.s);S.rfAB=rftAB();if(q.c){const A=D.ra||(D.ra={});A[r.s]=Object.assign({},A[r.s],{c:q.c});rfoTrim(A)}log("✅ 지난번에 이긴 균열 "+r.s+"단계 도전 · 방치로 열렸어요","g");AWQ.w.push(()=>rftRes(Object.assign({},r,{bk:0})))}save()}}
 function wonShow(){if(!AWQ.w.length||document.hidden||!$("pop").hidden||TSN.on||AWY.on||GDG.on||rftPz()||($("tut")&&!$("tut").hidden))return;AWQ.w.shift()()}
 setTimeout(()=>{try{wonPay()}catch(e){console.error(e)}},0);
 
@@ -34702,6 +34740,16 @@ function stzPv(){const sb=$("sbody");if(!sb||sheetName!="set"||sb.classList.cont
   /* 탭 줄은 굴려도 창 머리 바로 밑에 (머리가 굴림 칸 안에 붙어 있으면 그 높이만큼 내림) */
   const h=document.querySelector("#sheet .shh");if(h&&getComputedStyle(h).position=="sticky"&&sb.contains(h)===false&&h.parentElement&&h.parentElement.contains(sb))o.tb.style.top=h.offsetHeight+"px"}
 {const _r=renderSheet;renderSheet=function(){const r=_r.apply(this,arguments);try{if(typeof sheetName!="undefined"&&sheetName=="set"&&!(typeof ls6On=="function"&&ls6On()))stzPv()}catch(e){console.error(e)}return r}}
+
+/* 🔆 아래 띠 칸 = 주인공 몸이 겹치는 동안만 흐리게 (사용자 12-21 밤 "하단부분 계속 가림" → 시안 1 "추천으로") · 보기만 = 자리·크기 0px · 싸움·난수 0
+   0.2초마다 한 번: 캔버스 자리 + PX·PY → 몸 상자(화면 px) · 칸 자리는 1초마다 다시 잼 · 겹치면 .bbfd (css bot_strip.css = 투명 .25 · 0.25초 바뀜) */
+(function(){const Q="#sstb,#rte,#dpsb,#fpsb,#rtwt",BB={L:[],t:0};
+function bbHb(){if(typeof PX!="number"||typeof cv=="undefined"||!cv||!cv.isConnected)return null;const c=cv.getBoundingClientRect();if(!c.width||!c.height)return null;let sx,sy,ox=c.left,oy=c.top;
+  if(document.body.classList.contains("cam")){sx=c.width/W;sy=c.height/H}else{const s=Math.min(c.width/W,c.height/H);sx=sy=s;ox+=(c.width-W*s)/2;oy+=(c.height-H*s)/2}
+  const x=PX-(typeof FLO=="number"&&typeof FLW=="number"&&FLW>W?FLO:0);return [ox+(x-18)*sx,oy+(PY-58)*sy,ox+(x+18)*sx,oy+(PY-2)*sy]}
+function bbTick(){if(document.hidden)return;try{const n=performance.now();if(n-BB.t>1000){BB.t=n;BB.L=[...document.querySelectorAll(Q)].map(e=>[e,e.getBoundingClientRect()])}
+  const h=bbHb();for(const [e,r] of BB.L){const on=!!(h&&r.width&&r.height&&e.isConnected&&h[0]<r.right&&h[2]>r.left&&h[1]<r.bottom&&h[3]>r.top);if(e.classList.contains("bbfd")!==on)e.classList.toggle("bbfd",on)}}catch(e){}}
+window.addEventListener("resize",()=>{BB.t=0});setInterval(bbTick,200)})();
 
 /* ===== 🛡️ 보스가 나오는 동안 (12-20 · 사용자 "미리 당기기면 안돼지" · "보스가 나올때 시작전에 무적판정이 있어야 될듯" · "이미 모은것도 1000층은 초기화가 맞지 않를까 결전이자나") =====
    나오는 동안 = rushIn (보스·문지기·균열 보스가 달려 나오는 길 하나)부터 내가 처음 칠 수 있는 때 (arrive)까지 = m._bsU · 👑 정상 결전은 m.born도 봄 (17zu가 이미 적음)
