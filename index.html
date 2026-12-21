@@ -14655,7 +14655,7 @@ function ysBlk(){const m=YS.gB;if(!m)return;YS.gB=null;if(dead||!(S.hp>0))return
 {const _a=mAtkBody;mAtkBody=function(mul,src){const o=YS.big;YS.big=!!(src&&window._bpK&&window._bpK.k===src&&window._bpK.t===gnow());try{return _a.apply(this,arguments)}finally{YS.big=o;if(!o)try{ysBlk()}catch(e){console.error(e)}}}}/* 보스 큰 패턴(mBig) = 못 막음·셈 X */
 {const _s=mStrike;mStrike=function(){try{return _s.apply(this,arguments)}finally{try{ysBlk()}catch(e){console.error(e)}}}}
 function ysIp(t){return YS.ip>0&&YS.ipU>t?1+YSIV*YS.ip:1}
-{const _z=zbDm;zbDm=function(m,v,k,ic,col,t){if(k=="xth"||k=="ysg")v*=ysIp(t==null?gnow():t);return _z.call(this,m,v,k,ic,col,t)}}
+{const _z=zbDm;zbDm=function(m,v,k,ic,col,t){if(k=="xth"||k=="ysg"||HGRT[k]&&HGRT[k][0]=="4")v*=ysIp(t==null?gnow():t);return _z.call(this,m,v,k,ic,col,t)}}/* 12-22: 되갚음 뼈대 (급 4)로 zbDm을 지나는 새 키 (유니크 🌵 가시를 뻗는 검 · 🪖 앞줄 투구 등)도 😠 저절로 · 🪞 rfl·🛡️ counter는 zbDm을 안 지남 (제 자리에서 곱함) */
 {const _w=xWal;xWal=function(m,d){return _w.call(this,m,typeof d=="number"&&d>0?d*ysIp(gnow()):d)}}/* 😠 = 되갚는 피해 🌵 가시·🪞 반사·🥅 완전 막기 되치기 (스킬 자유 2묶음 G) · 🐡 = 이 셋에서 나와 이미 곱해짐 · 🪨 = 15zzh bqThorn · 🌋 = 15j nrtV (나5 · 모든 되갚음) */
 /* 🐡 가시 번짐: 되갚음 (🌵 가시 · 🪞 반사 rfl · 🥅 되치기 ysg = 15zo dmT 감싸기) 한 번마다 둘레(bxR) 다른 적에게 그 되갚음의 YSHV
    숫자 = 되갚음마다 따로 (사용자 "숫자는 임의로 합치지 말것, 느린폰을 위한 합치는 기능으로" · 9z18 3절 6 · 12-04): 되갚음을 줄에 적었다가 다음 ysHog (매 프레임)에서 하나씩 (dmT·가시 줄 안에서 바로 치지 않게)
@@ -14671,6 +14671,9 @@ function ysHog(t){if(!YS.hF||t<YS.hF)return;const D=YS.hD,A=YS.hA,E=YS.hE;YS.hF=
 /* 짝 31 손 가-2 🐡 혼자 (문 켜짐): 되갚는 스킬 (🌵 🪞 🥅 · 반격 확률)이 없으면 맞을 때마다 (15z zbHitC = 🌵가 때린 적을 적는 그 자리 · 방벽이 막은 한 대도) 둘레 다른 적에게 가시 = 🌵 한 번 값 × YSHV (새 숫자 0 · 😠 곱 = 🌵 길과 같음) · 있으면 옛 길 (그 되갚음의 YSHV) */
 function ysRvOn(){return ysHas("xth")||ysHas("xrf")||ysHas("ysg")||hkvCtr()}
 {const _h=zbHitC;zbHitC=function(md){const a=ZB.at,r=_h.apply(this,arguments);try{if(a&&S&&!dead&&S.hp>0&&hgArm()){xRf();if(XS.on.ysh&&!ysRvOn()){const t=gnow();ysHAdd(a,defC()*ZTHV*ysIp(t)*YSHV,t);ysN("yshA")}}}catch(e){console.error(e)}return r}}
+/* 12-22 🐡 = 되갚음 뼈대 전체: 문 켜짐의 되갚는 맞음 (급 4 = 11b hitRet) 한 번마다 그 되갚음의 YSHV를 둘레에 (새 되갚는 키는 이름 없이 저절로 · 사용자 12-15 🔗) · YSHO = 제 옛 길로 이미 🐡에 넣는 키 (🌵 xth = zbTh · 🪞 rfl = 15zo · 🛡️ counter = 15zzk_k) = 두 번 넣지 않게 */
+const YSHO={xth:1,rfl:1,counter:1};
+{const _r=hitRet;hitRet=function(m,d,k){const r=_r.apply(this,arguments);try{if(r>0&&!YSHO[k]&&d>0&&m&&S&&!dead&&S.hp>0){xRf();if(XS.on.ysh)ysHAdd(m,d*YSHV,gnow())}}catch(e){console.error(e)}return r}}
 /* ===== 1·2번 매 프레임 · 그리기 · 초기화 (위 ysStep·ysTop·cdReset이 부름) ===== */
 function ysStep2(t){ysSlide(t);ysPath(t);ysHook(t);ysHog(t)}
 function ysReset2(){YS.sl.length=0;YS.hk.length=0;YS.gB=null;YS.hD=0;YS.hA=new Map();YS.hF=0;YS.hE=[]}
@@ -16586,8 +16589,8 @@ SKE.push(["yoa","wr"],["yoa","gol"],["yoa","tur"],["yoa","xlg"],["yob","sat"],["
   ["yon","xtn"],["yoo","xtn"],["yop","xgi"],["yop","xtn"],["yoq","xgi"],["yor","xgi"],["yos","xgi"],["yot","xgi"],["yor","xtn"]);
 /* ===== 상태바 칸 (15g HCD · tx = 칸 아래 작은 글, 숫자만) ===== */
 HCD.yoa=()=>XS.on.yoa?{f:0,k:ZN.fT,ov:ZN.fl?1:0}:null;
-HCD.yob=()=>XS.on.yob?{f:0,ov:satN()>0||yoNw()&&XS.on.yod?1:0}:null;/* 9z50: 문 켜짐 = 🛫만 있어도 켜짐 */
-HCD.yoc=()=>XS.on.yoc?{f:0,ov:satN()>0?1:0}:null;
+HCD.yob=()=>XS.on.yob?{f:0,ov:satN()>0||umnSat()||yoNw()&&XS.on.yod?1:0}:null;/* 9z50: 문 켜짐 = 🛫만 있어도 켜짐 */
+HCD.yoc=()=>XS.on.yoc?{f:0,ov:satN()>0||umnSat()?1:0}:null;
 HCD.yod=()=>{if(!XS.on.yod)return null;const n=ZN.sdn||0;return {f:znF(1-n/YODN),ch:1,k:ZN.sdT,tx:n+"/"+YODN}};
 HCD.yoe=()=>{if(!XS.on.yoe)return null;const n=spCnt();return {f:0,ov:n>0?1:0,tx:n?String(n):""}};
 HCD.yof=()=>XS.on.yof?{f:0,ov:yoElCol()?1:0}:null;
@@ -17083,7 +17086,7 @@ function zqBigDraw(c,t,u,L){const G=satGlow(),R0=13*SZ*(XS.on.yob?YOBM:1);c.save
     c.globalAlpha=.9;c.drawImage(G,ox-R,y-R,R*2,R*2);c.globalAlpha=.35*g;c.strokeStyle="#d8f4ff";c.lineWidth=1.4;c.beginPath();c.arc(ox,y,R*1.1,0,6.2832);c.stroke()}c.restore()}
 /* ===== 매 프레임 (smStep 뒤) ===== */
 function zqStep(t){if(!S)return;const O=XS.on||{};if(ZQ.r5>0){let n=ZQ.r5;ZQ.r5=0;if(zyNw())while(n-->0)zqCount(t)}if(ZQ.bl&&(!zqMel(ZQ.bl)||!O.zqe))ZQ.bl=null;
-  if(O.zqf&&satN()>0&&!dead&&S.hp>0){if(!(ZQ.fN>0)||ZQ.fN>t+6e4)ZQ.fN=t+ZQFC-ZQFT;if(t>=ZQ.fN){ZQ.fU=t+ZQFT;ZQ.fN=t+ZQFC;ZQ.fT=t;zkGo("zqf",t);zqN("zqf")}}else{ZQ.fN=0;if(!O.zqf)ZQ.fU=0}
+  if(O.zqf&&(satN()>0||umnSat())&&!dead&&S.hp>0){if(!(ZQ.fN>0)||ZQ.fN>t+6e4)ZQ.fN=t+ZQFC-ZQFT;if(t>=ZQ.fN){ZQ.fU=t+ZQFT;ZQ.fN=t+ZQFC;ZQ.fT=t;zkGo("zqf",t);zqN("zqf")}}else{ZQ.fN=0;if(!O.zqf)ZQ.fU=0}
   if(t-ZQ.cl>2000||t<ZQ.cl){ZQ.cl=t;for(const k in ZQ.big)if(!(ZQ.big[k]>t)||ZQ.big[k]>t+6e4){delete ZQ.big[k];delete ZQ.bigT[k]}}}
 {const _ss=smStep;smStep=function(t){const r=_ss.apply(this,arguments);try{zqStep(t)}catch(e){console.error(e)}return r}}
 {const _cr=cdReset;cdReset=function(n){_cr(n);try{ZQ.big={};ZQ.bigT={};ZQ.cap=null;ZQ.pk=null}catch(e){}}}
@@ -17137,7 +17140,7 @@ HCD.zqc=()=>XS.on.zqc?{f:0,k:ZQ.cT}:null;
 HCD.zqd=()=>{if(!XS.on.zqd)return null;const t=gnow();if(zqDOn(t)){const e=zkGet("zqd"),L=ZQ.dU-t;return {f:zqF(1-L/Math.max(1,(e&&e.L)||ZQDT)),ov:1,k:ZQ.dT,tx:zkTx(L)}}return {f:zqF(1-ZQ.d/ZQDN),ch:1,k:ZQ.dT,tx:String(ZQ.d)}};
 HCD.zqe=()=>XS.on.zqe?{f:0,ov:ZQ.bl?1:0,k:ZQ.blT}:null;
 HCD.zqf=()=>{if(!XS.on.zqf)return null;const t=gnow();if(zqFOn(t)){const L=ZQ.fU-t;return {f:0,ov:1,k:ZQ.fT,tx:zkTx(L)}}return {f:ZQ.fN>t?zqF((ZQ.fN-t)/(ZQFC-ZQFT)):0,k:ZQ.fT}};
-HCD.zqg=()=>XS.on.zqg?{f:0,ov:satN()>0?1:0}:null;
+HCD.zqg=()=>XS.on.zqg?{f:0,ov:satN()>0||umnSat()?1:0}:null;
 HCD.zqh=()=>{if(!XS.on.zqh)return null;const t=gnow();let n=0;for(const k in ZQ.big)if(ZQ.big[k]>t)n++;return {f:0,ov:n?1:0,k:ZQ.hT,tx:n?String(n):""}};
 window._zqV=()=>Object.assign({a:ZQ.a,d:ZQ.d,bl:!!ZQ.bl},ZQ.n);
 
@@ -17548,7 +17551,7 @@ function zmCmHit(m,t){if(m!==mon||!(m.hp>0)||m._dieAt)return;const C=ZMS.cm;if(C
 {const o=smHitE;smHitE=function(e,t){const r=o.apply(this,arguments);try{if(e&&!e.anim&&zmOn("zcm")&&e.m&&e.m._tpk&&smOk(e.u)){for(const q of [mon,...fld]){if(!q||q===e.m||q._tpk!==e.m._tpk||!(q.hp>0)||q._dieAt||q._wr===e.u&&q._wl===e.u.life)continue;q.agg=true;q._wr=e.u;q._wl=e.u.life;ZMS.n.grp++}}}catch(er){console.error(er)}return r}}
 {const o=zoKrTg;zoKrTg=function(){try{if(zmOn("zcm")&&zmCLive(gnow()))return ZMS.cm.m}catch(e){}return o.apply(this,arguments)}}
 /* ===== ⚛️ 궤도 가속 · 🧶 궤도 붙잡기 ===== */
-const zmOOn=()=>zmOn("zoa")&&satN()>0;
+const zmOOn=()=>zmOn("zoa")&&(satN()>0||umnSat());
 {const o=satStep;satStep=function(u,t,i){if(!zmOOn())return o.apply(this,arguments);if(i===0){const dt=ZMS.oT!=null&&t>=ZMS.oT?Math.min(100*SPD,t-ZMS.oT):0;ZMS.oT=t;if(dt>0)SM.sa=(SM.sa+dt/SATP*Math.PI*2*(SM.sr||1)*(ZMV.oS-1))%(Math.PI*2)}
   const s=SM.sr;SM.sr=(s||1)*ZMV.oS;try{return o.apply(this,arguments)}finally{SM.sr=s}}}
 {const o=smdV;smdV=function(){const r=o.apply(this,arguments);try{if(r&&r["satellite.iv"]!=null&&zmOOn()){const O=SM.O||opSum(),as=(1+aspd())*(1+(O.smS||0));r["satellite.iv"]=smdS(SATP/Math.min(SATMX,as)/ZMV.oS)+" ⚛️"}}catch(e){}return r}}
@@ -17647,7 +17650,7 @@ SKE.push(["zcm","wr"],["zcm","gol"],["zcm","xnc"],["zcm","xgi"],["zcm","xtn"],["
   return fuOnL(["xgi"])?"":"👿 어둠 거인이 있어야 해요"}}
 /* 스킬 창 묶음 = 짝 스킬이 있는 묶음 (없으면 13 "❔ 새 스킬") */
 /* ===== 상태바 칸 ===== */
-HCD.zoa=()=>zmOn("zoa")?{f:0,ov:satN()>0?1:0}:null;
+HCD.zoa=()=>zmOn("zoa")?{f:0,ov:satN()>0||umnSat()?1:0}:null;
 HCD.zob=()=>{if(!zmOn("zob"))return null;const t=gnow();let n=0;for(const m of [mon,...fld])if(m&&m.hp>0&&zmRt(m,t))n++;return {f:0,ov:n?1:0,tx:n?String(n):""}};
 HCD.zrb=()=>{if(!zmOn("zrb"))return null;let n=0;if(hkdNw()){for(const u of SM.L)if((u.k=="skel"||u.k=="sold")&&smOk(u))n++;return {f:0,k:ZMS.bT,ov:n?1:0,tx:String(n)}}try{n=yoSkC()}catch(e){}return {f:0,k:ZMS.bT,ov:n?1:0,tx:n+"/"+yoSkMx()}};/* 9z41 다4 문 켜짐 = 해골·병사 수 */
 HCD.zuc=()=>zmOn("zuc")?{f:0,ov:0,k:ZO.krT||0}:null;
@@ -32597,7 +32600,8 @@ function rpyFr(c,t){if(!rpyR(t))return;const R=RPYF.R;c.save();c.beginPath();c.r
    전설 자동 분해 (S.adl · 계정 · 처음 꺼짐) = 얻는 순간 (탑·균열·던전·상자를 열 때) · 남기는 까닭 넷은 하나씩 끔 · 유니크와 🎲 천장·선물 장비 (_ptK)는 늘 남김 · 숫자 = 모두 [임시] */
 const RFDK=["n","g","e","b","o"],RFDN={n:"일반",g:"거대",e:"정예",b:"보스",o:"균열의 주인"},RFDS={...RFDN,o:"주인"};/* o = 막대가 다 찬 뒤 하나 나오는 끝 보스 · 탑의 문지기와 헷갈려서 균열에서만 이 이름 (12-20) · RFDS = 표 머리 */
 /* 유니크 = 12-20 사용자 "유니크 너무 잘나온다 훨씬더 줄여야됨" → 1/40 (보통 빌드가 하루 18시간쯤 돌려 한 주에 하나 어림) · 전설은 그대로 */
-const RFDV={u:{n:.0000025,g:.0000075,e:.0000125,b:.00003,o:.000075},l:{n:.0011,g:.0033,e:.0055,b:.013,o:.033},up:.01,p:{n:[.02,0],g:[.06,0],e:[.1,2],b:[.3,2],o:[1,3]}/* [확률 · 가장 낮은 등급] · 1 아래 = 탑 idr·행운 그대로 · 12-20 사용자 "장비파편은 거의 100퍼면 너무 많이 쌓이는거 아녀?" → 1시간 약 4,700 → 1,100 */,gr:[.006,.03,.11]/* 영웅·희귀·고급 (02 mkItem 자르는 자리) */,sh:5/* 바로 나오는 ⚙️ 파편 = 탑 값 ×5 (12-20 탑이 ×.2가 되어도 균열 1시간 약 1,100개 그대로) */};function rfdSh(g){return shV(g,RFDV.sh)}
+/* 일반 (n) 유니크·전설 = ÷6 (12-22 사용자 "전설템 드랍 너무 잘된다" · "균열" · w10 82d43ca2에서 일반이 한 판 6배 = RFP.n 1/6 · 한 판 기대 = w10 앞과 같음) · 파편 (p)은 그대로 (한 시간 약 1,100 = 12-20 값 그대로라서) */
+const RFDV={u:{n:.0000025/6,g:.0000075,e:.0000125,b:.00003,o:.000075},l:{n:.0011/6,g:.0033,e:.0055,b:.013,o:.033},up:.01,p:{n:[.02,0],g:[.06,0],e:[.1,2],b:[.3,2],o:[1,3]}/* [확률 · 가장 낮은 등급] · 1 아래 = 탑 idr·행운 그대로 · 12-20 사용자 "장비파편은 거의 100퍼면 너무 많이 쌓이는거 아녀?" → 1시간 약 4,700 → 1,100 */,gr:[.006,.03,.11]/* 영웅·희귀·고급 (02 mkItem 자르는 자리) */,sh:5/* 바로 나오는 ⚙️ 파편 = 탑 값 ×5 (12-20 탑이 ×.2가 되어도 균열 1시간 약 1,100개 그대로) */};function rfdSh(g){return shV(g,RFDV.sh)}
 function rfdUp(s){return 1+RFDV.up*(Math.max(1,s||1)-1)}
 /* dm = 내 드롭률 배수 (03 dropX = 특성·보석·장비·칭호) · 유니크·전설에도 곱 (12-20 사용자 "유니크 드롭률에 확률에 안올라가면 안되는거아냐??") */
 function rfdU(k,s,dm){return Math.min(1,RFDV.u[k]*rfdUp(s)*(dm==null?rfdDm():dm))}
@@ -33560,6 +33564,461 @@ function uxbFx(c,t){UXB.fx=UXB.fx.filter(o=>t-o.t0<UXBV.fl);c.save();const full=
     if(full){c.fillStyle="#ffa534";for(const k of [-1,1]){c.beginPath();c.moveTo(0,0);c.lineTo(15*s,k*20*s);c.lineTo(9*s,k*3);c.closePath();c.fill()}
       c.globalAlpha=.35*a;c.fillStyle="#b9a68c";for(let i=0;i<3;i++){c.beginPath();c.arc(12+(16+i*9)*q,(i-1)*9*q,4+9*q,0,7);c.fill()}}
     c.restore()}c.restore()}
+
+/* ===== 🏹 거두는 활 (활 유니크 둘째 · 12-22 사용자 "바로 만들어줘" · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 3 · 숫자 [임시] = 범위 가운데) =====
+   내 일반 공격 화살이 맞으면 (화살 하나에 한 번 · 소환수·포대 X) 맞은 자리 땅에 꽂혀 남음 → UHVV.N개가 모이면 한꺼번에 나에게 날아옴 → 지나는 적마다 (화살 하나가 한 적에 한 번) 번진 타격 (11b hitSpr · 급 2b · 키 uhv) + 제 숫자
+   값 = 그 화살이 맞은 한 발 (ev.d) × 굴린 % (it.uv) · 거둔 화살은 꽂힘을 다시 안 부름 (급 2b = 일반 공격 아님) · 물건이 없으면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 층이 바뀌면 꽂힌 화살·나는 화살 끝
+   그림 = 땅에 꽂힌 화살 (모일수록 빛남) → 뽑히는 흙먼지 → 빛 꼬리를 끌며 나에게 · 난수 X (femH) · 원소가 실린 화살이면 원소 빛깔 */
+const UHVV={N:10,v:1100/* 나는 빠르기 px/초 */,r:24/* 닿는 반지름 (+ 몹 몸 × .35) */,mx:2600/* 가장 오래 나는 ms */,gap:22/* 화살마다 늦게 뜸 ms */,h:30/* 뜨는 높이 */,c:["150,214,140","214,248,206"]/* 원소 없을 때 빛깔 (겉 · 속) */};
+unqAdd({id:"uhv",wk:"bw",n:"거두는 활",sn:"거둠",rl:[50,70],fr:"2b",
+  dl:v=>["맞은 화살이 땅에 꽂혀 남아요","꽂힌 화살이 "+UHVV.N+"개 모이면 한꺼번에 나에게 날아오며 지나는 적을 꿰뚫어요","꿰뚫을 때마다 그 화살 한 발의 "+v+" 피해"],
+  get d(){return unqDL(this).join(" · ")},no:"날아오는 길에 적이 없으면 맞지 않아요"});
+DSRC.uhv=["🏹","거두는 활"];HGRD.uhv="2b m";HGRT.uhv=["2b","m",""];
+const UHVS={P:new WeakSet(),G:[],F:[],fx:[],n:{stick:0,go:0,fly:0,hit:0,kill:0}};
+function uhvOn(){const w=S&&S.eq&&S.eq.weapon;return !!w&&w.unq==="uhv"&&unqOn("uhv")}
+{const _h=hitRun;hitRun=function(ev){const r=_h.apply(this,arguments);if(r>0&&ev.g!="s"&&ev.g!="B"&&uhvOn())try{uhvStick(ev)}catch(e){console.error(e)}return r}}
+/* 꽂힘: 내 일반 공격 화살 (탄 하나에 한 번 · 꿰뚫어 여럿 맞혀도 하나) */
+function uhvStick(ev){const p=ev.src;if(NS.cu||ev.u||ev.sk||ev.tuo||!p||p.cl!="archer"||p.x0==null||!gnBas(ev.k,ev.k)||UHVS.P.has(p))return;UHVS.P.add(p);
+  const q=monPt(ev.m),i=UHVS.n.stick++,t=Math.max(gnow(),ev.ct||0),sg=(p.ux||1)<0?-1:1;/* 적 몸을 지나 바로 뒤 땅에 (몸에 가리지 않게) */
+  UHVS.G.push({x:Math.max(BX0,Math.min(BX1,q[0]+sg*(hplBR(ev.m)+8+22*femH(i*3+1)))),y:Math.max(BY0,Math.min(BY1,q[1]+(femH(i*5+2)-.5)*28)),sg,k:.85+.3*femH(i*7+3),d:Math.max(1,ev.d*unqPct("uhv")),e:p.ea||"",t0:t});
+  if(UHVS.G.length>=UHVV.N)uhvGo(t)}
+/* 거둠: 꽂힌 화살 모두 한꺼번에 (조금씩 늦게) 뜸 */
+function uhvGo(t){const G=UHVS.G;UHVS.G=[];UHVS.n.go++;G.forEach((g,i)=>{const t0=t+i*UHVV.gap;UHVS.F.push({x:g.x,y:g.y,t0,tl:t0,d:g.d,e:g.e,ux:-g.sg,uy:0,hit:new Set()});UHVS.n.fly++;uhvFxP({k:"up",x:g.x,y:g.y,t0,du:320})})}
+function uhvFxP(o){if(UHVS.fx.length<60)UHVS.fx.push(o)}/* 그림만 (숫자 X) */
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(UHVS.F.length)try{uhvStep(t)}catch(e){console.error(e)}return r}}
+/* 한 걸음: 지금 내 자리로 곧장 · 이번에 지나간 선분 둘레의 적 (화살마다 한 적에 한 번) */
+function uhvStep(t){const live=!dead&&S.hp>0,E=live?spAll().map(m=>({m,id:m._hpG||m})):[],R=UHVV.r;
+  for(const F of UHVS.F){if(t<F.t0)continue;const dt=Math.max(0,t-F.tl);F.tl=t;const xa=F.x,ya=F.y,dx=PX-F.x,dy=(PY-F.y)/AUY,D=Math.hypot(dx,dy);let s=UHVV.v*dt/1000;if(D<=s+6||t-F.t0>UHVV.mx){F.dn=1;s=D}
+    if(D>0){const w=Math.min(s,D)/D;F.x+=dx*w;F.y+=dy*w*AUY;F.ux=dx/D;F.uy=dy/D}
+    if(live&&(F.x!==xa||F.y!==ya)){const ex=F.x-xa,ey=(F.y-ya)/AUY,L2=ex*ex+ey*ey||1,H=[];for(const o of E){if(F.hit.has(o.id))continue;const p=monPt(o.m),px=p[0]-xa,py=(p[1]-ya)/AUY,u=Math.max(0,Math.min(1,(px*ex+py*ey)/L2)),a=px-ex*u,b=py-ey*u,rr=R+hplBR(o.m)*.35;if(a*a+b*b<=rr*rr)H.push([u,o])}
+      if(H.length>1)H.sort((a,b)=>a[0]-b[0]);for(const [u,o] of H){if(!spAlive(o.m)||(o.m._hpG||o.m)!==o.id)continue;F.hit.add(o.id);uhvHit(F,o.m,t)}}
+    if(F.dn)uhvFxP({k:"in",x:PX,y:PY,t0:t,du:180,e:F.e})}
+  UHVS.F=UHVS.F.filter(F=>!F.dn)}
+function uhvHit(F,m,t){const v=Math.max(1,Math.floor(F.d*(.9+Math.random()*.2))),r=hitSpr(m,v,"uhv",t),p=monPt(m);UHVS.n.hit++;m._hitAt=t;m._fh=m._fh||t;if(!m._unK||t-m._unK.t>200)m._unK={t,ux:F.ux,uy:F.uy,p:10,a:.15};
+  texts.push({x:p[0]+(Math.random()*24-12),y:p[1]-72*(m.s||1)*SZ,txt:r>0?"🏹"+v:"빗나감",col:r>0?"#f3ecd4":"#c79aff",big:0,ln:lnOf(m),t0:t});if(!(m.hp>0)){UHVS.n.kill++;hplMk(m,"거두는 활")}}
+/* 층이 바뀌면 끝 (새 층 적을 안 때림) */
+{const _a=applyFloor;applyFloor=function(){if(UHVS.G.length||UHVS.F.length){UHVS.G=[];UHVS.F=[]}return _a.apply(this,arguments)}}
+/* ---- 그림 ---- */
+function uhvCol(e){const E=e&&FXGM.EC&&FXGM.EC[e];return E?[E.o,E.m]:UHVV.c}
+/* 꽂힌 화살 (기울어 박힘 · 깃) · 모일수록 빛이 짙어짐 (몇 개 남았나가 보임) · 몹·장판에 가리지 않게 위 칸 (uhvTop 앞)에서 그림 */
+function uhvGnd(c,t){const n=UHVS.G.length,f=n/UHVV.N,k=Math.max(.8,SZ),lt=FXGM.lite();c.save();c.lineCap="round";
+  for(const g of UHVS.G){const e=t-g.t0;if(e<0)continue;const C=uhvCol(g.e),L=28*g.k*k,tx=g.x-g.sg*L*.55,ty=g.y-L*.85,ap=Math.min(1,e/90);
+    if(!lt){c.globalCompositeOperation="lighter";c.globalAlpha=(.18+.5*f*f)*ap*(.75+.25*Math.sin(t/140+g.k*9));const G=uqvG(C[0]),w=(16+14*f)*k;c.drawImage(G,g.x-w,g.y-w*.45,w*2,w*.9);c.globalCompositeOperation="source-over"}
+    c.globalAlpha=.5*ap;c.fillStyle="#3b2a1c";c.beginPath();c.ellipse(g.x,g.y+1,6*k,2.2*k,0,0,7);c.fill();
+    c.globalAlpha=ap;c.strokeStyle="#2a1d12";c.lineWidth=3.2*k;c.beginPath();c.moveTo(g.x,g.y);c.lineTo(tx,ty);c.stroke();c.strokeStyle=f>=.7?"rgb("+C[1]+")":"#f0d29a";c.lineWidth=1.8*k;c.beginPath();c.moveTo(g.x,g.y);c.lineTo(tx,ty);c.stroke();
+    c.fillStyle="rgb("+C[1]+")";for(const s of [-1,1]){c.beginPath();c.moveTo(tx,ty);c.lineTo(tx-g.sg*5*k+s*3*k,ty-4*k);c.lineTo(tx+g.sg*4*k*.4,ty+5*k*.6);c.closePath();c.fill()}}
+  c.restore()}
+/* 위: 나는 화살 (빛 꼬리 + 화살 몸) · 뽑힘 흙먼지 · 손에 닿는 빛 */
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(UHVS.G.length||UHVS.F.length||UHVS.fx.length)try{const t=gnow();if(UHVS.G.length)uhvGnd(c,t);uhvTop(c,t)}catch(e){console.error(e)}return r}}
+function uhvTop(c,t){const k=Math.max(.8,SZ),lt=FXGM.lite();c.save();c.lineCap="round";
+  UHVS.fx=UHVS.fx.filter(o=>t-o.t0<o.du);for(const o of UHVS.fx){const q=(t-o.t0)/o.du;if(q<0)continue;const a=1-q;
+    if(o.k=="up"){c.globalAlpha=.55*a;c.fillStyle="#a58a68";for(let i=0;i<(lt?2:4);i++){const h=femH(o.x*.1+i*7),r=Math.max(0,(4+7*q)*k*(.7+.6*h));c.beginPath();c.arc(o.x+(h-.5)*22*k*q,o.y-(6+16*femH(i+o.y))*q*k,r,0,7);c.fill()}}
+    else{const C=uhvCol(o.e);c.globalCompositeOperation="lighter";c.globalAlpha=.7*a;const w=Math.max(0,(14+22*q)*k);c.drawImage(uqvG(C[1]),o.x-w,o.y-30*SZ-w*.6,w*2,w*1.2);c.globalCompositeOperation="source-over"}}
+  for(const F of UHVS.F){const e=t-F.t0;if(e<0)continue;const C=uhvCol(F.e),h=UHVV.h*SZ*Math.min(1,e/120),x=F.x,y=F.y-h,ax=F.ux,ay=F.uy*AUY,al=Math.hypot(ax,ay)||1,ux=ax/al,uy=ay/al,L=(lt?34:54)*k;
+    c.globalCompositeOperation="lighter";const G=c.createLinearGradient(x-ux*L,y-uy*L,x,y);G.addColorStop(0,"rgba("+C[0]+",0)");G.addColorStop(1,"rgba("+C[1]+",.85)");c.globalAlpha=Math.min(1,e/60);c.strokeStyle=G;c.lineWidth=4.5*k;c.beginPath();c.moveTo(x-ux*L,y-uy*L);c.lineTo(x,y);c.stroke();
+    c.globalCompositeOperation="source-over";c.strokeStyle="#2a1d12";c.lineWidth=2.6*k;c.beginPath();c.moveTo(x-ux*18*k,y-uy*18*k);c.lineTo(x,y);c.stroke();c.strokeStyle="#e6c890";c.lineWidth=1.3*k;c.beginPath();c.moveTo(x-ux*18*k,y-uy*18*k);c.lineTo(x,y);c.stroke();
+    c.fillStyle="rgb("+C[1]+")";c.beginPath();c.moveTo(x+ux*6*k,y+uy*6*k);c.lineTo(x-uy*3*k,y+ux*3*k);c.lineTo(x+uy*3*k,y-ux*3*k);c.closePath();c.fill()}
+  c.restore()}
+window._uhvV=()=>Object.assign({on:uhvOn(),ground:UHVS.G.length,flying:UHVS.F.length},UHVS.n);
+
+/* ===== 🍡 꼬치 꿰는 석궁 (석궁 유니크 둘째 · 12-22 사용자 "바로 만들어줘" (⚠ 적이 끌려감 = 기획 표를 보고 고르심) · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 4 · 숫자 [임시] = 범위 가운데) =====
+   내 일반 공격 볼트 (첫 볼트 · 소환수·포대 X)가 맞을 때마다 셈 → USKV.N번째 볼트는 맞힌 적에 꼬치를 꽂음 (볼트 한 방은 그대로) → 꼬치가 쏜 쪽 싸움터 끝까지 감 · 가는 길의 적도 꿰어 같이 밀고 감 (밀침 = 15zn kbEv · 밀침에 붙는 것이 저절로 붙음)
+   끝에 닿으면 터짐 (폭발 · BOOMK) = 반지름 안 적 + 꿴 적 모두에게 번진 타격 (11b hitSpr · 급 2b · 키 usk) + 제 숫자 · 값 = 그 볼트가 맞은 한 발 (ev.d) × 굴린 % (it.uv)
+   보스·문지기 (yoNorm 아님) = 안 끌려감 ("버팀!") · 꿰이기는 함 = 끝에서 터질 때 같이 맞음 (팀 개발 12-22 · 보고) · 터짐은 꼬치를 다시 안 부름 (급 2b = 일반 공격 아님) · 물건이 없으면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 층이 바뀌면 꼬치 끝 */
+const USKV={mx:170/* 12-22 팀장: 세로 보통 화면 (520 폭) 안에서 터지게 = 맞은 자리에서 가장 멀리 170 · 0 = 싸움터 끝까지 · 옛 설명 → 가장 멀리 밀기 (0 = 싸움터 끝까지 = 기획 그대로 · 세로 화면 (보통 = 520 폭)에선 끝이 화면 밖일 때가 많음 → 팀장 판단 대기) */,N:5,v:820/* 꼬치 빠르기 px/초 */,r:26/* 꿰는 반지름 (+ 몹 몸 × .35) */,br:70/* 끝 터짐 반지름 (× 🛢️ boomRM) */,dmin:220/* 가장 짧은 ms */,gap:20/* 꿴 적 사이 */,sl:.35/* 비스듬함 한도 (세로 ÷ 가로) */};
+unqAdd({id:"usk",wk:"cb",n:"꼬치 꿰는 석궁",sn:"꼬치",rl:[60,80],fr:"2b",
+  dl:v=>["볼트 "+USKV.N+"발마다 한 발이 맞은 적을 꿰어 "+(USKV.mx>0?USKV.mx+" 거리 (싸움터 끝 안에서)":"싸움터 끝")+"까지 밀고 가요 (가는 길의 적도 꿰어요)","끝에서 터져 꿴 적과 둘레 적 모두에게 그 볼트 한 발의 "+v+" 피해 (폭발)","터지는 반지름 "+uskRTx()],
+  get d(){return unqDL(this).join(" · ")},no:"보스 · 문지기는 끌려가지 않아요 (꿰이면 끝에서 같이 맞아요)"});
+DSRC.usk=["🍡","꼬치 꿰는 석궁"];HGRD.usk="2b m X";HGRT.usk=["2b","m","X"];BOOMK.usk=1;
+const USKS={c:0,P:new WeakSet(),K:[],fx:[],n:{dist:0,off:0,shot:0,go:0,pick:0,push:0,hold:0,boom:0,hit:0,kill:0}};
+function uskOn(){const w=S&&S.eq&&S.eq.weapon;return !!w&&w.unq==="usk"&&unqOn("usk")}
+function uskR(){let m=1;try{m=boomRM()}catch(e){}return USKV.br*m}
+function uskRTx(){const r=USKV.br;let R=r;try{if(S)R=uskR()}catch(e){}return Math.round(R)!=r?r+" → 지금 "+Math.round(R):String(r)}
+/* 끼면 (폭발) 있음 = 🛢️ 넓은 범위 · 폭발에 반응하는 것이 회색이 아님 */
+{const _bo=boomOn;boomOn=function(){return _bo.apply(this,arguments)||uskOn()}}
+{const _h=hitRun;hitRun=function(ev){const r=_h.apply(this,arguments);if(r>0&&ev.g!="s"&&ev.g!="B"&&uskOn())try{uskCnt(ev)}catch(e){console.error(e)}return r}}
+/* 셈: 내 일반 공격 첫 볼트가 처음 맞을 때 하나 (꿰뚫어 여럿 맞혀도 하나) */
+function uskCnt(ev){const p=ev.src;if(NS.cu||ev.u||ev.sk||ev.tuo||!p||p.cl!="archer"||!p.pri||p.x0==null||!gnBas(ev.k,ev.k)||USKS.P.has(p))return;USKS.P.add(p);USKS.n.shot++;if(++USKS.c%USKV.N)return;uskGo(ev,p)}
+function uskGo(ev,p){const q=monPt(ev.m),t=Math.max(gnow(),ev.ct||0);let ux=p.ux||0;const uy=p.uy||0;if(Math.abs(ux)<.05)ux=hFace||1;const sg=ux<0?-1:1,k=Math.max(-USKV.sl,Math.min(USKV.sl,uy/Math.abs(ux))),x1=USKV.mx>0?Math.max(BX0,Math.min(BX1,q[0]+sg*USKV.mx)):sg>0?BX1:BX0,y1=Math.max(BY0,Math.min(BY1,q[1]+Math.abs(x1-q[0])*k)),D=Math.hypot(x1-q[0],(y1-q[1])/AUY);
+  const K={x0:q[0],y0:q[1],x1,y1,sg,t0:t,du:Math.max(USKV.dmin,D/USKV.v*1000),qa:0,d:Math.max(1,ev.d*unqPct("usk")),e:p.ea||"",M:[],ids:new Set(),sd:++USKS.n.go};USKS.n.dist+=Math.abs(x1-q[0]);USKS.n.off+=Math.abs(x1-PX);USKS.K.push(K);uskPick(K,ev.m,t);uskFxP({k:"go",x:q[0],y:q[1],sg,t0:t,du:260})}
+function uskFxP(o){if(USKS.fx.length<40)USKS.fx.push(o)}/* 그림만 (숫자 X) */
+/* 꿰기: 보통 적 = 꼬치 끝 자리까지 밀림 (앞에 꿴 적 뒤로 줄지어) · 보스·문지기 = 버팀 (꿰이기만) */
+function uskPick(K,m,t){if(!spAlive(m)||!spUp(m,t))return;const id=m._hpG||m;if(K.ids.has(id))return;K.ids.add(id);const i=K.M.length;K.M.push({m,id});USKS.n.pick++;const [X,Y]=monPt(m),rem=K.t0+K.du-t;
+  if(!yoNorm(m)){USKS.n.hold++;texts.push({x:X,y:Y-112*(m.s||1)*SZ,txt:"버팀!",col:"#ffe0a0",big:0,ln:"kb"+lnOf(m),t0:t});return}
+  if(!(m===mon||fld.includes(m))||rem<40)return;const E=kbEv(m,t,"usk",X-K.sg*12,Y,X,Y,K.x1-K.sg*Math.min(i,8)*USKV.gap,K.y1,rem),nx=E.x1,ny=E.y1,kT=E.dur;m._kbU=t+kT;USKS.n.push++;
+  if(m===mon){const dc0=mDc();mon.mv={x0:X,y0:Y,x1:nx,y1:ny,t0:t,dur:kT,fs:false,dcT:dc0,dO:dc0?mDec(mon):null};mon.px=nx;mon.py=ny}else m.w={x0:X,y0:Y,x1:nx,y1:ny,t0:t,dur:kT,ps:0}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(USKS.K.length)try{uskStep(t)}catch(e){console.error(e)}return r}}
+/* 한 걸음: 꼬치 머리가 이번에 지나간 선분 둘레의 적을 꿰고 · 끝에 닿으면 터짐 */
+function uskStep(t){const live=!dead&&S.hp>0;let E=null;
+  for(const K of USKS.K.slice()){if(t<K.t0)continue;const q=Math.min(1,(t-K.t0)/K.du);
+    if(live&&q>K.qa){const xa=K.x0+(K.x1-K.x0)*K.qa,ya=K.y0+(K.y1-K.y0)*K.qa,ex=(K.x1-K.x0)*(q-K.qa),ey=(K.y1-K.y0)*(q-K.qa)/AUY,L2=ex*ex+ey*ey||1,H=[];if(!E)E=spAll().map(m=>({m,id:m._hpG||m}));
+      for(const o of E){if(K.ids.has(o.id))continue;const p=monPt(o.m),px=p[0]-xa,py=(p[1]-ya)/AUY,u=Math.max(0,Math.min(1,(px*ex+py*ey)/L2)),a=px-ex*u,b=py-ey*u,rr=USKV.r+hplBR(o.m)*.35;if(a*a+b*b<=rr*rr)H.push([u,o])}
+      if(H.length>1)H.sort((a,b)=>a[0]-b[0]);for(const [u,o] of H)if((o.m._hpG||o.m)===o.id)uskPick(K,o.m,t)}
+    K.qa=q;if(q>=1){K.dn=1;try{uskBoom(K,t)}catch(e){console.error(e)}}}
+  USKS.K=USKS.K.filter(K=>!K.dn)}
+/* 끝 터짐: 반지름 안 적 + 꿴 적 (보스처럼 버틴 적도) 모두 한 번씩 · 맞힌 뒤 폭발 반응 (boomFx) → 쓰러짐 */
+function uskBoom(K,t){USKS.n.boom++;if(dead||!(S.hp>0))return;const R=uskR(),x=K.x1,y=K.y1,L=spIn(x,y,R),In=new Set(L);for(const o of K.M)if(spAlive(o.m)&&(o.m._hpG||o.m)===o.id&&!In.has(o.m)){L.push(o.m);In.add(o.m)}
+  const H=[];let e="";for(const m of L){if(!spAlive(m))continue;const v=Math.max(1,Math.floor(K.d*(.9+Math.random()*.2))),r=hitSpr(m,v,"usk",t),p=monPt(m);H.push(m);USKS.n.hit++;m._hitAt=t;m._fh=m._fh||t;m._unK={t,ux:K.sg,uy:0,p:16,a:.3};if(r>0&&HGE.ea)e=HGE.ea;
+    texts.push({x:p[0]+(Math.random()*22-11),y:p[1]-74*(m.s||1)*SZ,txt:r>0?"🍡"+v:"빗나감",col:r>0?"#ffc879":"#c79aff",big:0,ln:lnOf(m),t0:t})}
+  try{if(H.length&&NS.bfx)boomFx(H,t,x,y,R)}catch(er){console.error(er)}try{nsBm(x,y,R,t,e||K.e)}catch(er){console.error(er)}try{shk(2.2,140,t)}catch(er){}uskFxP({k:"bm",x,y,sg:K.sg,t0:t,du:300});
+  for(const m of H)if(!(m.hp>0)){USKS.n.kill++;hplMk(m,"꼬치 꿰는 석궁")}}
+/* 층이 바뀌면 꼬치 끝 (새 층 적을 안 때림) */
+{const _a=applyFloor;applyFloor=function(){if(USKS.K.length)USKS.K=[];return _a.apply(this,arguments)}}
+/* ---- 그림: 꼬치 = 꿴 적을 꿰뚫는 굵은 볼트 (검은 테 · 나무 · 쇠 촉 · 뒤 바람 줄) · 끝 = 쇠 조각 + 공용 폭발 (15j nsBm · 원소 빛깔) ---- */
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(USKS.K.length||USKS.fx.length)try{uskTop(c,gnow())}catch(e){console.error(e)}return r}}
+function uskTop(c,t){const k=Math.max(.8,SZ),lt=FXGM.lite();c.save();c.lineCap="round";
+  for(const K of USKS.K){const e=t-K.t0;if(e<0)continue;const q=Math.min(1,e/K.du),hx=K.x0+(K.x1-K.x0)*q,hy=K.y0+(K.y1-K.y0)*q-26*SZ,n=Math.max(1,K.M.length),tl=(n*USKV.gap+34)*k,X0=hx-K.sg*tl,X1=hx+K.sg*16*k,dy=(K.y1-K.y0)/Math.max(1,Math.abs(K.x1-K.x0)),Y0=hy-tl*dy,Y1=hy+16*k*dy;
+    if(!lt){c.globalAlpha=.45;c.strokeStyle="#fff3d8";c.lineWidth=1.4*k;c.beginPath();for(let i=0;i<4;i++){const o=(i-1.5)*7*k,l=(40+30*femH(K.sd*13+i+Math.floor(e/60)))*k;c.moveTo(X0-K.sg*6*k,Y0+o);c.lineTo(X0-K.sg*(6*k+l),Y0+o)}c.stroke()}
+    c.globalAlpha=1;for(const [w,cl] of [[7*k,"#1d120a"],[4*k,"#b07a3e"],[1.4*k,"#f0cf96"]]){c.strokeStyle=cl;c.lineWidth=w;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke()}
+    c.fillStyle="#1d120a";c.beginPath();c.moveTo(X1+K.sg*13*k,Y1);c.lineTo(X1-K.sg*3*k,Y1-7*k);c.lineTo(X1-K.sg*3*k,Y1+7*k);c.closePath();c.fill();c.fillStyle="#dfe6ee";c.beginPath();c.moveTo(X1+K.sg*10*k,Y1);c.lineTo(X1-K.sg*1*k,Y1-4.5*k);c.lineTo(X1-K.sg*1*k,Y1+4.5*k);c.closePath();c.fill()}
+  USKS.fx=USKS.fx.filter(o=>t-o.t0<o.du);for(const o of USKS.fx){const q=(t-o.t0)/o.du;if(q<0)continue;const a=1-q,cy=o.y-26*SZ;
+    if(o.k=="go"){c.globalAlpha=.85*a;c.strokeStyle="#ffe2a8";c.lineWidth=(3*a+.8)*k;c.beginPath();for(let i=0;i<6;i++){const b=(i-2.5)*.45+(o.sg<0?Math.PI:0),r0=8*k+14*k*q,r1=r0+(10+8*femH(i+o.x))*k;c.moveTo(o.x+Math.cos(b)*r0,cy+Math.sin(b)*r0);c.lineTo(o.x+Math.cos(b)*r1,cy+Math.sin(b)*r1)}c.stroke()}
+    else if(!lt){c.globalAlpha=a;c.fillStyle="#cfd6de";for(let i=0;i<6;i++){const h=femH(o.x*.07+i*11),b=-Math.PI/2+(h-.5)*2.6,d=(18+46*femH(i*3+o.y))*k*Math.sqrt(q),s=Math.max(0,2.4*k*a);c.fillRect(o.x+Math.cos(b)*d-s,cy+Math.sin(b)*d+q*q*30*k-s,s*2,s*2)}}}
+  c.restore()}
+window._uskV=()=>Object.assign({on:uskOn(),c:USKS.c,live:USKS.K.length},USKS.n);
+
+/* ===== 🌀 빨아들이는 지팡이 (무기 유니크 · 지팡이 · 12-22 사용자 "바로 만들어줘" · docs/기획/2026-12-21_유니크_추가.md 5절 5번 · ⚠ 새 동작 "적이 끌려감" = 사용자가 보고 고르심 · 숫자 [임시]) =====
+   내가 친 큰 한 방 (급 3 · 11b hitRun g "B" = 15zzk_a_2h hkaBig와 같은 가름 · 소환수·포대 것 X = hkaYNo) 한 사건마다 = 그 자리에 소용돌이 하나 (UVQV.du ms)
+   한 사건 = 공격 번호 (hkaBig와 같은 열쇠) · 자리 = 노린 적 (mon)이 맞았으면 그 적 · 아니면 처음 맞은 적 · 첫 맞음부터 UVQV.cw ms 모아 정함
+   넓이 = 그 한 방의 넓이 (같은 때 boomFx 반경 HKA.lbf · 키 표 HKAPR · 없으면 🔘 여파 바탕 HKAY.hR × 🛢️ boomRM) × UVQV.k · 새 소용돌이 가운데가 있는 소용돌이 안이면 = 그 소용돌이가 다시 2초 (가운데 그대로 = 겹쳐도 같은 가운데로)
+   하는 일 = 안의 보통 적 (kind n · 보스 줄 X = 🧤 🧣와 같은 가름)을 가운데로 끎 (넓이 ÷ UVQV.pt ms 빠르기 = 넓이에 비례) · 피해 0 · 난수 0 · 밀리는 중·언·묶인 적·🧣 회오리에 실린 적은 안 끎
+   자리는 세상 걸음 (15 stepWorld) 바로 앞에서 장마다 (🧣 회오리와 같은 꼴 = 들판 걸음 11 fAggStep이 덮어도 다음 장에 다시) · 안 끼면 감싸기는 모두 그냥 지나감 */
+const UVQV={du:2000/* 소용돌이 ms */,k:1.5/* 넓이 = 그 한 방 넓이 × */,mn:90/* 가장 작은 넓이 */,pt:1100/* 가장자리 → 가운데 ms */,c:12/* 가운데에서 멈추는 거리 */,cw:150/* 한 사건 모으는 ms */,kp:1000/* 같은 사건 기억 ms */};
+unqAdd({id:"uvq",wk:"st",n:"빨아들이는 지팡이",
+  dl:()=>["큰 한 방이 떨어진 자리가 "+UVQV.du/1000+"초 동안 소용돌이가 되어, 둘레 적 (그 한 방 넓이의 "+UVQV.k+"배 안)을 가운데로 빨아들여요"],
+  get d(){return unqDL(this).join(" · ")},no:"피해는 없어요 · 보스·큰 적은 안 끌려요",off:()=>uvqBigS()?"":"큰 한 방 스킬이 없어요"});
+const UVQ={P:new Map(),L:[],lt:0,oc:{t:-1e9,v:false,S:null},n:{ev:0,mk:0,ext:0,pull:0,max:0}};
+/* 큰 한 방을 내는 낀 스킬이 있나 (15zzz geBigS = 장비 "큰 한 방" 줄과 같은 값) */
+function uvqBigS(){try{return typeof geBigS=="function"?geBigS():true}catch(e){return true}}
+/* 켜짐 = 지팡이 칸에 이 유니크 + 회색 아님 (회색 셈은 스킬 목록을 돌아서 250ms 기억) */
+function uvqOn(){const w=S&&S.eq&&S.eq.weapon;if(!w||w.unq!=="uvq")return false;const t=performance.now(),o=UVQ.oc;if(o.S!==S||!(t-o.t<250&&t>=o.t)){o.S=S;o.t=t;o.v=unqOn("uvq")}return o.v}
+function uvqR(ev,t){let R=0;try{const f=HKAPR[ev.k],B=HKA.lbf;if(f)R=f();else if(B&&B.t===t&&B.tg.indexOf(ev.m)>=0)R=B.R}catch(e){}if(!(R>0))try{R=HKAY.hR*boomRM()}catch(e){R=92}return Math.max(UVQV.mn,R*UVQV.k)}
+function uvqEa(){try{const e=HPL.ea||"";return e=="fbl"||e=="lch"||e=="ics"?e:""}catch(e){return ""}}
+{const o=hitRun;hitRun=function(ev){const r=o.apply(this,arguments);try{if(ev&&ev.g==="B"&&ev.m&&uvqOn()&&!hkaYNo(ev))uvqEv(ev)}catch(e){console.error(e)}return r}}
+function uvqEv(ev){const t=gnow(),a=hplA(ev),K=HKA.bk||(a?"a:"+a:"k:"+ev.k);let E=UVQ.P.get(K);
+  if(!E){const q=monPt(ev.m);E={t0:t,m:ev.m,x:q[0],y:q[1],R:uvqR(ev,t),ea:uvqEa(),fin:0};UVQ.P.set(K,E);UVQ.n.ev++;return}
+  if(!E.fin&&ev.m===mon&&E.m!==mon){const q=monPt(ev.m);E.m=mon;E.x=q[0];E.y=q[1]}}
+function uvqMk(E,t){for(const v of UVQ.L)if(t<v.end&&Math.hypot(E.x-v.x,(E.y-v.y)/AUY)<v.R){v.end=Math.max(v.end,t+UVQV.du);if(E.ea)v.ea=E.ea;UVQ.n.ext++;return}
+  UVQ.L.push({x:E.x,y:E.y,R:E.R,t0:t,end:t+UVQV.du,ea:E.ea,sd:UVQ.n.mk++});UVQ.n.max=Math.max(UVQ.n.max,UVQ.L.length)}
+function uvqOk(m,t){return m&&m.hp>0&&!m._dieAt&&(m.kind||"n")=="n"&&m.rl!="b"&&!(m._kbU>t)&&!(m._rtU>t)&&!(m._fzU>t)&&!(m===mon&&t<arrive)&&!(typeof UYH!="undefined"&&UYH.C.size&&UYH.C.has(m._hpG||m))}
+function uvqStep(t){const dt=t>=UVQ.lt?Math.min(120,t-UVQ.lt):0;UVQ.lt=t;
+  for(const [K,E] of UVQ.P){if(t-E.t0>UVQV.kp||t<E.t0-6e4){UVQ.P.delete(K);continue}if(!E.fin&&t-E.t0>=UVQV.cw){E.fin=1;if(!dead&&S.hp>0)uvqMk(E,t)}}
+  UVQ.L=UVQ.L.filter(v=>t<v.end+500&&v.t0<=t+6e4);if(!UVQ.L.length||dead||S.hp<=0||!dt)return;
+  for(const m of spAll()){if(!uvqOk(m,t))continue;const [X,Y]=monPt(m);let B=null,bd=1e9;for(const v of UVQ.L){if(t>=v.end)continue;const d=Math.hypot(X-v.x,(Y-v.y)/AUY);if(d<=v.R&&d<bd){bd=d;B=v}}if(!B||bd<=UVQV.c)continue;
+    const dx=B.x-X,dy=B.y-Y,L=Math.hypot(dx,dy)||1,s=Math.min(L-UVQV.c,B.R/UVQV.pt*90);if(!(s>0))continue;const x1=X+dx/L*s,y1=Y+dy/L*s,W={x0:X,y0:Y,x1,y1,t0:t,dur:90};
+    if(m===mon){const dc0=mDc();mon.mv=Object.assign(W,{fs:false,dcT:dc0,dO:dc0?mDec(mon):null});mon.px=x1;mon.py=y1}else{m.w=Object.assign(W,{ps:0});m.px=X;m.py=Y}m.agg=true;UVQ.n.pull++}}
+{const _w=stepWorld;stepWorld=function(t){if(UVQ.L.length||UVQ.P.size)try{if(uvqOn()||UVQ.L.length)uvqStep(t);if(!uvqOn())UVQ.P.clear()}catch(e){console.error(e)}return _w.apply(this,arguments)}}
+/* 층이 바뀌면 끝 */
+{const _a=applyFloor;applyFloor=function(){UVQ.L=[];UVQ.P.clear();return _a.apply(this,arguments)}}
+/* ---- 그림: 땅 위 소용돌이 (어두운 웅덩이 + 감겨 드는 빛 팔 + 빨려 드는 티끌) · 넓이 = 끄는 넓이 그대로 (안 = 끌림) · 원소 = 그 한 방에 실린 원소 색 · 가볍게 = 팔·티끌 줄임 · ✨ 이펙트 투명도 따름 ---- */
+const UVQC={"":["34,8,70","150,96,255","236,222,255"],fbl:["70,14,4","255,112,40","255,220,170"],lch:["64,50,4","255,214,60","255,252,214"],ics:["10,40,80","120,196,255","236,248,255"]};
+{const _g=turGround;turGround=function(c,t,DL){const r=_g.apply(this,arguments);if(UVQ.L.length)try{const k=typeof fxopK=="function"?fxopK():1;if(k>0){if(k<1&&typeof fxMulIn=="function")fxMulIn(c,k,()=>uvqDraw(c,t));else uvqDraw(c,t)}}catch(e){console.error(e)}return r}}
+function uvqDraw(c,t){const lt=typeof FXGM!="undefined"&&FXGM.lite(),H=uqvH;for(const v of UVQ.L){const A=Math.max(0,Math.min(1,(t-v.t0)/250,(v.end-t)/450));if(!(A>0))continue;const P=UVQC[v.ea]||UVQC[""],R=Math.max(1,v.R),rot=(t-v.t0)/1000*4.2+v.sd;
+  c.save();/* zoomAt X = 끄는 넓이 (세상 값) 그대로 그림 */c.translate(v.x,v.y);c.scale(1,AUY);
+  /* 웅덩이 */const G=c.createRadialGradient(0,0,0,0,0,R);G.addColorStop(0,"rgba("+P[0]+","+(.7*A)+")");G.addColorStop(.55,"rgba("+P[0]+","+(.32*A)+")");G.addColorStop(1,"rgba("+P[0]+",0)");c.fillStyle=G;c.beginPath();c.arc(0,0,R,0,6.2832);c.fill();
+  /* 가장자리 고리 (끄는 넓이) */c.globalAlpha=.35*A;c.strokeStyle="rgb("+P[1]+")";c.lineWidth=2;c.beginPath();c.arc(0,0,R*.97,0,6.2832);c.stroke();
+  /* 감겨 드는 팔 */const n=lt?3:5;c.lineCap="round";for(const [w,cl,al] of lt?[[3,P[1],.8]]:[[7,P[1],.35],[3,P[1],.8],[1.2,P[2],.95]]){c.strokeStyle="rgb("+cl+")";c.lineWidth=w;c.globalAlpha=al*A;c.beginPath();for(let j=0;j<n;j++){const a0=j*6.2832/n-rot;for(let i=0;i<=18;i++){const u=i/18,r=R*(.95-.85*u),a=a0+u*3.1;c[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r)}}c.stroke()}
+  /* 빨려 드는 티끌 */if(!lt){c.fillStyle="rgb("+P[2]+")";for(let i=0;i<14;i++){const p=((t-v.t0)/900+H(i+v.sd*3))%1,r=R*(1-p)*.95,a=H(i*1.7+v.sd)*6.2832-rot*.6+p*3.4,z=(1.5+2*H(i+5))*(1-p*.5);c.globalAlpha=A*Math.sin(Math.PI*p);c.beginPath();c.arc(Math.cos(a)*r,Math.sin(a)*r,z,0,6.2832);c.fill()}}
+  /* 가운데 빛 */c.globalAlpha=.8*A;const g2=c.createRadialGradient(0,0,0,0,0,R*.22);g2.addColorStop(0,"rgba("+P[2]+",.9)");g2.addColorStop(1,"rgba("+P[1]+",0)");c.fillStyle=g2;c.beginPath();c.arc(0,0,R*.22,0,6.2832);c.fill();
+  c.restore()}}
+
+/* ===== 👥 함께 읊는 책 (무기 유니크 · 마도서 · 12-22 사용자 "바로 만들어줘" · docs/기획/2026-12-21_유니크_추가.md 5절 6번 · 숫자 [임시]) =====
+   내 소환수의 맞음 (누구 s · 급 ① ② = 소환수 제 공격 · 번진 것·폭발·큰 한 방·지속 X) UCHV.n번마다 = 그 적에게 내 일반 공격 한 대 (급 ② 내 잔 타격 · 키 uch · 누구 나)
+   셈 = 하나로 (적마다 X · 맞은 수 그대로) · 친 때 = 소환수 맞음 안 (dmT)에서는 줄에만 넣고 바로 다음 걸음 (spStep 뒤)에 침 (dmT 안에서 hp X · 딸린 타격은 줄로)
+   급 ② = 15x "N번마다" 셈에 듦 (HGRT 2 m · NHK) · 닿은 뒤 단계 (🍊 펑 · 📻 울림 · 원소 · ⏲️ · 🛎️) · 흡혈 · 치명 (hgCr) = 내 일반 공격과 같은 몸 → 붙는 스킬은 저절로
+   값 = 내 일반 공격 한 대 (0bake uqvBas(1) · 치명 없는 평균) × 굴린 % · 주인이 먼저 쓰러지면 그 몫은 없음 · 안 끼면 감싸기는 모두 그냥 지나감 (난수 0) */
+const UCHV={n:5/* 소환수 맞음 몇 번마다 */,fd:520/* 책장 빛 ms (그림만) */};
+unqAdd({id:"uch",wk:"bk",n:"함께 읊는 책",sn:"함께 읊기",rl:[40,60],fr:"2",
+  dl:v=>["내 소환수가 "+UCHV.n+"번 맞힐 때마다, 그 적에게 내 일반 공격 한 대의 "+v+" 피해가 같이 들어가요"],
+  get d(){return unqDL(this).join(" · ")},no:"소환수가 없으면 하는 일이 없어요",off:()=>uchSm()?"":"소환수 스킬이 없어요"});
+HGRD.uch="2 m CLN";HGRT.uch=["2","m","CLN"];DSRC.uch=["👥","함께 읊는 책"];LSK.uch=1;NHK.uch=1;NHD.uch=1;
+const UCH={c:0,q:[],fx:[],oc:{t:-1e9,v:false,S:null},n:{sm:0,go:0,hit:0,miss:0,cr:0,kill:0,lost:0}};
+function uchSm(){try{return smAny()}catch(e){return true}}
+function uchOn(){const w=S&&S.eq&&S.eq.weapon;if(!w||w.unq!=="uch")return false;const t=performance.now(),o=UCH.oc;if(o.S!==S||!(t-o.t<250&&t>=o.t)){o.S=S;o.t=t;o.v=unqPct("uch")>0}return o.v}
+/* 소환수 맞음인가 (지금 도는 타격 핵 맞음 = 그 맞음의 누구 · 아니면 15i NS.cu · 부모 HPQ.pe.u) · 급 ① ② 만 */
+function uchIs(m,k,kd){const T=HGRT[k];if(!T||(T[0]!=="1"&&T[0]!=="2")||k==="uch")return false;const e=HPQ.cv;if(e&&e.m===m)return hitWd(e,"s")||hgOw(kd)==="s";return hgOw(kd)==="s"}
+{const _d=dmT;dmT=function(m,d,k){if(!uchOn())return _d.apply(this,arguments);const kd=_dkL||k;let s=false;try{s=!!m&&m.hp>0&&uchIs(m,k,kd)}catch(e){}const r=_d.apply(this,arguments);
+  if(s&&r>0)try{UCH.n.sm++;if(++UCH.c>=UCHV.n){UCH.c=0;UCH.n.go++;UCH.q.push({m,id:m._hpG||m,t:gnow()})}}catch(e){console.error(e)}return r}}
+function uchHit(o,t){const m=o.m;if(!spAlive(m)||(m._hpG||m)!==o.id||!(m===mon||fld.includes(m))){UCH.n.lost++;return}
+  const p=unqPct("uch");if(!(p>0))return;let v=Math.max(1,Math.floor(uqvBas(1)*p*(.9+Math.random()*.2))),cr=0;if(hgCr()){cr=1;v=Math.max(1,Math.floor(v*critD()))}
+  const [X,Y]=monPt(m);let r=0;if(hgArm()){const k0=_dkL;_dkL="uch";try{r=hgEaRun({m,X,Y,ct:t,d:v,k:"uch",body:"own",g:"s",o:HSTI.hit,src:HPBG,x:null,a:"ruch:"+Math.round(t)+":"+UCH.n.hit,bd:hplBd1(),cr})}finally{_dkL=k0}}else{const h0=m.hp;m.hp=h0-dmT(m,v,"uch");r=h0-m.hp}
+  UCH.n.hit++;m._hitAt=t;m._fh=m._fh||t;if(r>0&&cr){UCH.n.cr++;hgCrEv(m,v)}if(!(r>0))UCH.n.miss++;
+  texts.push({x:X+(Math.random()*16-8),y:Y-76*(m.s||1)*SZ,txt:r>0?(cr?"💥👥":"👥")+v:"빗나감",col:r>0?cr?"#ff5a5a":"#e6d2ff":"#c79aff",big:0,ln:lnOf(m),t0:t});
+  if(r>0)UCH.fx.push({x:X,y:Y-monCY(m)*SZ*.6,t0:t,sd:UCH.n.hit});if(UCH.fx.length>40)UCH.fx.shift();
+  if(!(m.hp>0)){UCH.n.kill++;hplMk(m,"함께 읊는 책")}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(UCH.q.length)try{const Q=UCH.q;UCH.q=[];if(!dead&&S.hp>0&&uchOn())for(const o of Q)uchHit(o,gnow())}catch(e){console.error(e)}return r}}
+/* 층이 바뀌면 줄·셈 끝 */
+{const _a=applyFloor;applyFloor=function(){UCH.q=[];UCH.c=0;return _a.apply(this,arguments)}}
+/* ---- 그림: 책장 빛 = 맞은 자리에서 빛나는 책장 두 장이 펼쳐지며 떠올라 스러짐 + 짧은 금빛 번쩍 (kfxDraw = ✨ 이펙트 투명도 따름 · 가볍게 = 한 장) ---- */
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(UCH.fx.length)try{uchFx(c,gnow())}catch(e){console.error(e)}return r}}
+function uchFx(c,t){UCH.fx=UCH.fx.filter(o=>t-o.t0<UCHV.fd&&o.t0<=t+6e4);const lt=typeof FXGM!="undefined"&&FXGM.lite(),H=uqvH;for(const o of UCH.fx){const q=(t-o.t0)/UCHV.fd;if(q<0)continue;const e=1-Math.pow(1-q,3),f=q<.4?1:1-(q-.4)/.6;
+  zoomAt(c,o.x,o.y);
+  if(q<.3){c.globalCompositeOperation="lighter";c.globalAlpha=.8*(1-q/.3);c.drawImage(uqvG("255,226,150"),o.x-34,o.y-34,68,68);c.globalCompositeOperation="source-over"}
+  for(let i=0;i<(lt?1:2);i++){const s=i?-1:1,a=s*(.25+.55*e)+(H(o.sd+i)-.5)*.2,x=o.x+s*(6+16*e),y=o.y-10-30*e;c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.92*f;c.fillStyle="#fff4d6";c.strokeStyle="#d9a6ff";c.lineWidth=1.5;c.beginPath();c.rect(-7,-9,14,18);c.fill();c.stroke();
+    c.strokeStyle="rgba(150,100,220,"+(.7*f)+")";c.lineWidth=1;c.beginPath();for(let j=0;j<4;j++){c.moveTo(-4,-5+j*3.5);c.lineTo(4-(j==3?3:0),-5+j*3.5)}c.stroke();c.restore()}
+  c.restore()}}
+
+/* ===== 🌵 가시를 뻗는 검 (한손검 유니크 · 12-22 사용자 "바로 만들어줘" · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 1 · 숫자 [임시] = 범위 가운데) =====
+   내가 맞을 때마다 셈 (15z zbHitC = 🌵 가시가 때린 적을 적는 그 자리 · 피해 > 0 = 회피·🔰 방벽이 막은 한 대는 안 셈) → UNTV.N번째에 그 한 대를 때린 적 쪽으로 가시가 UNTV.L 뻗음
+   줄 위 적 모두 (몸에 닿으면 = 11b 규칙집 7-5 hplBR) = 되갚는 타격 (급 4 · 15z zbDm → 11b hitRet) · 값 = 내 일반 공격 한 대 (0bake uqvBas(1)) × 굴린 %
+   뼈대로 저절로 붙음 = 치명 (zbDm 굴림) · 😠 쌓이는 분노 (15zn zbDm 감싸기 = 급 4) · 🐡 가시 번짐 (15zn hitRet 감싸기 = 급 4) · 원소·⏲️·🛎️·🍊·📻 (11b 남음 단계) · 처치 스킬
+   셈·쏘기는 맞는 자리에서 바로 치지 않고 줄 (UNT.Q) → 다음 걸음 (spStep) · 안 끼면 감싸기는 모두 그냥 지나감 (난수 0) */
+const UNTV={N:5/* 맞음 N번마다 */,L:300/* 가시 길이 */,w:14/* 가시 반폭 (+ 적 몸) */,du:460/* 그림 ms */};
+const UNT={c:0,Q:[],fx:[],n:{hurt:0,fire:0,hit:0,kill:0}};
+unqAdd({id:"u1t",wk:"k1",n:"가시를 뻗는 검",sn:"가시",rl:[80,100],fr:"4",
+  dl:v=>[UNTV.N+"번 맞을 때마다, 때린 적 쪽으로 가시가 길게 뻗어 줄 위 적 모두를 내 일반 공격 한 대의 "+v+"로 되갚아요"],
+  get d(){return unqDL(this).join(" · ")},cx:"맞을수록 때린 적 쪽으로 긴 가시가 뻗어 줄 위 적을 모두 되갚아요",no:"맞아야 나가요 (회피·🔰 방벽이 막은 한 대는 안 셈)"});
+HGRD.unt="4 m C";HGRT.unt=["4","m","C"];DSRC.unt=["🌵","가시를 뻗는 검"];
+/* 카드 "지금 붙는 내 스킬" (15zzzu unqFr = 남음 단계 + 처치 스킬)에 되갚음 뼈대 (급 4) 것도: 🐡 가시 번짐 (15zn hitRet 감싸기) · 급 4 피해 곱 (11b HGRM = 😠) · 급 4 유니크 모두 (🪖 앞줄 투구도) */
+{const _f=unqFr;unqFr=function(u){const L=_f.apply(this,arguments);try{if(u&&u.fr=="4"&&S)for(const s of psEqList())if(!psOff(s)&&!L.includes(s)&&(s.id=="ysh"||HGRM[s.id]&&HGRM[s.id].indexOf("4")>=0))L.push(s)}catch(e){console.error(e)}return L}}
+function untOn(){const w=S&&S.eq&&S.eq.weapon;return !!w&&w.unq==="u1t"&&unqOn("u1t")}
+{const _h=zbHitC;zbHitC=function(md){const a=ZB.at,r=_h.apply(this,arguments);try{if(md>0&&a&&S&&!dead&&S.hp>0&&untOn()){UNT.n.hurt++;if(++UNT.c>=UNTV.N){UNT.c=0;const p=monPt(a);UNT.Q.push({a,g:a._hpG||a,x:p[0],y:p[1]})}}}catch(e){console.error(e)}return r}}
+{const _a=applyFloor;applyFloor=function(){UNT.Q=[];UNT.c=0;return _a.apply(this,arguments)}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(UNT.Q.length){const Q=UNT.Q;UNT.Q=[];if(untOn()&&!dead&&S.hp>0)for(const q of Q)try{untFire(q,t)}catch(e){console.error(e)}}return r}}
+/* 가시 한 줄: 나 → 때린 적 (살아 있으면 지금 자리 · 아니면 맞던 때 자리) 쪽으로 L */
+function untFire(q,t){const al=spAlive(q.a)&&(q.a._hpG||q.a)===q.g,P=al?monPt(q.a):[q.x,q.y];let dx=P[0]-PX,dy=P[1]-PY;const l=Math.hypot(dx,dy);if(l<1){dx=hFace||1;dy=0}else{dx/=l;dy/=l}UNT.n.fire++;
+  const v0=uqvBas(1)*unqPct("u1t"),H=[];let ea="";
+  for(const m of spAll()){if(t<(m.born||0))continue;const p=monPt(m),rx=p[0]-PX,ry=p[1]-PY,s=rx*dx+ry*dy,br=hplBR(m);if(s<-br||s>UNTV.L+br||Math.abs(rx*dy-ry*dx)>br+UNTV.w)continue;
+    zbDm(m,v0,"unt","🌵","#b8ff8a",t);if(HGE.ea)ea=HGE.ea;H.push(m);UNT.n.hit++}
+  UNT.fx.push({x:PX,y:PY,ux:dx,uy:dy,t0:t,ea,sd:UNT.n.fire});fxCut(UNT.fx,24,o=>t-o.t0>UNTV.du||t<o.t0-6e4);
+  for(const m of H)if(!(m.hp>0)&&!m._dieAt){UNT.n.kill++;hplMk(m,"가시를 뻗는 검")}}
+/* ---- 그림 (내 몸 위 · 숫자 밑): 땅에서 솟는 가시 줄기 + 양옆 가시 · 원소가 실리면 그 색 · ✨ 가볍게 = 가시 절반 · ✨ 이펙트 투명도 (17zz fxopRun) 따름 ---- */
+const UNTC={"":["#2b4a12","#8fd14f","#e4ffb8"],fbl:["#4a1a08","#ff8a4a","#ffd9b0"],lch:["#4a3f08","#ffe14a","#fff6b8"],ics:["#0c2e4a","#8fd0ff","#e0f4ff"]};
+{const _t=hvzTop;hvzTop=function(c,t){const r=_t.apply(this,arguments);if(UNT.fx.length)try{typeof fxopRun=="function"?fxopRun(untTop,null,[c,t]):untTop(c,t)}catch(e){console.error(e)}return r}}
+function untTop(c,t){UNT.fx=UNT.fx.filter(o=>t-o.t0<UNTV.du&&t>=o.t0-6e4);if(!UNT.fx.length)return;const lt=FXGM.lite(),k=Math.max(.8,SZ);c.save();c.lineCap="round";c.lineJoin="round";
+  for(const o of UNT.fx){const q=Math.max(0,(t-o.t0)/UNTV.du),g=Math.min(1,q/.28),a=q<.55?1:Math.max(0,1-(q-.55)/.45),L=UNTV.L*g,C=UNTC[o.ea]||UNTC[""],y0=o.y-14*k,nx=-o.uy,ny=o.ux,st=lt?40:22;if(L<2||a<=0)continue;
+    const X=s=>o.x+o.ux*s,Y=s=>y0+o.uy*s;
+    /* 줄기 = 검은 밑줄 → 살 → 밝은 심 (끝으로 갈수록 가늘게) */
+    for(const [w,cl,al] of [[9,C[0],.7],[5,C[1],1],[1.8,C[2],.9]]){c.globalAlpha=a*al;c.strokeStyle=cl;c.lineWidth=w*k;c.beginPath();c.moveTo(X(0),Y(0));c.lineTo(X(L),Y(L));c.stroke()}
+    /* 양옆 가시 (자라는 끝까지 · 엇갈려) */
+    c.beginPath();let i=0;for(let s=st*.6;s<L-6;s+=st,i++){const sd=i%2?1:-1,h=(10+6*uqvH(o.sd*13+i))*k*Math.min(1,(L-s)/30),bx=X(s),by=Y(s),tx=bx+(nx*sd*h)+o.ux*h*.55,ty=by+(ny*sd*h)+o.uy*h*.55;
+      c.moveTo(bx-o.ux*4*k,by-o.uy*4*k);c.lineTo(tx,ty);c.lineTo(bx+o.ux*4*k,by+o.uy*4*k)}
+    c.globalAlpha=a;c.fillStyle=C[1];c.fill();c.globalAlpha=a*.8;c.strokeStyle=C[0];c.lineWidth=1.4*k;c.stroke();
+    /* 끝 = 뾰족 + 처음 0.1초 번쩍 */
+    const ex=X(L),ey=Y(L),hs=9*k;c.globalAlpha=a;c.fillStyle=C[2];c.beginPath();c.moveTo(ex+o.ux*hs*1.6,ey+o.uy*hs*1.6);c.lineTo(ex+nx*hs*.6,ey+ny*hs*.6);c.lineTo(ex-nx*hs*.6,ey-ny*hs*.6);c.closePath();c.fill();
+    if(q<.2&&!lt){c.globalAlpha=(1-q/.2)*.8;c.drawImage(uqvG("200,255,150"),o.x-26*k,y0-26*k,52*k,52*k)}}
+  c.restore()}
+
+/* ===== 🪖 앞줄 투구 (몸 칸 유니크 · 모자 · 누구나 · 12-22 사용자 "바로 만들어줘" (⚠ 소환수 서는 자리가 바뀜 = 본 뒤 고르심) · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 10 · 숫자 [임시] = 범위 가운데) =====
+   자리: 몸 있는 걷는 소환수 (SMT ty mel · hp > 0 = 👻🗿🧟👿) 가 내 앞 UNMV.dx (+ 제 몸 반폭)에 세로 한 줄 (줄 사이 UNMV.gy · 싸움터 끝이면 줄째 밀어 넣음) · 멀리 있는 적에게 걸어가지 않고, 닿는 적만 침 (15i smMelee 그대로 · 걸음만 줄 자리로)
+     안 바꿈 = 💂 망령 병사 (제 줄 걷기 = 15zr zvSolStep) · 🐂 돌진 중 (u.cg) · 👿 거인 뛰어내리는 동안 (15z) · 적이 소환수를 노리는 규칙은 그대로 (15i mDec = 소환수에게 맞은 적이 그 소환수를 노림)
+   되갚음: 몸 있는 소환수가 맞을 때마다 (15i smHurt · 보스 큰 패턴 smBig 포함) 때린 적에게 되갚는 타격 (급 4 · 누구 = 소환수 NS.cu · 15z zbDm → 11b hitRet) · 값 = 내 일반 공격 한 대 (0bake uqvBas(1)) × 굴린 %
+     뼈대로 저절로 붙음 = 치명 · 😠 (15zn zbDm 감싸기 급 4) · 🐡 (15zn hitRet 감싸기 급 4) · 원소·⏲️·🛎️·🍊·📻 · 처치 스킬 · 맞는 자리에서 바로 치지 않고 줄 (UNM.Q) → 다음 걸음
+   몸 있는 소환수가 없으면 꺼짐 (카드 회색 · unq off) · 안 끼면 감싸기는 모두 그냥 지나감 (난수 0) */
+const UNMV={dx:60/* 내 앞 거리 */,gy:28/* 줄 사이 */,du:380/* 되갚음 그림 ms */};
+const UNM={Q:[],fx:[],n:{hurt:0,hit:0,kill:0,line:0}};
+unqAdd({id:"uhm",sl:"hat",n:"앞줄 투구",sn:"되갚음",rl:[30,40],fr:"4",
+  dl:v=>["몸이 있는 내 소환수가 내 앞에 한 줄로 서서 막아요","소환수가 맞을 때마다 때린 적을 내 일반 공격 한 대의 "+v+"로 되갚아요"],
+  get d(){return unqDL(this).join(" · ")},cx:"소환수가 내 앞에 한 줄로 서서 막고, 맞으면 되갚아요",no:"줄에 선 소환수는 멀리 있는 적에게 걸어가지 않아요",
+  off:()=>unmBdAny()?"":"몸 있는 소환수(👻🗿 등)가 있어야 해요"});
+HGRD.unm="4 s C";HGRT.unm=["4","s","C"];DSRC.unm=["🪖","앞줄 투구"];
+function unmK(k){const D=SMT[k];return !!D&&D.ty=="mel"&&D.hp>0}
+function unmBd(u){return smOk(u)&&unmK(u.k)}
+function unmBdAny(){try{for(const k in smWant())if(unmK(k))return true;return SM.L.some(unmBd)}catch(e){return false}}
+function unmOn(){const h=S&&S.eq&&S.eq.hat;return !!h&&h.unq==="uhm"&&unqOn("uhm")}
+function unmFree(u,t){return u.cg||u.k=="sold"||u.k=="giant"&&u._apT!=null&&t<u._apT+ZOG.dr+60}/* 제 걸음을 가진 때 = 줄 자리 X */
+/* 줄 자리 (몸 있는 걷는 소환수 차례대로 · 가운데 = 내 줄) */
+function unmSlot(u,t){const L=SM.L.filter(v=>unmBd(v)&&!(v.k=="sold")),n=L.length,j=Math.max(0,L.indexOf(u)),g=UNMV.gy;let y0=PY-(n-1)/2*g;if(y0<BY0)y0=BY0;if(y0+(n-1)*g>BY1)y0=Math.max(BY0,BY1-(n-1)*g);
+  return [Math.max(BX0,Math.min(BX1,PX+(hFace||1)*(UNMV.dx+(u.mr||0)))),Math.max(BY0,Math.min(BY1,y0+j*g))]}
+{const o=smMelee;smMelee=function(u,t,dt,j){if(!u||!unmOn()||!unmBd(u)||unmFree(u,t))return o.apply(this,arguments);
+  const D=SMT[u.k],sp=D.sp;D.sp=1e-9;let r;try{r=o.apply(this,arguments)}finally{D.sp=sp}
+  try{if(unmFree(u,t)||!smOk(u))return r;const P=unmSlot(u,t),dx=P[0]-u.x,dy=P[1]-u.y,dd=Math.hypot(dx,dy),sw=SMPL&&smSwg(u,t),s=(sp||WRSP)*(1+((SM.O&&SM.O.smV)||0))*Math.max(0,dt)/1000;
+    if(dd>3&&!sw){const k=Math.min(1,s/dd);u.x+=dx*k;u.y+=dy*k;u.mv=true;u.mvx=dx/dd}else u.mv=false;u.x=Math.max(BX0,Math.min(BX1,u.x));u.y=Math.max(BY0,Math.min(BY1,u.y));
+    if(!u.tg||!spAlive(u.tg))u.dir=hFace||1;UNM.n.line++}catch(e){console.error(e)}return r}}
+/* 맞음 → 줄 */
+{const _h=smHurt;smHurt=function(u,f){const ok=!!f&&unmOn()&&unmBd(u)&&spAlive(f),r=_h.apply(this,arguments);if(ok)try{UNM.n.hurt++;UNM.Q.push({u,f,g:f._hpG||f})}catch(e){console.error(e)}return r}}
+{const _a=applyFloor;applyFloor=function(){UNM.Q=[];return _a.apply(this,arguments)}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(UNM.Q.length){const Q=UNM.Q;UNM.Q=[];if(unmOn()&&!dead&&S.hp>0)for(const q of Q)try{unmFire(q,t)}catch(e){console.error(e)}}return r}}
+function unmFire(q,t){const m=q.f;if(!spAlive(m)||(m._hpG||m)!==q.g)return;const v0=uqvBas(1)*unqPct("uhm"),c0=NS.cu;NS.cu=q.u;try{zbDm(m,v0,"unm","🪖","#ffd98a",t)}finally{NS.cu=c0}UNM.n.hit++;
+  const p=monPt(m);UNM.fx.push({x0:q.u.x,y0:q.u.y,x:p[0],y:p[1]-monCY(m)*SZ*.6,t0:t,ea:HGE.ea||""});fxCut(UNM.fx,30,o=>t-o.t0>UNMV.du||t<o.t0-6e4);
+  if(!(m.hp>0)&&!m._dieAt){UNM.n.kill++;hplMk(m,"앞줄 투구")}}
+/* ---- 그림: 줄에 선 소환수 앞 금빛 방패 줄 (✨ 가볍게면 안 그림) + 되갚을 때 방패 번쩍 · 찌름 줄 · ✨ 이펙트 투명도 (17zz fxopRun) 따름 ---- */
+const UNMC={"":["#5a3c08","#ffd27a","#fff3cc"],fbl:["#4a1a08","#ff8a4a","#ffd9b0"],lch:["#4a3f08","#ffe14a","#fff6b8"],ics:["#0c2e4a","#8fd0ff","#e0f4ff"]};
+{const _t=hvzTop;hvzTop=function(c,t){const r=_t.apply(this,arguments);if(UNM.fx.length||unmOn())try{typeof fxopRun=="function"?fxopRun(unmTop,null,[c,t]):unmTop(c,t)}catch(e){console.error(e)}return r}}
+function unmTop(c,t){const lt=FXGM.lite(),k=Math.max(.8,SZ);c.save();c.lineCap="round";
+  if(!lt&&unmOn()&&!dead&&S.hp>0){const L=SM.L.filter(u=>unmBd(u)&&u.k!="sold"&&!unmFree(u,t));if(L.length){const f=hFace||1,pu=.75+.25*Math.sin(t/300);
+    for(const u of L){const s=smSz(u),x=u.x+f*(14+(u.mr||0))*k,y=u.y-24*SZ*s,R=20*k*s;for(const [w,cl,al] of [[5,"#5a3c08",.35],[2.4,"#ffd27a",.7]]){c.globalAlpha=al*pu;c.strokeStyle=cl;c.lineWidth=w*k;const a0=f>0?-.95:Math.PI-.95;c.beginPath();c.arc(x-f*R*.55,y,R,a0,a0+1.9);c.stroke()}}
+    if(L.length>1){let a=L[0],b=L[0];for(const u of L){if(u.y<a.y)a=u;if(u.y>b.y)b=u}c.globalAlpha=.28*pu;c.strokeStyle="#ffd27a";c.lineWidth=2*k;c.setLineDash([5*k,6*k]);c.beginPath();c.moveTo(a.x+f*14*k,a.y-24*SZ);c.lineTo(b.x+f*14*k,b.y-24*SZ);c.stroke();c.setLineDash([])}}}
+  UNM.fx=UNM.fx.filter(o=>t-o.t0<UNMV.du&&t>=o.t0-6e4);
+  for(const o of UNM.fx){const q=Math.max(0,(t-o.t0)/UNMV.du),a=1-q,C=UNMC[o.ea]||UNMC[""],y0=o.y0-24*SZ,g=Math.min(1,q/.25),ex=o.x0+(o.x-o.x0)*g,ey=y0+(o.y-y0)*g;
+    /* 찌름 줄 (소환수 → 때린 적) */for(const [w,cl,al] of [[6,C[0],.6],[3,C[1],1]]){c.globalAlpha=a*al;c.strokeStyle=cl;c.lineWidth=w*k*(1-q*.5);c.beginPath();c.moveTo(o.x0,y0);c.lineTo(ex,ey);c.stroke()}
+    /* 맞은 자리 방패 번쩍 = 퍼지는 고리 + 짧은 살 */const r=(8+22*Math.sqrt(q))*k;c.globalAlpha=a;c.strokeStyle=C[2];c.lineWidth=2.6*k*a+.6;c.beginPath();c.arc(o.x,o.y,r,0,6.2832);c.stroke();
+    if(!lt){c.beginPath();for(let i=0;i<6;i++){const b=i*1.0472+.3,r0=r*.5,r1=r*1.25;c.moveTo(o.x+Math.cos(b)*r0,o.y+Math.sin(b)*r0);c.lineTo(o.x+Math.cos(b)*r1,o.y+Math.sin(b)*r1)}c.strokeStyle=C[1];c.lineWidth=2*k*a+.5;c.stroke()}}
+  c.restore()}
+
+/* ===== 🗻 내리꽂는 대검 (두손검 유니크 둘째 · 12-22 사용자 "바로 만들어줘" · docs/기획/2026-12-21_유니크_추가.md 5절 2 · 숫자 [임시]) =====
+   몸으로 치는 한 방 (11b HFAM.mvh = 🐂 돌진 공격 chg · 🐆 추격 본능 leap · 🏈 밀치기 xsp · 🥷 돌파 hkab · 🍃 질풍 gale)이 끝나면 → 내가 선 자리에 대검이 꽂힘 = 둘레 큰 한 방 (급 3 · 키 ugs · 15j nsAoe → 11b hgAoe = 🌋 응징과 같은 길)
+   "끝남" = 그 몸 한 방의 마지막 맞음 뒤 UGSV.gap ms 동안 몸 한 방이 더 없을 때 (돌진 길 위 여럿 · 착지 원 안 여럿 = 한 번) · 소환수·포대 몸 한 방 X (내 몸만)
+   값 = 꽂히는 순간 내 일반 공격 한 대 (17zu_uq_glove unpBas) × 굴린 % · 둘레 = 칼 길이 (hplBd L) × UGSV.rk · 몸 한 방 스킬이 없으면 하는 일 0 = 카드 "꺼짐" 붉게 (off)
+   대검 타격은 몸 한 방이 아님 = 저를 다시 안 부름 · 안 끼면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 이름 = 접두어 ugs·UGS */
+const UGSV={gap:300/* 끝남으로 보는 틈 ms */,fall:170/* 대검이 떨어지는 ms */,rk:1.7/* 둘레 = 칼 길이 × */,stay:520/* 꽂힌 채 남는 그림 ms */};
+const UGS={K:{chg:1,leap:1,xsp:1,hkab:1,gale:1}/* 몸으로 치는 한 방의 맞음 키 (HFAM.mvh 스킬 = nch · nhs · xsp · hkab · ngl) */,w:null,Q:[],G:[],P:[],in:0,i:0,n:{body:0,slam:0,hit:0}};
+unqAdd({id:"u2s",wk:"k2",n:"내리꽂는 대검",sn:"꽂기",rl:[150,200],fr:"3",
+  dl:v=>["돌진 · 도약 · 밀치기처럼 몸으로 치는 한 방이 끝나면, 내가 선 자리에 대검이 내리꽂혀요","둘레 (칼 길이의 "+UGSV.rk+"배) 적 모두에게 큰 한 방 = 내 일반 공격 한 대의 "+v+" 피해","몸으로 치는 한 방 (🐂 돌진 공격 · 🐆 추격 본능 · 🏈 밀치기 · 🥷 돌파 · 🍃 질풍)이 있어야 해요"],
+  get d(){return unqDL(this).join(" · ")},cx:"몸으로 치는 한 방이 끝난 자리에 대검을 꽂아 둘레를 크게 내려쳐요",
+  no:"몸으로 치는 한 방 스킬이 없으면 하는 일이 없어요",off:()=>hfOn("mvh")?"":"몸으로 치는 한 방 스킬 (🐂 🐆 🏈 🥷 🍃)이 없어요"});
+HGRD.ugs="3 m B";HGRT.ugs=["3","m","B"];DSRC.ugs=["🗻","내리꽂는 대검"];
+function ugsOn(){const w=S&&S.eq&&S.eq.weapon;return !!w&&w.unq==="u2s"&&unqOn("u2s")}
+/* 몸 한 방 맞음 (내 몸만) → 끝남 시계를 미룸 */
+{const _h=hitRun;hitRun=function(ev){const r=_h.apply(this,arguments);if(ev&&UGS.K[ev.k]&&!UGS.in){const w=S&&S.eq&&S.eq.weapon;if(w&&w.unq==="u2s"&&!ev.u&&!ev.tuo&&!NS.cu)try{if(ugsOn()){const t=gnow();UGS.n.body++;if(UGS.w)UGS.w.at=t+UGSV.gap;else UGS.w={at:t+UGSV.gap}}}catch(e){console.error(e)}}return r}}
+function ugsStep(t){if(dead||!S||!(S.hp>0)){UGS.w=null;UGS.Q=[];return}
+  if(UGS.w&&t>=UGS.w.at){UGS.w=null;if(ugsOn()){const i=++UGS.i;UGS.Q.push({x:PX,y:PY,t0:t,ti:t+UGSV.fall,i,a:(femH(i*2.7)-.5)*.22});UGS.P.push({k:"sw",x:PX,y:PY,t0:t,ti:t+UGSV.fall,i,a:(femH(i*2.7)-.5)*.22})}}
+  if(!UGS.Q.length||UGS.in)return;const D=UGS.Q.filter(F=>t>=F.ti);if(!D.length)return;UGS.Q=UGS.Q.filter(F=>t<F.ti);UGS.in=1;
+  try{for(const F of D){const p=unqPct("u2s");if(!(p>0))continue;let L=60;try{L=hplBd().L||60}catch(e){}const R=L*UGSV.rk,d=Math.max(1,unpBas()*p),H=nsAoe(F.x,F.y,R,d,"ugs",F.ti,"🗻","#ffd56a",0);UGS.n.slam++;UGS.n.hit+=H?H.length:0;
+    UGS.G.push({x:F.x,y:F.y,t0:F.ti,R,i:F.i});shk(Math.min(6,2.6+(H?H.length:0)*.3),190,F.ti)}}finally{UGS.in=0}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(UGS.w||UGS.Q.length)try{ugsStep(t)}catch(e){console.error(e)}return r}}
+{const _a=applyFloor;applyFloor=function(){UGS.w=null;UGS.Q=[];return _a.apply(this,arguments)}}
+/* ---- 그림: 땅 = 갈라진 금 + 둘레 고리 (몸 밑) ---- */
+{const _g=hfGround;hfGround=function(c,t){const r=_g.apply(this,arguments);if(UGS.G.length)try{ugsGnd(c,t)}catch(e){console.error(e)}return r}}
+function ugsGnd(c,t){UGS.G=UGS.G.filter(o=>t-o.t0<760&&t>=o.t0-6e4);if(UGS.G.length>12)UGS.G.splice(0,UGS.G.length-12);const lt=fxQ()<1;c.save();c.lineCap="round";c.lineJoin="round";
+  for(const o of UGS.G){const e=(t-o.t0)/760;if(e<0)continue;const K=fxwK(c,o.x,o.y,4,1),a=(1-e)*K,R=Math.max(0,o.R),N=lt?6:10,g=Math.min(1,e/.12);
+    c.globalAlpha=.42*a;c.fillStyle="#1a1006";c.beginPath();c.ellipse(o.x,o.y,R*.34,R*.34*AUY,0,0,6.2832);c.fill();/* 꽂힌 곳 파임 */
+    for(let j=0;j<N;j++){const an=j/N*6.2832+femH(o.i*5+j)*.5,Lr=R*(.55+.45*femH(o.i*3+j*7))*g;c.beginPath();c.moveTo(o.x,o.y);let px=o.x,py=o.y;for(let s=1;s<=4;s++){const u=s/4,w=(femH(o.i+j*9+s)-.5)*.5,b=an+w;px=o.x+Math.cos(b)*Lr*u;py=o.y+Math.sin(b)*Lr*u*AUY;c.lineTo(px,py)}
+      c.globalAlpha=.75*a;c.strokeStyle="#20130a";c.lineWidth=6.5*(1-.5*e);c.stroke();c.globalAlpha=.85*a*(1-e*.6);c.strokeStyle="#ffcf5a";c.lineWidth=2.6;c.stroke()}
+    const q=Math.min(1,e/.45),rr=R*(.25+.75*(1-Math.pow(1-q,2.2)));if(q<1){c.globalAlpha=.8*(1-q)*K;c.strokeStyle="#fff0b8";c.lineWidth=5*(1-q)+1;c.beginPath();c.ellipse(o.x,o.y,rr,rr*AUY,0,0,6.2832);c.stroke()}}c.restore()}
+/* ---- 그림: 떨어지는·꽂힌 대검 + 번쩍 + 흙먼지 (몸 위) ---- */
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(UGS.P.length)try{ugsTop(c,gnow())}catch(e){console.error(e)}return r}}
+function ugsBlade(c,x,y,a,al,h){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=al;const k=Math.max(.8,SZ*1.6),BL=150*k,BW=17*k;
+  c.fillStyle="#2a2620";c.beginPath();c.moveTo(-BW/2-2,-h-BL-2);c.lineTo(BW/2+2,-h-BL-2);c.lineTo(BW/2+2,-h-6);c.lineTo(0,-h+4);c.lineTo(-BW/2-2,-h-6);c.closePath();c.fill();/* 테 */
+  const G=c.createLinearGradient(-BW/2,0,BW/2,0);G.addColorStop(0,"#9aa3ad");G.addColorStop(.45,"#f4f7fb");G.addColorStop(.55,"#c9d1da");G.addColorStop(1,"#7d8691");c.fillStyle=G;c.beginPath();c.moveTo(-BW/2,-h-BL);c.lineTo(BW/2,-h-BL);c.lineTo(BW/2,-h-8);c.lineTo(0,-h+1);c.lineTo(-BW/2,-h-8);c.closePath();c.fill();
+  c.fillStyle="#c9952e";c.fillRect(-BW*1.5,-h-BL-5*k,BW*3,6*k);c.fillStyle="#5a3a1a";c.fillRect(-BW*.28,-h-BL-27*k,BW*.56,22*k);c.fillStyle="#e7b84a";c.beginPath();c.arc(0,-h-BL-29*k,4*k,0,6.2832);c.fill();c.restore()}
+function ugsTop(c,t){UGS.P=UGS.P.filter(o=>t-o.ti<UGSV.stay+120&&t>=o.t0-6e4);if(UGS.P.length>10)UGS.P.splice(0,UGS.P.length-10);const lt=fxQ()<1,I=uqvG("255,214,120");c.save();
+  for(const o of UGS.P){if(t<o.t0)continue;const K=fxwK(c,o.x,o.y,2,1);
+    if(t<o.ti){const q=(t-o.t0)/(o.ti-o.t0),h=260*(1-q*q);if(!lt){c.globalAlpha=.35*q*K;c.drawImage(I,o.x-26,o.y-h-180,52,180)}ugsBlade(c,o.x,o.y,o.a,K,h);continue}
+    const e=(t-o.ti)/UGSV.stay,al=e<.7?1:Math.max(0,1-(e-.7)/.3);ugsBlade(c,o.x,o.y,o.a,al*K,-14);/* 꽂힘 = 칼끝이 땅속 */
+    const f=Math.min(1,(t-o.ti)/180);if(f<1){c.globalAlpha=(1-f)*K;const r=40+70*f;c.drawImage(I,o.x-r,o.y-r*.7,r*2,r*1.4)}
+    if(!lt){const d=Math.min(1,(t-o.ti)/460);if(d<1)for(let j=0;j<8;j++){const h=femH(o.i*11+j),s=j%2?1:-1,X=o.x+s*(14+(j>>1)*12+10*h)*(.4+1.2*d),Y=o.y-(8+22*h)*d,r=(8+8*h)*(.6+d);c.globalAlpha=.5*(1-d)*K;c.drawImage(I,X-r,Y-r*.7,r*2,r*1.4)}}}
+  c.restore()}
+
+/* ===== 💍 별똥 반지 (몸 칸 유니크 · 반지 · 누구나 · 12-22 사용자 "바로 만들어줘" · docs/기획/2026-12-21_유니크_추가.md 5절 9 · 숫자 [임시]) =====
+   치명타 (게임의 치명 자리 = ✴️ 폭렬석이 터지는 두 곳: 06 gemHit (일반 공격 첫 타 · 노린 적) · 06 burstAt (그 밖 모두) · 나 · 소환수 · 포대 누구든)가 USFV.n 번 날 때마다 → 그 적 위로 별이 떨어져 둘레가 터짐
+   터짐 = (폭발) 번진 타격 (급 2b · 키 usf · BOOMK = 🕶️ 그을림 · 15j nsAoe → 15zn ypAoeG → boomFx = 🍿 🎹 🕸️ 등) · 둘레 = USFV.r × boomRM() (🛢️ 넓은 범위 · ◆ 폭발 범위)
+   값 = 그 치명 한 대 × 굴린 % · 별 타격은 치명이 없음 = 별이 별을 안 부름 · 별은 떨어지는 동안 그 적을 따라감 (쓰러졌으면 그 자리) · 반지를 껴 있으면 (폭발)이 있는 것으로 봄 (15c boomOn = 폭발에 붙는 스킬이 회색 X)
+   안 끼면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 이름 = 접두어 usf·USF */
+const USFV={n:5/* 치명 N번마다 */,r:80/* 터지는 둘레 */,fall:380/* 별이 떨어지는 ms */};
+const USF={c:0,Q:[],fx:[],in:0,i:0,n:{cr:0,star:0,hit:0}};
+unqAdd({id:"urs",sl:"ring",n:"별똥 반지",sn:"별똥",rl:[100,120],fr:"2b",
+  dl:v=>["치명타가 "+USFV.n+"번 날 때마다, 그 적 위로 별이 떨어져 둘레가 터져요 (폭발)","터진 둘레 ("+USFV.r+") 적 모두에게 그 치명 한 대의 "+v+" 피해","별 피해는 치명이 없어요 · 폭발 범위를 넓히는 것이 그대로 붙어요"],
+  get d(){return unqDL(this).join(" · ")},cx:"치명타가 다섯 번 날 때마다 별이 떨어져 그 둘레가 터져요",no:"치명타가 안 나면 하는 일이 없어요"});
+HGRD.usf="2b m X";HGRT.usf=["2b","m","X"];DSRC.usf=["💍","별똥 반지"];BOOMK.usf=1;
+function usfOn(){const g=S&&S.eq&&S.eq.ring;return !!g&&g.unq==="urs"&&unqOn("urs")}
+/* 반지를 껴 있으면 (폭발)이 있음 = 폭발에 붙는 스킬 (🕸️ 🦅 🎊 · 🛢️ 등)이 회색이 아님 */
+{const _b=boomOn;boomOn=function(){if(_b.apply(this,arguments))return true;try{return usfOn()}catch(e){return false}}}
+/* 치명 한 번 (burstAt = 치명이 부르는 한 곳) → 셈 · N번째면 별 */
+{const _b=burstAt;burstAt=function(m,d,dl){try{if(m&&!USF.in){const g=S&&S.eq&&S.eq.ring;if(g&&g.unq==="urs"&&usfOn())usfCr(m,d,dl)}}catch(e){console.error(e)}return _b.apply(this,arguments)}}
+{const _g=gemHit;gemHit=function(d,cr){try{if(cr&&mon&&!USF.in){const g=S&&S.eq&&S.eq.ring;if(g&&g.unq==="urs"&&usfOn())usfCr(mon,d,0)}}catch(e){console.error(e)}return _g.apply(this,arguments)}}
+function usfCr(m,d,dl){USF.n.cr++;USF.c=(USF.c||0)+1;if(USF.c<USFV.n)return;USF.c=0;const p=unqPct("urs");if(!(p>0))return;const q=monPt(m),t=gnow()+Math.max(0,dl||0),i=++USF.i;
+  USF.Q.push({m,g:m._hpG||m,x:q[0],y:q[1],t0:t,ti:t+USFV.fall,i,d:Math.max(1,(d||0)*p),dx:(i%2?1:-1)*(90+40*femH(i*1.3))});USF.n.star++}
+function usfStep(t){if(dead||!S||!(S.hp>0)){USF.Q=[];return}if(!USF.Q.length||USF.in)return;for(const F of USF.Q)if(t<F.ti&&spAlive(F.m)&&(F.m._hpG||F.m)===F.g){const q=monPt(F.m);F.x=q[0];F.y=q[1]}
+  const D=USF.Q.filter(F=>t>=F.ti);if(!D.length)return;USF.Q=USF.Q.filter(F=>t<F.ti);USF.in=1;
+  try{for(const F of D){const R=USFV.r*boomRM(),H=nsAoe(F.x,F.y,R,F.d,"usf",F.ti,"⭐","#fff2a8",1);USF.n.hit+=H?H.length:0;usfFx({k:"b",x:F.x,y:F.y,t0:F.ti,R,i:F.i});shk(Math.min(5,1.6+(H?H.length:0)*.25),140,F.ti)}}finally{USF.in=0}}
+{const _s=spStep;spStep=function(t){const r=_s.apply(this,arguments);if(USF.Q.length)try{usfStep(t)}catch(e){console.error(e)}return r}}
+{const _a=applyFloor;applyFloor=function(){USF.Q=[];return _a.apply(this,arguments)}}
+function usfFx(o){USF.fx.push(o);if(USF.fx.length>24)USF.fx.splice(0,USF.fx.length-24)}
+/* ---- 그림: 떨어지는 별 (꼬리) + 터짐 (빛 · 고리 · 불똥) = 몸 위 ---- */
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(USF.Q.length||USF.fx.length)try{usfTop(c,gnow())}catch(e){console.error(e)}return r}}
+function usfTop(c,t){const lt=fxQ()<1,S0=uqvS("255,226,130"),G=uqvG("255,236,170"),k=Math.max(.8,SZ*1.6);c.save();
+  for(const F of USF.Q){if(t<F.t0)continue;const q=Math.max(0,Math.min(1,(t-F.t0)/(F.ti-F.t0))),H=340*k,X=F.x+F.dx*(1-q),Y=F.y-H*(1-q)-20,K=fxwK(c,X,Y,2,1);
+    if(!lt)for(let j=4;j>=1;j--){const u=Math.max(0,q-j*.07),x2=F.x+F.dx*(1-u),y2=F.y-H*(1-u)-20,r=(16-j*2.6)*k;c.globalAlpha=.5*(1-j/5)*K*Math.min(1,q*4);c.drawImage(G,x2-r,y2-r,r*2,r*2)}
+    const r=(22+8*Math.sin(t/40))*k;c.globalAlpha=K;c.drawImage(S0,X-r,Y-r,r*2,r*2)}
+  USF.fx=USF.fx.filter(o=>t-o.t0<520&&t>=o.t0-6e4);c.lineCap="round";
+  for(const o of USF.fx){const e=(t-o.t0)/520;if(e<0)continue;const K=fxwK(c,o.x,o.y,2,1),R=Math.max(0,o.R),a=1-e;
+    const f=Math.min(1,e/.35);if(f<1){c.globalAlpha=(1-f)*K;const r=R*(.5+.7*f);c.drawImage(G,o.x-r,o.y-r*.8,r*2,r*1.6)}
+    const rr=R*(.3+.7*(1-Math.pow(1-Math.min(1,e/.5),2.4)));c.globalAlpha=.9*a*K;c.strokeStyle="#fff4c0";c.lineWidth=5*a+1;c.beginPath();c.ellipse(o.x,o.y,rr,rr*AUY,0,0,6.2832);c.stroke();
+    c.globalAlpha=.6*a*K;c.strokeStyle="#ffb84a";c.lineWidth=2.5*a+.5;c.beginPath();c.ellipse(o.x,o.y,Math.max(0,rr-6),Math.max(0,(rr-6)*AUY),0,0,6.2832);c.stroke();
+    if(!lt){c.strokeStyle="#ffe7a0";c.lineWidth=2.2*a+.6;c.beginPath();for(let j=0;j<10;j++){const b=j/10*6.2832+femH(o.i*7+j)*.4,r0=R*.25*(1+e),r1=R*(.45+.6*e)*(.7+.3*femH(o.i+j*3));c.moveTo(o.x+Math.cos(b)*r0,o.y+Math.sin(b)*r0*AUY-10);c.lineTo(o.x+Math.cos(b)*r1,o.y+Math.sin(b)*r1*AUY-10)}c.globalAlpha=a*K;c.stroke()}}
+  c.restore()}
+
+/* ===== 👢 불 발자국 신발 (몸 칸 유니크 · 신발 · 누구나 · 12-22 사용자 "바로 만들어줘" · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 7 · 숫자 [임시] = 범위 가운데) =====
+   뼈대 = 장판 (급 6 남는 것 · 11b hgGo → hitLeft = 원소 · ⏲️ · 🛎️ 붙음 · 다른 스킬이 저절로 붙음 · 짝 목록 없음)
+   UFPV.iv마다 내 발밑에 불 자국 하나 (UFPV.life 동안 남음 · 걸으면 길 · 서 있으면 겹침) · 자국에 몸이 닿은 적 = 한 적은 UFPV.cd에 한 번 (자국이 겹쳐도 같음 = 지금 장판 박자)
+   값 = 내 일반 공격 한 대 (0bake uqvBas(1)) × 굴린 % · 치명 X (급 6) · 숫자는 맞은 만큼 따로 · 안 끼면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 이름 = 접두어 ufp·UFP */
+const UFPV={iv:500,life:2000,cd:1000,r:20/* 자국 반지름 (땅 · 세로는 ÷AUY로 폄) */,br:1/* + 몹 몸 반지름 (15zzi hplBR · 규칙집 7-5 "몸에 닿으면 맞음") */};
+const UFP={L:[],hm:new Map(),fx:[],nt:0,sd:0,dx:1,lx:null,ly:0,n:{fp:0,hit:0,kill:0}};
+unqAdd({id:"ufp",sl:"shoe",n:"불 발자국 신발",sn:"불 자국",rl:[30,40],fr:"6",
+  dl:v=>["0.5초마다 발밑에 불 자국이 2초 남아, 밟은 적은 1초마다 내 일반 공격 한 대의 "+v+" 피해를 받아요 (자국이 겹쳐도 1초에 한 번)"],
+  get d(){return unqDL(this).join(" · ")}});
+HGRD.ufp="6 m";HGRT.ufp=["6","m",""];DSRC.ufp=["👢","불 발자국 신발"];
+function ufpOn(){const g=S&&S.eq&&S.eq.shoe;return !!g&&g.unq==="ufp"&&unqPct("ufp")>0}
+/* 내 일반 공격 한 대를 적어 둠 (0bake baM 감싸기와 같은 꼴 · 그쪽 목록에 없을 때만) */
+{const _b=baM;baM=function(){const b=_b.apply(this,arguments);try{if(ufpOn()&&!(uysOn()||uyhOn()||unpOn()||uxtOn())){UQVB.l=b;if(NS.inTk&&!GD.cpIn&&!X2G.gs){UQVB.b=b;UQVB.w=S.eq.weapon;UQVB.g=gsoOn()}}}catch(e){}return b}}
+function ufpStep(t){const U=UFP,V=UFPV;U.L=U.L.filter(f=>t-f.t0<V.life&&f.t0<=t);
+  if(U.lx!=null){const dx=PX-U.lx,dy=PY-U.ly;if(Math.hypot(dx,dy)>.5)U.dx=Math.atan2(dy,dx)}U.lx=PX;U.ly=PY;
+  if(!(U.nt>0)||U.nt>t+6e4)U.nt=t;if(t>=U.nt){U.nt=t+V.iv;const s=(U.sd++%2)?1:-1,a=U.dx;U.L.push({x:PX-Math.sin(a)*5*s,y:PY+Math.cos(a)*5*s*AUY,a,t0:t,sd:U.sd});U.n.fp++}
+  if(!U.L.length)return;
+  for(const m of spAll()){if(!(m.hp>0)||m._dieAt)continue;const id=m._hpG||m,h=U.hm.get(id);if(h!=null&&t-h<V.cd&&h<=t)continue;const [X,Y]=monPt(m),rr=V.r+hplBR(m)*V.br;let on=false;for(const f of U.L)if(Math.hypot(X-f.x,(Y-f.y)/AUY)<=rr){on=true;break}if(!on)continue;U.hm.set(id,t);ufpHit(m,X,Y,t)}
+  if(U.hm.size>300)for(const [k,v] of U.hm)if(t-v>V.cd)U.hm.delete(k)}
+function ufpHit(m,X,Y,t){const v=Math.max(1,Math.floor(uqvBas(1)*unqPct("ufp")*(.9+Math.random()*.2))),r=hgGo(m,v,"ufp",t,0),ea=r>0?HGE.ea:"";UFP.n.hit++;m._hitAt=t;m._fh=m._fh||t;
+  texts.push({x:X+(Math.random()*16-8),y:Y-76*(m.s||1)*SZ,txt:r>0?"👢"+v:"빗나감",col:r>0?UFPC[ea]||UFPC[""]:"#c79aff",big:0,ln:lnOf(m),t0:t});
+  if(r>0){UFP.fx.push({x:X,y:Y,t0:t,ea:UFPP[ea]?ea:"",sd:UFP.n.hit});if(ea)try{fxElemTint(X,Y-monCY(m)*SZ*.5,ea,"bh",{m,t})}catch(e){}}
+  if(!(m.hp>0)){UFP.n.kill++;hplMk(m,"불 발자국 신발")}}
+/* 걸음 = 세상 걸음 (15 stepWorld) 앞 (🧣 회오리 망토와 같은 자리 · 멈춤이면 안 돎) */
+{const _w=stepWorld;stepWorld=function(t){if(UFP.L.length||ufpOn())try{if(ufpOn()&&mon&&!dead&&S.hp>0)ufpStep(t);else if(!ufpOn()){UFP.L=[];UFP.hm.clear();UFP.lx=null}}catch(e){console.error(e)}return _w.apply(this,arguments)}}
+/* ---- 그림 (코드 · 그림 담당이 발자국 그림을 주면 바꿈): 땅의 그을린 발자국 + 그 위에서 일렁이는 불꽃 · 원소 = 지금 싣는 원소 (0bake uqvEl) · 없으면 불 ---- */
+const UFPC={"":"#ff9468",fbl:"#ff7a3c",lch:"#ffe65c",ics:"#a6dcff"};/* 피해 숫자 색 */
+const UFPP={/* sc 그을림 · gl 빛 · fl 불꽃 셋 (바깥 → 속) */"":{sc:"40,18,8",gl:"255,120,40",fl:["#e8461a","#ff9a3a","#ffe2a0"]},fbl:{sc:"46,12,4",gl:"255,80,20",fl:["#c8280a","#ff6a24","#ffc070"]},lch:{sc:"40,34,6",gl:"255,220,60",fl:["#d6a400","#ffe14a","#fffbe0"]},ics:{sc:"10,26,46",gl:"120,190,255",fl:["#3c86e0","#9fd4ff","#f0faff"]}};
+function ufpGround(c,t){const U=UFP,V=UFPV,ea=uqvEl(),P=UFPP[ea],lt=FXGM.lite(),H=uqvH,gl=uqvG(P.gl);c.save();const M=c.getTransform();
+  for(const f of U.L){const q=(t-f.t0)/V.life;if(q<0||q>=1)continue;const A=Math.min(1,(t-f.t0)/90)*(q>.65?(1-q)/.35:1),ca=Math.cos(f.a),sa=Math.sin(f.a);
+    /* 그을린 발자국 (앞꿈치 + 뒤꿈치) */c.globalAlpha=.55*A;c.fillStyle="rgb("+P.sc+")";c.beginPath();c.ellipse(f.x+ca*3,f.y+sa*3*AUY,6.5,4.2*AUY+1,f.a,0,7);c.ellipse(f.x-ca*5,f.y-sa*5*AUY,4,3.4*AUY+1,f.a,0,7);c.fill();
+    /* 빛 */c.globalCompositeOperation="lighter";c.globalAlpha=.55*A*(.8+.2*Math.sin(t/90+f.sd));uqvP(c,M,gl,f.x,f.y,1,0,V.r*2.6,V.r*2.6*AUY+4);c.setTransform(M);c.globalCompositeOperation="source-over";
+    /* 불꽃 */const n=lt?1:3;for(let i=0;i<n;i++){const k=H(f.sd*3+i),u=(t/(300+140*k)+k)%1,h=(10+12*k)*Math.sin(Math.PI*u)*(1-q*.6)*A,w=3.2+2.4*k,x=f.x+(i-1)*4*ca+(k-.5)*4,y=f.y+(i-1)*4*sa*AUY;if(h<1)continue;
+      for(let j=0;j<3;j++){const z=1-j*.32;c.globalAlpha=A*(j?1:.8);c.fillStyle=P.fl[j];c.beginPath();c.moveTo(x-w*z,y);c.quadraticCurveTo(x-w*z*.7,y-h*z*.55,x+Math.sin(t/70+i+f.sd)*2,y-h*z);c.quadraticCurveTo(x+w*z*.7,y-h*z*.55,x+w*z,y);c.closePath();c.fill()}}}
+  c.restore()}
+/* 맞는 순간: 적 발밑에서 불꽃이 훅 솟음 (0.3초) */
+function ufpBurst(c,t){const U=UFP,H=uqvH,lt=FXGM.lite();U.fx=U.fx.filter(o=>t-o.t0<300&&o.t0<=t+50);if(!U.fx.length)return;c.save();
+  for(const o of U.fx){const q=Math.max(0,(t-o.t0)/300),P=UFPP[o.ea],A=1-q*q,n=lt?2:5;for(let i=0;i<n;i++){const k=H(o.sd*7+i),x=o.x+(k-.5)*22,h=(16+18*k)*Math.sin(Math.PI*Math.min(1,q*1.4+.15)),w=4+3*k;for(let j=0;j<3;j++){const z=1-j*.3;c.globalAlpha=A;c.fillStyle=P.fl[j];c.beginPath();c.moveTo(x-w*z,o.y);c.quadraticCurveTo(x-w*z*.6,o.y-h*z*.6,x,o.y-h*z);c.quadraticCurveTo(x+w*z*.6,o.y-h*z*.6,x+w*z,o.y);c.closePath();c.fill()}}}
+  c.restore()}
+/* ✨ 스킬 이펙트 투명도 (17zz fxopRun · 이 파일보다 뒤에 있어 부를 때 찾음) */
+function ufpOp(f,c,t){if(typeof fxopRun=="function")return fxopRun(f,null,[c,t]);return f(c,t)}
+{const _g=turGround;turGround=function(c,t,DL){const r=_g.apply(this,arguments);if(UFP.L.length&&!dead&&ufpOn())try{ufpOp(ufpGround,c,t)}catch(e){console.error(e)}return r}}
+{const _f=kfxDraw;kfxDraw=function(c){const r=_f.apply(this,arguments);if(UFP.fx.length)try{ufpOp(ufpBurst,c,gnow())}catch(e){console.error(e)}return r}}
+
+/* ===== 📿 마나 구슬 목걸이 (몸 칸 유니크 · 목걸이 · 누구나 · 12-22 사용자 "바로 만들어줘" · 기획 docs/기획/2026-12-21_유니크_추가.md 5절 8 · 숫자 [임시]) =====
+   뼈대 = 💫 마력 위성 (15i satStep 그대로 = 피해 키 satellite · 급 1 소환수 · 위성에 붙는 스킬·원소·🎡🌎⏫🏵️⚛️🧶 감싸기가 저절로 붙음 · 짝 목록 없음)
+   MP를 UMNV.per (통 눈금 = 화면의 MP) 쓸 때마다 구슬 하나가 UMNV.life 동안 내 둘레 (위성 원 satRd)를 돎 · 쓴 양 = 상세 능력치 "MP 쓰는 양"과 같은 셈 (15zzg MPU: regenStep 사이에 준 MP + 소환 유지비)
+   구슬 하나 = 가짜 위성 묶음 하나 (UMN.in 동안 satNo = 1 · satPos = 그 구슬 자리) · 피해 = 위성 한 번 닿음 셈 그대로 (smDm satellite) · 딜량 창 이름만 umn (_dkL · 규칙 키는 satellite 그대로)
+   안 끼면 아래 감싸기는 모두 그냥 지나감 (난수 0) · 이름 = 접두어 umn·UMN */
+const UMNV={per:30,life:10000};
+const UMN={L:[],acc:0,lv:null,lt:-1,sq:0,in:null,st:null,n:{orb:0,hit:0}};
+function umnPc(){try{return Math.round(SMT.satellite.dm*1000)/10}catch(e){return 30}}
+unqAdd({id:"umn",sl:"neck",n:"마나 구슬 목걸이",sn:"구슬",fr:"1",
+  dl:()=>["MP를 "+UMNV.per+" 쓸 때마다 빛 구슬 하나가 "+UMNV.life/1000+"초 동안 내 둘레를 돌며, 닿은 적에게 마력의 "+umnPc()+"% 피해를 줘요"],
+  get d(){return unqDL(this).join(" · ")},no:"MP를 안 쓰는 빌드면 구슬이 안 나와요"});
+DSRC.umn=["📿","마나 구슬 목걸이"];
+function umnOn(){const g=S&&S.eq&&S.eq.neck;return !!g&&g.unq==="umn"&&unqOn("umn")}
+/* 쓴 MP 세기 (15zzg MPU와 같은 식 · regenStep 사이에 준 MP (한 번에 통 하나 넘게 = 안 셈) + 소환 유지비) */
+{const _r=regenStep;regenStep=function(){let t=-1;const on=umnOn();try{if(on&&S){t=gnow();const M=Math.max(1,mmp()),m=S.mp==null?M:S.mp;if(UMN.lv!=null&&t>=UMN.lt&&t-UMN.lt<1000){const P=mpP(),d=P*(UMN.lv-m)/M;if(d>0&&d<=P)UMN.acc+=d;if(!dead&&S.hp>0&&!paused())UMN.acc+=100*smUpR()*(t-UMN.lt)/1000}}}catch(e){}
+  try{return _r.apply(this,arguments)}finally{try{if(on&&S){UMN.lv=S.mp==null?Math.max(1,mmp()):S.mp;UMN.lt=t>=0?t:gnow()}else{UMN.lv=null;UMN.acc=0}}catch(e){}}}}
+/* 구슬 하나 = 가짜 위성 묶음 (satStep이 보는 칸: k · sq · hm · t0) */
+{const _p=satPos;satPos=function(i,o,n){const u=UMN.in;if(!u)return _p.apply(this,arguments);const a=SM.sa+u.ph,R=satRd();return [PX+Math.cos(a)*R,PY+Math.sin(a)*R*SATRY,a]}}
+{const _n=satNo;satNo=function(){return UMN.in?1:_n.apply(this,arguments)}}
+{const _d=dmT;dmT=function(m,d,k){if(UMN.in&&k==="satellite"&&!_dkL)_dkL="umn";return _d.apply(this,arguments)}}
+{const _s=smNum;smNum=function(m,X,y,d,cr,col,k,t){if(UMN.in&&k==="satellite"){UMN.n.hit++;if(!cr)col="#ffd98a"}return _s.call(this,m,X,y,d,cr,col,k,t)}}
+function umnStep(t){const U=UMN,V=UMNV,dt=U.st!=null&&t>=U.st?Math.min(100*SPD,t-U.st):0;U.st=t;U.L=U.L.filter(o=>t-o.t0<V.life&&o.t0<=t+50);
+  while(U.acc>=V.per){U.acc-=V.per;U.L.push({k:"satellite",sq:"umn"+(++U.sq),t0:t,g:1,ph:null});U.n.orb++}
+  if(!U.L.length)return;
+  if(!SM.L.length){/* 15i smStep이 소환수 없으면 일찍 끝남 = 숫자·도는 각을 여기서 (같은 식) */SM.O=opSum();SM.G=gemSum();SM.as=1+aspd();SM.cc=crit();SM.cd=critD();const sp=Math.min(SATMX,SM.as*(1+(SM.O.smS||0)));SM.sr=sp;SM.sa=(SM.sa+dt/SATP*Math.PI*2*sp)%(Math.PI*2)}
+  /* 자리 = 내 구슬끼리 고르게 + 💫 구슬 사이 반 칸 · 수가 바뀌면 부드럽게 옮겨 감 */const K=U.L.length,n=satN(),of=n?Math.PI/(satNo()*n):0;
+  for(let j=0;j<K;j++){const o=U.L[j],g=of+j*Math.PI*2/K;if(o.ph==null)o.ph=g;else{const d=Math.atan2(Math.sin(g-o.ph),Math.cos(g-o.ph));o.ph+=d*Math.min(1,dt/400)}}
+  for(const o of U.L){U.in=o;try{satStep(o,t,0)}finally{U.in=null}}}
+{const _s=smStep;smStep=function(t){const r=_s.apply(this,arguments);if(UMN.L.length||umnOn())try{if(!umnOn()){UMN.L=[];UMN.acc=0}else if(S&&!dead&&S.hp>0)umnStep(t)}catch(e){UMN.in=null;console.error(e)}return r}}
+/* ---- 그림 (코드 · 그림 담당이 구슬 그림을 주면 바꿈): 금빛 구슬 + 짧은 꼬리 · 나올 때 번쩍 · 끝 0.8초 사그라짐 · 내 뒤/앞 (💫 satDraw와 같은 나눔) ---- */
+function umnDraw(c,t,L){const R=14*SZ,G=uqvG("255,206,96"),W=uqvG("255,250,226"),dir=Math.min(2,SM.sr||1),rd=satRd(),lt=FXGM.lite();c.save();c.globalCompositeOperation="lighter";c.fillStyle="#fffbe8";
+  for(const [o,P] of L){const a0=t-o.t0,sp=Math.max(0,Math.min(1,a0/450))*Math.min(1,(UMNV.life-a0)/800),z=SATZ*SZ+Math.sin(t/300+o.ph*3)*2*SZ,x=P[0],y=P[1]-z;if(!(sp>0))continue;
+    if(!lt)for(let q=3;q>=1;q--){const b=P[2]-q*.14*dir;c.globalAlpha=sp*.16*(4-q)/3;c.drawImage(G,PX+Math.cos(b)*rd-R*.75,PY+Math.sin(b)*rd*SATRY-z-R*.75,R*1.5,R*1.5)}
+    c.globalAlpha=sp;c.drawImage(G,x-R*1.2,y-R*1.2,R*2.4,R*2.4);c.globalAlpha=sp*.9;c.drawImage(W,x-R*.5,y-R*.5,R,R);c.beginPath();c.arc(x,y,2.8*SZ,0,7);c.fill();
+    if(a0<300){const k=a0/300;c.globalAlpha=1-k;c.drawImage(W,x-R*(1+2*k),y-R*(1+2*k),R*(2+4*k),R*(2+4*k))}}c.restore()}
+function umnOp(c,t,L){if(typeof fxopRun=="function")return fxopRun(umnDraw,null,[c,t,L]);return umnDraw(c,t,L)}
+{const _g=smGround;smGround=function(c,t,DL){const r=_g.apply(this,arguments);if(UMN.L.length&&!dead&&umnOn())try{const B=[],F=[];for(const o of UMN.L){if(o.ph==null)continue;const a=SM.sa+o.ph,R=satRd(),P=[PX+Math.cos(a)*R,PY+Math.sin(a)*R*SATRY,a];(P[1]<PY?B:F).push([o,P])}if(B.length)DL.push([PY-1,()=>umnOp(c,t,B)]);if(F.length)DL.push([PY+1,()=>umnOp(c,t,F)])}catch(e){console.error(e)}return r}}
+/* ---- 🔗 위성 뼈대에 붙는 스킬 (사용자 12-15 "10개 의 스킬이 다 상호작용") = 목걸이만 껴도 회색 X: 그 스킬들의 "💫 있나" 물음 (15zn yoSat · 15zp zqOn("sat"))이 목걸이를 셈 · 일 하는 곳의 "satN()>0"은 umnSat()도 셈 (15zp zqStep · 15zs zmOOn · 켜짐 불빛 HCD)
+   🛫 위성 쏘기 (yod)는 그대로 (💫 없으면 손 구슬 = 던질 위성 묶음이 있어야 하는 스킬) · 둘 = 그 스킬을 회색으로 셀 때만 (UMN.gs) */
+const UMNG=new Set(["yob","yoc","yof","zoa","zob","zqf","zqg","zqh"]);
+function umnSat(){try{return UMN.L.length>0&&umnOn()}catch(e){return false}}
+{const _x=xOffS;xOffS=function(s){if(!s||!UMNG.has(s.id)||!umnOn())return _x.apply(this,arguments);const g=UMN.gs;UMN.gs=1;try{return _x.apply(this,arguments)}finally{UMN.gs=g}}}
+{const _y=yoSat;yoSat=function(){return UMN.gs?true:_y.apply(this,arguments)}}
+{const _z=zqOn;zqOn=function(id){return UMN.gs&&id=="sat"?true:_z.apply(this,arguments)}}
+/* 카드 "지금 붙는 내 스킬" = 위에 붙는 위성 스킬도 */
+{const _f=unqFr;unqFr=function(u){const L=_f.apply(this,arguments);try{if(u&&u.id=="umn"&&S)for(const s of psEqList())if(UMNG.has(s.id)&&!psOff(s)&&!L.includes(s))L.push(s)}catch(e){}return L}}
 
 /* ===== ✉️ 우편함 (2026-12-20 · 사용자 "매주 보싱 주는거는 우편으로 수령할수 있게" · "매주 선물받는건 우편이 나은거같아" · 기획 플레이의견_2026-12-20/81_천층파밍.md 6절) · css/mail.css · 이름 mbx…
    편지 한 통 = {id, fr 보낸 이, ti 제목, tx 글, at 든 것 [[키, 수]…], dt 온 때 ms, ex 기한 ms (0 = 없음), to 받는 쪽 ("acc" 계정 / "ch" 캐릭터), ch 받는 캐릭터 번호표 (S.mailC), cl 받은 때 ms (0 = 아직)}
