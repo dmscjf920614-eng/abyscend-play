@@ -3416,6 +3416,8 @@ body.ls6 .cdx-nv .cdx-top{padding:2px 0}
 #scr3e{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;box-shadow:inset 0 0 34px 6px var(--c3,#f448)}
 #scr3e.onH{animation:scr3eh 1s ease-out forwards}
 #scr3e.onL{animation:scr3el 2s ease-out forwards}
+#scr3e.onU{animation:scr3eu 1.8s ease-out forwards;box-shadow:inset 0 0 64px 14px var(--c3,#fd48)}
+@keyframes scr3eu{0%{opacity:0}8%{opacity:1}24%{opacity:.25}38%{opacity:1}100%{opacity:0}}
 @keyframes scr3eh{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 @keyframes scr3el{0%{opacity:0}12%{opacity:1}30%{opacity:.35}45%{opacity:1}100%{opacity:0}}
 
@@ -4300,7 +4302,7 @@ body.cam .view .trc #aofb::after{content:"";position:absolute;inset:-4px -5px -2
 #rftear i,#rftear b{position:absolute;left:50%;top:-5%;width:100%;height:110%;margin-left:-50%;background:#08030f;clip-path:polygon(50% 0,38% 14%,46% 27%,30% 43%,44% 58%,34% 76%,50% 100%,62% 82%,53% 67%,70% 50%,56% 36%,66% 18%);transform:scaleX(.02);animation:rftin .24s cubic-bezier(.5,0,1,.6) forwards}
 #rftear b{background:linear-gradient(#d9a8ff,#8a3cf0 45%,#e6c8ff 55%,#7a2ce0);animation-duration:.17s}/* 보랏빛 가장자리 = 조금 큰 같은 틈 */
 #rftear.sh i{clip-path:none;transform:none;animation:none;background:radial-gradient(#1c0a34,#08030f 70%)}
-#rftear.sh b{display:none}
+#rftear.sh b{display:none}#rftear.sh{max-width:none!important;max-height:none!important;height:auto}/* main.css 가로 .sh (창 넓이 900 제한)가 같은 이름으로 붙어 넓은 가로 폰에서 오른쪽이 안 덮이던 것 막음 */
 #rftear.op{opacity:0;transform:scaleX(2.2);transition:opacity .4s ease-out,transform .4s ease-in}
 @keyframes rftin{to{transform:scaleX(4)}}
 body.rft-in #zbar,body.rft-in #clock .ztc,body.rft-in #retry,body.rft-in #lrb{display:none!important}
@@ -4355,14 +4357,14 @@ body.ls6 .adl-g{grid-template-columns:repeat(5,1fr)}
 .rfo-r.u{border-color:rgba(255,210,58,.5)}.rfo-r.u b{color:#ffd23a}
 .rfo-r.bad{color:#ff9a8a}
 .rfo-p .g8-c2{display:grid;gap:5px;align-content:start}
-body.rft-in:not(.cam) .view #camb{display:block;height:28px;min-height:28px;min-width:0;padding:0 9px;font-size:12px;white-space:nowrap}/* 🔍 멀리: 가로에서도 균열 안에만 보임 */
+body.rft-in:not(.cam) .view #camb,body.ls6:not(.cam) .view #camb{display:block;height:28px;min-height:28px;min-width:0;padding:0 9px;font-size:12px;white-space:nowrap}/* 🔍 멀리: 가로에서도 (균열 · 탑 12-21) */
 /* 저항석 그림 (06 gmIc · 글자 크기에 맞춤 · 등급 빛 = .sod .gmk와 같은 꼴) */
 .gmi{display:inline-block;width:1.1em;height:1.32em;vertical-align:-.28em;overflow:visible;pointer-events:none}
 .gmi.q1,.gmi.q2{filter:saturate(.7) brightness(.88)}.gmi.q4{filter:drop-shadow(0 0 2px var(--gc))}.gmi.q5{filter:brightness(1.1) drop-shadow(0 0 3px var(--gc))}
 /* 가로 폰 균열: 🔍 보통 = 층 칸 밑 (옆에 두면 공격 방식 3칸이 덮음) → "빈 스킬 칸" 줄도 그 옆 = 공격 방식 칸 아래 · "정예! +N%" = 층 칸 밑 오른쪽 (검수1 12-20) */
-body.ls6.rft-in:not(.cam) .view .trc #camb{position:absolute;top:calc(100% + 6px);left:0}
+body.ls6:not(.cam) .view .trc #camb{position:absolute;top:calc(100% + 6px);left:0}
 body.ls6 .view .trc #flpp{left:0;right:auto;top:calc(100% + 8px)!important;text-align:left}/* 탑에서도 공격 방식 칸과 겹쳤음 */
-body.ls6.rft-in .view .trc #flpp{left:auto;right:0;text-align:right}
+body.ls6 .view .trc #flpp{left:auto;right:0;text-align:right}/* 🔍 단추가 층 칸 밑 왼쪽 → 탑도 오른쪽 (12-21) */
 /* 세로: "정예! +N%" = 빈 스킬 칸 줄 아래 (막대 왼쪽은 좁은 폰에서 체력 칸·물약에 닿음 12-21) · 높이 = 09 flPop */
 body.lyP .view .trc #flpp.el{left:0;right:auto;text-align:left}
 body.lyP.rft-in .view .trc #flpp.el{left:auto;right:100%;text-align:right}/* 균열은 층 칸이 좁아 오른쪽 단추 (절전 · AI 오프라인)에 닿음 → 왼쪽으로 */
@@ -5192,10 +5194,10 @@ function zSub(f){const L=ZSUB[zOf(f)];return L?L[zSg(f)]:null}
 /* 손님/정찰병 = [그림 키, 비율, 정찰병?, [이름, 그림, 색 0 고정]] · 이름은 원래 구역 몬스터 이름 (04 MSPZ) · 그 단계에서만 그 그림 1장 더 불러옴 (04 mspZ) */
 function zGst(f){const s=zSub(f),g=s&&s[3];if(!g)return null;let n=g[0];for(const k in MSPZ){const p=MSPZ[k].find(q=>q[1]==g[0]);if(p){n=p[0];break}}return [g[0],g[1],g[2]||0,[n,g[0],0]]}
 /* 단계 배경 덧칠 (makeFloor 안, 그림 한 번 만들 때만): 색 한 겹(multiply = 노을·밤 / lighter = 빛) + 아래·위 빛 + 가장자리 어둡게 */
-function zsTint(f,G,y0){y0=y0||0;const w=W*2,h=H*2,ca=s=>{const p=s.split(",");return [p.slice(0,3).join(","),+p[3]]};
-  if(G.c){f.globalCompositeOperation=G.m||"multiply";f.fillStyle="rgba("+G.c+","+(G.a==null?1:G.a)+")";f.fillRect(0,y0,w,h-y0);f.globalCompositeOperation="source-over"}
-  for(const [s,top] of [[G.bt,0],[G.tp,1]]){if(!s)continue;const [c3,a]=ca(s),g=f.createLinearGradient(0,top?0:h*.5,0,top?h*.5:h);g.addColorStop(top?1:0,"rgba("+c3+",0)");g.addColorStop(top?0:1,"rgba("+c3+","+a+")");f.globalCompositeOperation="lighter";f.fillStyle=g;f.fillRect(0,y0,w,h-y0);f.globalCompositeOperation="source-over"}
-  if(G.vg){const g=f.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,Math.hypot(w,h)/2);g.addColorStop(0,"rgba(0,0,8,0)");g.addColorStop(1,"rgba(0,0,8,"+G.vg+")");f.fillStyle=g;f.fillRect(0,y0,w,h-y0)}}
+function zsTint(f,G,y0,y1){y0=y0||0;const w=W*2,h=H*2,h1=y1||h,ca=s=>{const p=s.split(",");return [p.slice(0,3).join(","),+p[3]]};
+  if(G.c){f.globalCompositeOperation=G.m||"multiply";f.fillStyle="rgba("+G.c+","+(G.a==null?1:G.a)+")";f.fillRect(0,y0,w,h1-y0);f.globalCompositeOperation="source-over"}
+  for(const [s,top] of [[G.bt,0],[G.tp,1]]){if(!s)continue;const [c3,a]=ca(s),g=f.createLinearGradient(0,top?0:h*.5,0,top?h*.5:h);g.addColorStop(top?1:0,"rgba("+c3+",0)");g.addColorStop(top?0:1,"rgba("+c3+","+a+")");f.globalCompositeOperation="lighter";f.fillStyle=g;f.fillRect(0,y0,w,h1-y0);f.globalCompositeOperation="source-over"}
+  if(G.vg){const g=f.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,Math.hypot(w,h)/2);g.addColorStop(0,"rgba(0,0,8,0)");g.addColorStop(1,"rgba(0,0,8,"+G.vg+")");f.fillStyle=g;f.fillRect(0,y0,w,h1-y0)}}
 const ZGS=1.25;/* 👑 구역 주인: 크기 ×1.25 */
 /* 📈 매끄러운 곡선 (2026-11-25, 게시판 앱까지_순서/8_1000층기준.md "매끄러운 곡선"): 100층 ×1 → 1000층 꼭대기, 층 따라 이어지게 오름 (계단 X), 1000층 뒤는 그대로
    MCV = 모든 몹 체력 배수 (보통·문지기·정예·보스, 새싹·보스 부하는 부모·mkMon을 따라감) 100층 ×1 → 1000층 ×4.4 · ZGB = 구역 주인 체력 덤 100층 ×1 → 1000층 ×3.0 ([임시] 2026-11-25 ×2.5→×3.0) (07 mkMon·monHA 두 곳 같이) */
@@ -5252,12 +5254,12 @@ const ZM=["","#9fd0a8","#b898e0","#e8967a","#9ad0e8","#b8c890","#e8d0a0","#c8c8e
 /* 바닥 그림: z = 구역 id(0~9, 01 ZT), cyc = 회차(0부터) → 회차마다 조금씩 어둡게. BGX = 배경 자르기 값(횃불 위치 계산용) */
 function makeFloor(z,cyc){cyc=cyc||0;const SI=bgsUse(z),sOk=imgOk(SI);if(!sOk){bgzReq(z);if(!BGZ[z])artReq(BG)}else if(BGZ[z]&&BGZ[z]._rq)bgzMk(z);{const fl=dFl(),nx=zNx(z),pre=nx!=z&&zOf(fl)==z&&zE(fl)-fl<=3;/* 마지막 구역(심연)은 다음 구역 = 자기 → 미리 받기 안 함 (예전: 받기→onload→makeFloor→놓아주기→받기 끝없이 = 997층~ 페이지 load가 안 끝남, 2026-11-12) */if(pre)artLater(()=>bgzReq(nx));for(const k in BGZ)if(+k!=z&&!(pre&&+k==nx)&&BGZ[k]._rq)bgzMk(+k)}const c=document.createElement("canvas");c.width=W*2;c.height=H*2;BGX=null;const ZI=sOk?SI:BGZ[z],own=!!(ZI&&imgOk(ZI)),I=own?ZI:BG;
   /* 🏛️ 뒷벽 (맵 시안 D, 사용자 12-09 "1"): pt(f,y0) = 바닥 그림 칠하기 · y0 = 0 → 전장 그림 (예전과 같은 값) · y0 < 0 → 전장 위 (지금 잘라 버리는 그림 윗부분) = 세로 카메라의 뒷벽 띠 (flWall) */
-  const pt=(f,y0)=>{const h2=H*2-y0;f.fillStyle="#0b0907";f.fillRect(0,y0,W*2,h2);if(!imgOk(I))return;const r=W/H,br=I.naturalWidth/I.naturalHeight;if(r<=br){const sw=I.naturalHeight*r,sx=(I.naturalWidth-sw)/2;f.drawImage(I,sx,0,sw,I.naturalHeight,0,0,W*2,H*2);if(y0<0){f.save();f.scale(1,-1);f.drawImage(I,sx,0,sw,I.naturalHeight*-y0/(H*2),0,0,W*2,-y0);f.restore()}/* 🏛️ 그림이 전장보다 옆으로 넓으면 (위에 잘라 낸 몫이 없음) 뒷벽 띠 = 그림 맨 윗부분을 거울로 (예전 = 무늬 없는 어두운 색 · 큰 검수 12-09) */if(!y0)BGX={bg:1,sx,sy:0,k:W/sw}}else{const sh=I.naturalWidth/r,sy=Math.max(0,(I.naturalHeight-sh)*.5),q=W*2/I.naturalWidth,e=Math.max(y0/q,-sy);f.drawImage(I,0,sy+e,I.naturalWidth,sh-e,0,e*q,W*2,H*2-e*q);if(!y0)BGX={bg:1,sx:0,sy,k:W/I.naturalWidth}}if(!y0){BGX.z=own?z:-1;BGX.sg=sOk?zSg(dFl()):0}
+  const pt=(f,y0,y1)=>{y1=y1||H*2;const h2=y1-y0;let V=null;f.fillStyle="#0b0907";f.fillRect(0,y0,W*2,h2);if(!imgOk(I))return V;/* y1 > H*2 = 전장 아래도 (🔍 멀리 · 17zr_tower_far) · 돌려주는 값 V = 그림이 실제로 덮은 [위, 아래] (캔버스 px) */const r=W/H,br=I.naturalWidth/I.naturalHeight;if(r<=br){const sw=I.naturalHeight*r,sx=(I.naturalWidth-sw)/2;f.drawImage(I,sx,0,sw,I.naturalHeight,0,0,W*2,H*2);if(y0<0){f.save();f.scale(1,-1);f.drawImage(I,sx,0,sw,I.naturalHeight*-y0/(H*2),0,0,W*2,-y0);f.restore()}if(y1>H*2){const hs=I.naturalHeight*(y1-H*2)/(H*2);f.save();f.translate(0,H*4);f.scale(1,-1);f.drawImage(I,sx,I.naturalHeight-hs,sw,hs,0,H*4-y1,W*2,y1-H*2);f.restore()}V=[y0,y1];/* 🏛️ 그림이 전장보다 옆으로 넓으면 (위에 잘라 낸 몫이 없음) 뒷벽 띠 = 그림 맨 윗부분을 거울로 (예전 = 무늬 없는 어두운 색 · 큰 검수 12-09) */if(!y0)BGX={bg:1,sx,sy:0,k:W/sw}}else{const sh=I.naturalWidth/r,sy=Math.max(0,(I.naturalHeight-sh)*.5),q=W*2/I.naturalWidth,e=Math.max(y0/q,-sy),b=Math.max(0,Math.min((y1-H*2)/q,sy));f.drawImage(I,0,sy+e,I.naturalWidth,sh-e+b,0,e*q,W*2,H*2-e*q+b*q);V=[e*q,H*2+b*q];if(!y0)BGX={bg:1,sx:0,sy,k:W/I.naturalWidth}}if(!y0){BGX.z=own?z:-1;BGX.sg=sOk?zSg(dFl()):0}
     {const dk=sOk?BGSD[z][BGX.sg-1]:BGD[z];if(own&&dk){f.fillStyle="rgba(0,0,0,"+dk+")";f.fillRect(0,y0,W*2,h2)}}if(z>0&&!own){f.globalCompositeOperation="multiply";f.fillStyle=ZM[z];f.fillRect(0,y0,W*2,h2);f.globalCompositeOperation="source-over"}
-    {const fl=dFl(),sb=!sOk&&S&&zOf(fl)==z?zSub(fl):null;if(sb&&sb[4])zsTint(f,sb[4],y0)}/* 🌅 구역 안 단계 분위기 (2026-11-12): 바닥 그림 만들 때 한 번만 */
-    if(z==3){const g=f.createLinearGradient(0,H*1.3,0,H*2);g.addColorStop(0,"rgba(255,90,20,0)");g.addColorStop(1,"rgba(255,110,30,.22)");f.globalCompositeOperation="lighter";f.fillStyle=g;f.fillRect(0,H*1.3,W*2,H*.7);f.globalCompositeOperation="source-over"}
+    {const fl=dFl(),sb=!sOk&&S&&zOf(fl)==z?zSub(fl):null;if(sb&&sb[4])zsTint(f,sb[4],y0,y1)}/* 🌅 구역 안 단계 분위기 (2026-11-12): 바닥 그림 만들 때 한 번만 */
+    if(z==3){const g=f.createLinearGradient(0,H*1.3,0,H*2);g.addColorStop(0,"rgba(255,90,20,0)");g.addColorStop(1,"rgba(255,110,30,.22)");f.globalCompositeOperation="lighter";f.fillStyle=g;f.fillRect(0,H*1.3,W*2,y1>H*2?y1-H*1.3:H*.7);f.globalCompositeOperation="source-over"}
     if(z==8&&own){f.globalCompositeOperation="saturation";f.fillStyle="rgba(128,128,128,.25)";f.fillRect(0,y0,W*2,h2);f.globalCompositeOperation="source-over";f.fillStyle="rgba(255,255,255,.1)";f.fillRect(0,y0,W*2,h2)}/* 🏰 그림자 성채 바닥 (12-09 큰 검수 B4 · 월드): 몹 몸(밝기 약 30)과 바닥(약 38)이 같은 어두운 보라라 묻힘 → 바닥만 채도 25% 빼고 밝게 10% (띠 밝기 38 → 약 60) · 바닥 그림 만들 때 한 번 = 매 프레임 비용 0 */
-    if(cyc>0){const d=Math.min(.28,.06*cyc);f.fillStyle="rgba(8,8,24,"+d+")";f.fillRect(0,y0,W*2,h2);const g=f.createRadialGradient(W,H,H*.6,W,H,Math.hypot(W,H));g.addColorStop(0,"rgba(0,0,10,0)");g.addColorStop(1,"rgba(0,0,10,"+Math.min(.5,d*1.8)+")");f.fillStyle=g;f.fillRect(0,y0,W*2,h2)}};
+    if(cyc>0){const d=Math.min(.28,.06*cyc);f.fillStyle="rgba(8,8,24,"+d+")";f.fillRect(0,y0,W*2,h2);const g=f.createRadialGradient(W,H,H*.6,W,H,Math.hypot(W,H));g.addColorStop(0,"rgba(0,0,10,0)");g.addColorStop(1,"rgba(0,0,10,"+Math.min(.5,d*1.8)+")");f.fillStyle=g;f.fillRect(0,y0,W*2,h2)}return V};
   pt(c.getContext("2d"),0);flWall(pt);return c}
 /* 🏛️ 뒷벽 띠 (맵 시안 D, 사용자 12-09): 세로 카메라(15n)는 전장을 WALLT만큼 아래로 내려 보여 주고, 그 위 빈 곳에 이 띠(전장 y -WALLT~+1 의 그림)를 깔아 줌 · 띠는 #cv 뒤 (1칸 겹침 = 이음새 틈 없음) · 가로는 안 씀 (css #cvwl)
    맵 그림만 (몹·효과·불빛은 전장 캔버스에만 그려짐) · 바닥 그림 만들 때 한 번만 칠함 = 매 프레임 비용 0 */
@@ -5285,7 +5287,8 @@ function save(){try{hdFix();skpSync();eqpSync()}catch(e){}S.t=Date.now();try{loc
 const SVK=1000;let _svT=0,_svTm=0;function saveK(){const n=performance.now();if(n-_svT>=SVK){_svT=n;save()}else if(!_svTm)_svTm=setTimeout(()=>{_svTm=0;_svT=performance.now();save()},SVK-(n-_svT))}
 const CSA=()=>{const l=(S&&S.lv||1)-1;return 1.1*l+.0011*Math.pow(l,2.2)},CSD=()=>{const l=(S&&S.lv||1)-1;return .9*l+.0015*Math.pow(l,2.2)},CSH=()=>{const l=(S&&S.lv||1)-1;return (6*l+.009*Math.pow(l,2.2))*CL().hp/80};
 const TH2AT=1.5;/* 🗡️ 두손검 특성 ① 공격력 ×TH2AT = 최종 공격력(atkS)에 곱함 (2026-11-10 스킬 기준 C1: 📖 마도서 MP ×1.5·🗼 석궁 사거리 ×1.5와 같은 셈 · 예전엔 장비를 만들 때 무기 칸에만 곱해 실제 +10%였음 → 07 v2hF 한 번 옮기기) */
-const atk0=()=>Math.floor((4+eqSum().atk+CSA()+tr("atk")*trU("atk"))*CL().am*(1+lvB()+tb("atk")+gemSum().atk+opSum().atkP+mcvA())*soM("a")),def0=()=>Math.floor((4+CL().df+eqSum().def+CSD()+tr("def")*trU("def"))*(1+lvB()+.03*psk("shield")+gemSum().def+opSum().defP)*soM("d")),atkS=()=>atk0(),/* (2026-11-15 무기 본연) 🗡️ 두손검 공격력 ×1.5 없앰 → 두손 무기 = 장비 두 개 몫 (02 istats) · TH2AT는 옛 저장 옮기기(07 v2hF)만 씀 */atk=()=>{const b=atkS();return Math.floor(b+vowAtk(b))},def=()=>def0(),mhp=()=>Math.floor((CL().hp+eqSum().hp+CSH()+tr("hp")*trU("hp"))*(1+lvB()+tb("hp")+.02*psk("tough")+gemSum().hp+opSum().hpP)*soM("h")),needL=l=>Math.floor(XPK(l)*(l<=LVEN?LVE:1)*(40*Math.pow(l,2.3)+5)),need=()=>needL(S.lv),CRC=.9,critRaw=O=>CL().cr+.02+tb("crit")+bufOn("fc")+gemSum().crit+(O||opSum()).critR+trCc(),crit=()=>Math.min(CRC,critRaw());/* 🦅 치명 확률은 CRC(90%)까지 · 넘친 몫 = 치명 피해 1:1 (05 critD, 사용자 2026-11-08) */
+/* ⚔ 특성 = 직업 몫 밖 (개발 12-21 · 기획 2026-12-21_능력치_이름_fable "적힌 대로 들어감" [임시]): 마법사도 한 점 = 공격력 +2 (옛 ×0.4) · 🔮 특성 (03 mmp)과 같은 꼴 */
+const atk0=()=>Math.floor(((4+eqSum().atk+CSA())*CL().am+tr("atk")*trU("atk"))*(1+lvB()+tb("atk")+gemSum().atk+opSum().atkP+mcvA())*soM("a")),def0=()=>Math.floor((4+CL().df+eqSum().def+CSD()+tr("def")*trU("def"))*(1+lvB()+.03*psk("shield")+gemSum().def+opSum().defP)*soM("d")),atkS=()=>atk0(),/* (2026-11-15 무기 본연) 🗡️ 두손검 공격력 ×1.5 없앰 → 두손 무기 = 장비 두 개 몫 (02 istats) · TH2AT는 옛 저장 옮기기(07 v2hF)만 씀 */atk=()=>{const b=atkS();return Math.floor(b+vowAtk(b))},def=()=>def0(),mhp=()=>Math.floor((CL().hp+eqSum().hp+CSH()+tr("hp")*trU("hp"))*(1+lvB()+tb("hp")+.02*psk("tough")+gemSum().hp+opSum().hpP)*soM("h")),needL=l=>Math.floor(XPK(l)*(l<=LVEN?LVE:1)*(40*Math.pow(l,2.3)+5)),need=()=>needL(S.lv),CRC=.9,critRaw=O=>CL().cr+.02+tb("crit")+bufOn("fc")+gemSum().crit+(O||opSum()).critR+trCc(),crit=()=>Math.min(CRC,critRaw());/* 🦅 치명 확률은 CRC(90%)까지 · 넘친 몫 = 치명 피해 1:1 (05 critD, 사용자 2026-11-08) */
 function addAp(k,n){n=Math.min(n,S.ap||0);if(n<1)return;S[k]+=n;S.ap-=n;if(k=="vit")S.hp+=n*CL().hpp;save();render()}
 /* 벽 "단단함" B안 (사용자 OK 2026-11-04, docs/밸런스/2026-11-04_벽_단단함.md · 숫자 임시, 측정 뒤 이 3개만 고치면 됨)
    WTHF 필드 체력 배수 · WTHB 보스·문지기 체력 배수 더(합 WTHF×WTHB = ×8.5) · WTAK 몬스터 공격의 층 항(예전 0.03 → 공격은 MFa, 체력·골드·경험치는 MF 그대로) */
@@ -5313,6 +5316,10 @@ const SL={hat:["모자","🪖","투구"],ear:["귀고리","💠","귀고리"],ne
 /* 장비 칸 5열×3줄 (2026-11-02 상세 능력치가 한눈에 보이게 줄임): 캐릭터 그림은 왼쪽 위 2×2, 무기·방패·모자 / 상의·하의·망토 / 장갑·신발·반지·목걸이·귀걸이 */
 const EPOS={weapon:"1/3",shield:"1/4",hat:"1/5",top:"2/3",bottom:"2/4",cape:"2/5",glove:"3/1",shoe:"3/2",ring:"3/3",neck:"3/4",ear:"3/5"};
 const ZP=["초보자의","숲의","고대","용의","심연의","천공의","신화의","태초의"],GM=[1,1.3,1.7,2.2,2.8,3.5],SN={atk:"공격력",def:"방어력",hp:"최대 HP",mp:"마력"},INVMAX=100;
+/* 장비 큰 숫자 이름 + 괄호 작은 몫 (개발 12-21 · 사용자 "기획의견 추천대로" = 기획 2026-12-21_능력치_이름_fable 1안): 장비 "공격력" 숫자는 직업 몫 (03 CLS am·mg)으로 공격력·마력에 나뉨 → 큰 쪽 이름 + 괄호 = 작은 쪽 진짜 숫자 (%들 앞 바탕)
+   기사·궁수 장비 "공격력 +120 (마력 +48)" · 마법사 장비 "마력 +120 (공격력 +48)" · 괄호는 그 장비의 직업 (it.c · 없으면 지금 직업) · 오브 "마력"·방어·HP 줄은 그대로 */
+function snC(it){return CLS[(it&&it.c)||(S&&S.cls)||"knight"]||CLS.knight}function snK(k,it){const c=snC(it);return k=="atk"&&c.mg>c.am?SN.mp:SN[k]}
+function snXt(k,v,it){if(k!="atk"||!(v>0))return "";const c=snC(it),m=c.mg>c.am,s=m?c.am:c.mg;return s>0?" ("+(m?SN.atk:SN.mp)+" +"+Math.floor(v*s).toLocaleString()+")":""}function snX(k,v,it){const t=snXt(k,v,it);return t?' <span class="tsb">'+t.slice(1)+'</span>':""}
 const BASE={weapon:{atk:4},shield:{def:2,atk:1},hat:{def:2,hp:5},top:{def:3,hp:8},bottom:{def:2,hp:5},glove:{def:1,atk:1},shoe:{def:1,hp:5},cape:{def:1,hp:5},ring:{atk:1,hp:3},neck:{atk:1,hp:8},ear:{atk:1,def:1}};
 const MAT=[["고블린의 송곳니",4,"🦷"],["이끼 낀 경첩",10,"🔩"],["저주받은 자물쇠",25,"🔒"],["용비늘 조각",60,"🐉"]];
 let invTab="eq",tip=null,eqSig="",tipSig="";
@@ -5343,7 +5350,8 @@ const WPTC={knight:"#ffd77a",archer:"#c8ff7a",mage:"#9fd0ff"};
    두손 무기(WT2 = 두손검·석궁·마도서) = 장비 두 개 몫: istats가 그 무기 티어·등급으로 보조 장비 몫(OHB·ohMp)을 더함 (저장 숫자는 그대로 → 옛 무기도 같이) + 옵션 1줄 더 (10 rollOps0) */
 const WT2={"2h":1,cb:1,bk:1},OHB={knight:{def:3},archer:{atk:2},mage:{}},OBMK=.4/* [TEMP] 오브 MP 크기 */;
 function ipw(it){return it.f?GF(it.f):(it.z||0)+1}
-function ohMpV(pw,g){return Math.floor(MPB.shield*Math.pow(pw,MPE)*(GM[g]||1)*OBMK)}
+/* 🔮 오브·📖 마도서 몫 마력 (개발 12-21 · 사용자 "1" = 기획 2026-12-21_마법사_마력_뿌리 A): 옛 MP 통 곡선 (장비 힘^1.5) → 다른 장비와 같은 장비 힘^1 (1층 값 그대로) · 줄어든 몫은 03 mmp 마법사 배수 MGMUL */
+function ohMpV(pw,g){return Math.floor(MPB.shield*pw*(GM[g]||1)*OBMK)}
 function ohMp(it){return it&&it.sl=="shield"&&(it.c||"knight")=="mage"?ohMpV(ipw(it),it.g||0):0}
 function ohSh(it){const c=it.c||"knight",b=OHB[c]||{},pw=ipw(it),g=GM[unqG(it)]||1,r={atk:0,def:0,mp:0};for(const k of["atk","def"])if(b[k])r[k]=Math.floor(b[k]*pw*g*.8);if(c=="mage")r.mp=ohMpV(pw,unqG(it));return r}
 /* 🌟 유니크 (15zzzu · it.unq) = 등급 5 금색이지만 숫자 셈은 전설 (4) · 그때그때 셈하는 곳 (ohSh 두손 무기 보조 몫 · imp) = 이 등급 */
@@ -5354,7 +5362,7 @@ function starRow(n){let st="";for(let i=0;i<MAXE;i++)st+=(i&&i%5==0?" ":"")+(i>=
 function hdSW(){return !!(S&&S.eq&&S.eq.weapon&&hdNo())}
 function slotBX(sl,n){return sl=="shield"&&hdSW()?slotB("weapon",n,S.eq.weapon):slotB(sl,n)}
 function hdStar(){const n=slv("shield");return n&&hdSW()?'<em class="hdst">★'+n+'→무기</em>':''}
-function starUI(sl,has){const n=slv(sl),mx=n>=MAXE,c=scost(sl),A=slotBX(sl,n),B=mx?A:slotBX(sl,n+1),f=v=>v.toLocaleString(),row=(k,l)=>(A[k]||B[k])?'<div class="spv"><span>'+l+'</span><b>+'+f(A[k])+'</b>'+(mx?'':'<i>▶</i><b class="up">+'+f(B[k])+'</b><em>(+'+f(B[k]-A[k])+')</em>')+'</div>':'';const ru=stA&&stA.sl==sl;return '<div class="tsep"></div>'+(ru?'<div class="emsg ok">⚡ 자동 → '+stA.t+'성 · '+stA.k+'번째 · −'+f(stA.sp)+'G</div>':'')+(encMsg?'<div class="emsg '+(encMsg[1]?"ok":"bad")+'">'+encMsg[0]+'</div>':'')+'<div class="tcmp">'+SL[sl][0]+' 슬롯 성급 <b style="color:#ffd23a">'+n+'성</b> · 장비를 바꿔도 유지<br>'+(sl=="shield"&&hdSW()?'<b style="color:#ffd77a">두 손 무기: 무기에 더해져요</b> (무기 별 강화가 한 번 더)<br>무기 ':'장비 ')+'능력치 <b style="color:#fff">+'+Math.round(starPct(n)*100)+'%</b>'+(mx?'':' → <b style="color:#7dffb0">+'+Math.round(starPct(n+1)*100)+'%</b>')+'<br>'+(mx?"최대 강화 달성":(n+1)+"성 도전 · "+stPctH(sl,n)+"<br><small style='color:var(--mut)'>"+stRuleTx(n)+"</small>"+stBarH(sl)+stMtH(sl))+'</div><div class="spvw"><div class="spvh">강화 보너스 '+(mx?'(현재)':'(현재 ▶ 성공 시)')+'</div>'+row("atk","공격력")+row("def","방어력")+row("hp","최대 HP")+row("mp","마력")+'</div><div class="tbtn">'+(has?'<button class="btn" data-act="unequip">해제</button>':'')+'<button class="btn" data-act="star"'+(mx||stNo(sl)||ru?" disabled":"")+'>'+(mx?"MAX":"⭐ 성급 강화"+(n<10?" "+c.toLocaleString()+"G":'<span class="st-c">'+stMtS(sl)+'</span>'))+'</button>'+(n>=STAUM&&!ru?'':'<button class="btn sta'+(ru?' on':'')+'" data-act="stauto"'+(!ru&&stNo(sl)?" disabled":"")+'>'+(ru?"■ 멈춤":"⚡ 자동")+'</button>')+'</div>'}
+function starUI(sl,has){const n=slv(sl),mx=n>=MAXE,c=scost(sl),A=slotBX(sl,n),B=mx?A:slotBX(sl,n+1),f=v=>v.toLocaleString(),row=(k,l)=>(A[k]||B[k])?'<div class="spv"><span>'+l+'</span><b>+'+f(A[k])+'</b>'+(mx?'':'<i>▶</i><b class="up">+'+f(B[k])+'</b><em>(+'+f(B[k]-A[k])+')</em>')+'</div>':'';const ru=stA&&stA.sl==sl;return '<div class="tsep"></div>'+(ru?'<div class="emsg ok">⚡ 자동 → '+stA.t+'성 · '+stA.k+'번째 · −'+f(stA.sp)+'G</div>':'')+(encMsg?'<div class="emsg '+(encMsg[1]?"ok":"bad")+'">'+encMsg[0]+'</div>':'')+'<div class="tcmp">'+SL[sl][0]+' 슬롯 성급 <b style="color:#ffd23a">'+n+'성</b> · 장비를 바꿔도 유지<br>'+(sl=="shield"&&hdSW()?'<b style="color:#ffd77a">두 손 무기: 무기에 더해져요</b> (무기 별 강화가 한 번 더)<br>무기 ':'장비 ')+'능력치 <b style="color:#fff">+'+Math.round(starPct(n)*100)+'%</b>'+(mx?'':' → <b style="color:#7dffb0">+'+Math.round(starPct(n+1)*100)+'%</b>')+'<br>'+(mx?"최대 강화 달성":(n+1)+"성 도전 · "+stPctH(sl,n)+"<br><small style='color:var(--mut)'>"+stRuleTx(n)+"</small>"+stBarH(sl)+stMtH(sl))+'</div><div class="spvw"><div class="spvh">강화 보너스 '+(mx?'(현재)':'(현재 ▶ 성공 시)')+'</div>'+row("atk",snK("atk",S.eq&&S.eq[sl]))+row("def","방어력")+row("hp","최대 HP")+row("mp","마력")+'</div><div class="tbtn">'+(has?'<button class="btn" data-act="unequip">해제</button>':'')+'<button class="btn" data-act="star"'+(mx||stNo(sl)||ru?" disabled":"")+'>'+(mx?"MAX":"⭐ 성급 강화"+(n<10?" "+c.toLocaleString()+"G":'<span class="st-c">'+stMtS(sl)+'</span>'))+'</button>'+(n>=STAUM&&!ru?'':'<button class="btn sta'+(ru?' on':'')+'" data-act="stauto"'+(!ru&&stNo(sl)?" disabled":"")+'>'+(ru?"■ 멈춤":"⚡ 자동")+'</button>')+'</div>'}
 function th2(){return !!(S&&S.eq&&S.eq.weapon&&S.eq.weapon.wt=="2h")}
 /* ⚔️ 칼 길이·칼 폭 = 무기 "종류"에 붙는 성질 (사용자 2026-11-06 "한손검 무기의 크기와 길이를 원초적으로 설계", 숫자 임시) · 아이템마다 X → 저장 변화 없음
    L 칼 길이 = 닿는 거리(기사 서는 거리·공격 사거리) · h 칼 폭 = 베는 부채꼴 반각(🌙 검의 기운) · w 화면 글 · 스킬은 이 숫자에 비례만 (12 swRch·hRange 15) */
@@ -5411,7 +5419,9 @@ function stGear(k){k=k||S.cls;if(!k||!S.eq)return 0;S.stg=S.stg||{};if(S.stg[k])
 /* 시작 때 두 번째 무기(기사 두손검·궁수 석궁·마법사 마도서) 노말 1개를 가방에 (사용자 2026-11-02, 직업마다 한 번, 예전 저장도) */
 const STW={knight:["2h","두손검"],archer:["cb","석궁"],mage:["bk","마도서"]};
 function stWpn(k){k=k||S.cls;if(!k||!STW[k]||!S.inv)return 0;S.stw=S.stw||{};if(S.stw[k])return 0;S.stw[k]=1;const it=starter("weapon");it.c=k;it.wt=STW[k][0];it.n="초보자의 "+STW[k][1];S.inv.push(it);return it}
-function giveItem(it){/* _ptK = 🎲 천장 장비는 자동 분해·가방 가득 무시 (100칸을 넘어도 들어감) */const pk=window._ptK||!!it.unq/* 🌟 유니크 = 자동 분해·가방 가득도 안 함 (15zzzu) */;if(!pk&&(S.adis??-1)>=it.g){const v=dsVal(it);addShard(v);log("🔨 "+iname(it)+" 자동 분해 (⚙️ +"+v+")","g");return}if(!pk&&S.inv.length>=INVMAX){const v=dsVal(it);addShard(v);log("가방이 가득 차 "+iname(it)+" 자동 분해 (⚙️ +"+v+")","g");return}if(it.g>=4)S.leg=(S.leg||0)+1;S.inv.push(it);log(iname(it)+" 획득!","g");addText(MX,MY-50,GN[it.g]+" "+SL[it.sl][0]+"!",GC[it.g],250)}
+/* 🔨 자동 분해 등급에 걸리나 · 전설 이하 (S.adis 4) = 전설은 17zr 전설 자동 분해 길 (남길 까닭 · 사용자 12-21 "전설 이하 장비 분해는 왜 안넣어줬음?") */
+function adisHit(it){const a=S.adis??-1;return a>=it.g&&!(it.g==4&&a==4)}
+function giveItem(it){/* _ptK = 🎲 천장 장비는 자동 분해·가방 가득 무시 (100칸을 넘어도 들어감) */const pk=window._ptK||!!it.unq/* 🌟 유니크 = 자동 분해·가방 가득도 안 함 (15zzzu) */;if(!pk&&adisHit(it)){const v=dsVal(it);addShard(v);log("🔨 "+iname(it)+" 자동 분해 (⚙️ +"+v+")","g");return}if(!pk&&S.inv.length>=INVMAX){const v=dsVal(it);addShard(v);log("가방이 가득 차 "+iname(it)+" 자동 분해 (⚙️ +"+v+")","g");return}if(it.g>=4)S.leg=(S.leg||0)+1;S.inv.push(it);log(iname(it)+" 획득!","g");addText(MX,MY-50,GN[it.g]+" "+SL[it.sl][0]+"!",GC[it.g],250)}
 function moveGems(old,it){const r={m:0,b:0};if(!old||!old.so||!it)return r;const q=old.so.filter(Boolean);if(!q.length)return r;old.so=old.so.map(()=>null);it.so=(it.so||[]).map(x=>{if(x||!q.length)return x;r.m++;return q.shift()});q.forEach(g=>{addGem(g.gk,g.gg);r.b++});gemDirty();return r}
 function mvLog(r){if(r.m||r.b)log("💎 보석 자동 이동 "+r.m+"개"+(r.b?" · 소켓 부족으로 "+r.b+"개는 보석함으로":""),"o")}
 function withMoved(it){const old=S.eq[it.sl];if(!old||old===it||!old.so||!old.so.some(Boolean))return it;const c=JSON.parse(JSON.stringify(it)),q=old.so.filter(Boolean).map(x=>Object.assign({},x));c.so=(c.so||[]).map(x=>x||(q.length?q.shift():null));return c}
@@ -5476,13 +5486,13 @@ function FST(){return {atk:atkNoVow(),def:def(),hp:mhp(),mp:mmp()}}
 function itemCard(it,cmp,sl){const n=sl?slv(sl):0,req=ireq(it);
   let h=(sl?starRow(n):'')+'<div class="tn" style="color:'+GC[it.g]+'">'+it.n+(n?" (+"+n+")":"")+'</div><div class="tg">('+GN[it.g]+' 아이템)</div>'+(sl&&eqOff(sl)?'<div class="tg" style="color:#ff8a7a">⛔ '+(eqOff(sl)=="두손검"?"두손검 착용 중 — 꺼짐":eqOff(sl)+" — 꺼짐")+'</div>':'');
   h+='<div class="tb"><div class="tic g'+it.g+'">'+iic(it)+'</div><div class="treq">티어 : <b style="color:#ffd23a">'+tierTxt(it)+'</b><br>'+SL[it.sl][0]+(it.sl!="weapon"?"":" · "+wtNmI(it))+(it.c?' · <b'+(clsOk(it)?'':' style="color:#ff5a5a"')+'>'+CLS[it.c].n+'</b>':'')+(it.sl=="weapon"?'<br><span style="color:'+WPTC[it.c||"knight"]+'">'+wpTx(it)+'</span>':'')+(ubOf(it)=="ac"?'<br><span style="color:#ffd59a">🗼 저격 석궁 고유옵션 · 저격 석궁일 때만 고유옵션 활성</span>':ubOf(it)=="a"?'<br><span style="color:#c8ff7a">🏹 궁수(활) 고유옵션 · 활일 때만 고유옵션 활성</span>':ubOf(it)=="mt"?'<br><span style="color:#d2b4ff">📖 마도서 마법사 고유옵션 (소환) · 마도서일 때만 고유옵션 활성</span>':ubOf(it)=="mo"?'<br><span style="color:#9fd0ff">🔮 오브 마법사 고유옵션 (원소) · 지팡이 + 오브일 때만 고유옵션 활성</span>':ubOf(it)=="k2"?'<br><span style="color:#ff9a8a">🗡️ 두손검 기사 고유옵션 · 두손검일 때만 고유옵션 활성</span>':ubOf(it)=="ks"?'<br><span style="color:#ffd77a">⚔️ 방패 기사 고유옵션 · 방패 착용 시만 고유옵션 활성</span>':'')+(it.sl=="shield"?'<br><span style="color:'+WPTC[it.c||"knight"]+'">'+ohTx(it)+'</span>':"")+'<br>판매 '+iprice(it).toLocaleString()+'G</div></div><div class="tsep"></div>';
-  if(!cmp)return h+statLines(it,sl)+opLines(it)+(sl?"":sockLine(it));if(!clsOk(it)||wtX(it)){const a=istats(it),b=cmp.n?istats(cmp):{},dp=ipow(it)-(cmp.n?ipow(cmp):0);return h+["atk","def","hp","mp"].filter(k=>a[k]||b[k]).map(k=>{const d=(a[k]||0)-(b[k]||0);return '<div class="tl">'+SN[k]+' : +'+(a[k]||0)+(d?' <span class="'+(d>0?"up":"dn")+'">'+(d>0?"▲":"▼")+Math.abs(d).toLocaleString()+'</span>':'')+'</div>'}).join("")+'<div class="tl">'+(cpd(dp)||'전투력 변화 없음')+' <small>('+(wtX(it)?'같은 종류 무기끼리':CLS[it.c||"knight"].n+' 장비끼리')+' 비교)</small></div>'+opLines(it)+sockLine(it)}const a=istats(it),b=istats(cmp),fa=withEq(it.sl,withMoved(it),FST),fb=FST();
+  if(!cmp)return h+statLines(it,sl)+opLines(it)+(sl?"":sockLine(it));if(!clsOk(it)||wtX(it)){const a=istats(it),b=cmp.n?istats(cmp):{},dp=ipow(it)-(cmp.n?ipow(cmp):0);return h+["atk","def","hp","mp"].filter(k=>a[k]||b[k]).map(k=>{const d=(a[k]||0)-(b[k]||0);return '<div class="tl">'+snK(k,it)+' : +'+(a[k]||0)+snX(k,a[k],it)+(d?' <span class="'+(d>0?"up":"dn")+'">'+(d>0?"▲":"▼")+Math.abs(d).toLocaleString()+'</span>':'')+'</div>'}).join("")+'<div class="tl">'+(cpd(dp)||'전투력 변화 없음')+' <small>('+(wtX(it)?'같은 종류 무기끼리':CLS[it.c||"knight"].n+' 장비끼리')+' 비교)</small></div>'+opLines(it)+sockLine(it)}const a=istats(it),b=istats(cmp),fa=withEq(it.sl,withMoved(it),FST),fb=FST();
   /* 비교 줄 둘로 (사용자 2026-11-09 "+54 ▼1 헷갈려"): ① 장비 기본 수치 + (기본 ▲▼) ② 전체 능력치 ▲▼ + 왜 (같은 능력치 % 옵션이 빠짐·생김·바뀜) */
   const ov=(x,k)=>{let v=0,f=0;(x.op||[]).forEach(o=>{if(o.k==k){v+=o.v;f=1}});return f?v:null},PK={atk:"atkP",def:"defP",hp:"hpP",mp:"mpP"},sg=v=>'<span class="'+(v>0?"up":"dn")+'">'+(v>0?"▲":"▼")+Math.abs(v).toLocaleString()+'</span>',opc=JSON.stringify((it.op||[]).map(o=>[o.k,o.v]).sort())!=JSON.stringify((cmp.op||[]).map(o=>[o.k,o.v]).sort());
   return h+["atk","def","hp","mp"].filter(k=>a[k]||b[k]||fa[k]!=fb[k]).map(k=>{const d=fa[k]-fb[k],bd=(a[k]||0)-(b[k]||0),pk=PK[k],na=ov(it,pk),nb=ov(cmp,pk);
     let why="";if(d&&na!==nb){const nm=opNm(pk);why=na==null?"옵션 '"+nm+" "+opV(pk,nb)+"'가 빠져서":nb==null?"옵션 '"+nm+" "+opV(pk,na)+"'가 생겨서":"옵션 '"+nm+"' "+opV(pk,nb)+" → "+opV(pk,na)}else if(d&&d*bd<=0&&opc)why="옵션이 바뀌어서";
-    return '<div class="tl">'+SN[k]+' : +'+(a[k]||0)+(bd?' <small class="tlb">(기본 '+sg(bd)+')</small>':'')+'</div>'+(d?'<div class="tl tld">전체 '+SN[k]+' '+sg(d)+(why?' <small>('+why+')</small>':'')+'</div>':'')}).join("")+opDiff(it,cmp)+sockLine(it)}
-function statLines(it,sl){const s=istats(it),b=sl?slotBX(sl):{atk:0,def:0,hp:0,mp:0};return ["atk","def","hp","mp"].filter(k=>(s[k]||0)+(b[k]||0)).map(k=>'<div class="tl">'+SN[k]+' : +'+((s[k]||0)+b[k])+(b[k]?' <span class="tsb">('+(s[k]||0)+' +★'+b[k]+')</span>':'')+'</div>').join("")}
+    return (a[k]||b[k]?'<div class="tl">'+snK(k,it)+' : +'+(a[k]||0)+snX(k,a[k],it)+(bd?' <small class="tlb">(기본 '+sg(bd)+')</small>':'')+'</div>':'')/* 두 장비 다 0인 줄 (지팡이의 오브 마력 등) = "전체" 줄만 (마법사 "마력 : +0" 두 번째 줄 헷갈림) */+(d?'<div class="tl tld">전체 '+SN[k]+' '+sg(d)+(why?' <small>('+why+')</small>':'')+'</div>':'')}).join("")+opDiff(it,cmp)+sockLine(it)}
+function statLines(it,sl){const s=istats(it),b=sl?slotBX(sl):{atk:0,def:0,hp:0,mp:0};return ["atk","def","hp","mp"].filter(k=>(s[k]||0)+(b[k]||0)).map(k=>'<div class="tl">'+snK(k,it)+' : +'+((s[k]||0)+b[k])+snX(k,(s[k]||0)+b[k],it)+(b[k]?' <span class="tsb">('+(s[k]||0)+' +★'+b[k]+')</span>':'')+'</div>').join("")}
 function renderTip(){const t=$("tip");if(!tip){if(!t.hidden)t.hidden=true;tipSig="";return}
   let it=tip.k=="eq"?S.eq[tip.sl]:tip.k=="inv"?S.inv[tip.i]:null;
   if(tip.k=="sock"&&!(S.eq[tip.sl]&&S.eq[tip.sl].so)||tip.k=="inv"&&!it||tip.k=="mat"&&!S.etc[tip.z]){tip=null;t.hidden=true;tipSig="";return}
@@ -5527,9 +5537,11 @@ function renderTip(){const t=$("tip");if(!tip){if(!t.hidden)t.hidden=true;tipSig
     h='<div class="wdx-bd">'+o+'</div>'+(tb?tb.outerHTML:'');tcl+=" wdx"}catch(e){console.error(e)}
   const _sc=[...t.querySelectorAll('.gpk,.tt,.wdx-bd')].map(e=>e.scrollTop);t.innerHTML='<div class="tt'+fx+(wide?" wide":"")+tcl+'"><div class="txw"><button class="tx" data-act="close">✕</button></div>'+h+'</div>';[...t.querySelectorAll('.gpk,.tt,.wdx-bd')].forEach((e,n)=>{if(_sc[n])e.scrollTop=_sc[n]});t.querySelectorAll('[data-gpk]').forEach(b=>b.onclick=e=>{e.stopPropagation();tip=Object.assign({},tip,{pk:b.dataset.gem});render()});t.hidden=false}
 /* 직업 기본 = 맛 하나씩 (2026-11-09 뼈대, docs/기획/2026-11-09_무기특성_최종본.md) · 무기 규칙 = 15v (2026-11-15 무기 본연: 간격·한 방·사거리·칸만) · 석궁 사거리 15d CBRG */
+/* 🔮 마법사 마력 배수 [임시] (개발 12-21 · 기획 2026-12-21_마법사_마력_뿌리 A): 오브 곡선을 다른 장비처럼 (02 ohMpV) 바꾼 만큼 메움 = 마력 바탕 (장비 공격력·레벨 몫 + 장비 마력 + 🔮 특성) 전체에 곱 → 1000층 마법사 세기 ≈ 그대로 · 특성 한 점 = 기사 ⚔ 한 점과 같은 % · 직업 설명 글에 보임 */
+const MGMUL=4.5;
 const CLS={knight:{n:"기사",ic:"⚔️",ms:"STR",hp:80,hpp:12,df:2,cr:0,cd:1.5,am:1,mg:.4,ps:{dr:.2},sm:5,w:["검","🗡️"],s:["방패","🛡️"],sk:"파워 슬래시",d:"🛡️ 받는 피해 −20%",ds:"🛡️ 피해 −20%"},
   archer:{n:"궁수",ic:"🏹",ms:"DEX",hp:60,hpp:10,df:0,cr:0,cd:1.8,am:1,mg:.4,ps:{dodge:.15},sm:5.5,w:["활","🏹"],s:["화살통","🪶"],sk:"애로우 레인",d:"💨 회피 15% (최대 60%)",ds:"💨 회피 15%"},
-  mage:{n:"마법사",ic:"🔮",ms:"INT",hp:45,hpp:8,df:0,cr:.03,cd:1.5,am:.4/* 🫧 2단계 §6 (2026-11-26): 마법사 몫 = 공격 40 : 마력 100 */,mg:1,ps:{},mpx:{max:.3},sm:6.5,w:["지팡이","🪄"],s:["오브","🔮"],sk:"메테오",d:"🔮 마력 +30%",ds:"🔮 마력 +30%"}};
+  mage:{n:"마법사",ic:"🔮",ms:"INT",hp:45,hpp:8,df:0,cr:.03,cd:1.5,am:.4/* 🫧 2단계 §6 (2026-11-26): 마법사 몫 = 공격 40 : 마력 100 */,mg:1,ps:{},mpx:{max:.3,mul:MGMUL},sm:6.5,w:["지팡이","🪄"],s:["오브","🔮"],sk:"메테오",d:"🔮 마력 ×"+MGMUL+" · +30%",ds:"🔮 마력 ×"+MGMUL+" · +30%"}};
 /* 🫧 줄기 넷 1단계 (2026-11-26, docs/팀/게시판/MP연료/24_1단계_명세.md): 직업 몫 = am (공격력) : mg (🔮 마력) [숫자 임시] · 새 직업 = 이 표 한 줄 (am·mg만 고르면 됨)
    🔮 마력 mmp() = 공격력과 같은 식 × 몫: (4 + 장비 공격력 + 레벨) × mg + 장비 마력 줄(오브) → × (1 + 레벨% + 💧 + 옵션) × 영혼 각성 마력
    MP = 0~100% 연료: S.mp는 마력과 같은 단위 그대로 (비용·회복이 전부 마력의 % → 화면은 %만) */
@@ -5623,7 +5635,7 @@ function chkTitles(){S.titles=S.titles||[];const f0=S.ttPn==null;if(f0)S.ttPn=[]
   if(nw.length){S.ttNw=ttNwL().concat(nw.map(t=>t.id));const nm=t=>"<span style='color:"+t.c+"'>《"+t.n+"》</span>";log(nw.length==1?"🏅 칭호 획득: "+nm(nw[0]):"🏅 칭호 "+nw.length+"개 획득: "+(nw.length>3?nw.slice(0,2).map(nm).join(" ")+" 외 "+(nw.length-2)+"개 (칭호 창)":nw.map(nm).join(" ")),"o");try{gToast("🏅 칭호 《"+nw[0].n+"》"+(nw.length>1?" 외 "+(nw.length-1)+"개":""),(nw.length>1?"":nw[0].d+" · ")+"☰ → 🏅 칭호"+(f0?"":"에서 [획득]"))}catch(e){}}if(!S.title)S.title="t0"}/* 14a (사용자 12-08 "나온건지 안나온건지도 모르겠음") = 가운데 알림 (🪜 목표와 같은 띠) · 머리 위 글은 뺌 (같은 말이 두 군데) · 저절로 달기 X */
 /* 🏅 새 칭호 "!" (사용자 12-13 "칭호가 나옴면 느낌표도 떠야 알텐데") = S.ttNw 아직 안 본 칭호 id (계정 · 15p ACK) → ☰·🏅 칭호 칸·칭호 탭 ! (17 L6MN · 17e g8TT) · 칭호 목록을 보면 비움 · 그 창을 연 동안만 TTNS로 "새로" 표시 (16) */
 function ttNwL(){return (S&&S.ttNw)||[]}const TTNS=new Set();function ttIsNw(id){return TTNS.has(id)||ttNwL().includes(id)}
-/* (2026-11-15 무기 본연) 📖 마도서 최대 MP ×1.5 없앰 → 두손 무기 = 장비 두 개 몫 (02 istats, 마도서 = 오브 몫 MP) */function mmp(){const c=CL(),e=eqSum();return Math.max(1,Math.floor(((4+e.atk+CSA())*(c.mg||0)+e.mp+tr("mp")*trU("mp"))*(1+lvB()+.04*psk("mana")+((c.mpx||{}).max||0)+(gemSum().mp||0)+tb("mp"))*(1+(opSum().mpP||0))*soM("m")))}/* 🔮 마력 (옛 최대 MP) · 옛 MPC(직업별 바탕·레벨 MP)는 없앰 → 레벨 = 공격력과 같은 CSA × 몫 */
+/* (2026-11-15 무기 본연) 📖 마도서 최대 MP ×1.5 없앰 → 두손 무기 = 장비 두 개 몫 (02 istats, 마도서 = 오브 몫 MP) */function mmp(){const c=CL(),e=eqSum();return Math.max(1,Math.floor(((4+e.atk+CSA())*(c.mg||0)+e.mp+tr("mp")*trU("mp"))*((c.mpx||{}).mul||1)*(1+lvB()+.04*psk("mana")+((c.mpx||{}).max||0)+(gemSum().mp||0)+tb("mp"))*(1+(opSum().mpP||0))*soM("m")))}/* 🔮 마력 (옛 최대 MP) · 옛 MPC(직업별 바탕·레벨 MP)는 없앰 → 레벨 = 공격력과 같은 CSA × 몫 */
 function mpPc(){const P=mpP();return Math.max(0,Math.min(P,Math.floor(P*(S.mp==null?mmp():S.mp)/Math.max(1,mmp())+1e-6)))}/* 내림 (49.98 = 49, 2026-11-27 검수) *//* MP 아직 없음(새 캐릭터·초기화 직후) = 가득 (15 regenStep도 null = 가득) */
 function mpc(){return MPC[(S&&S.cls)||"knight"][1]}
 function tr(k){if(trOn())return TRV.L[k]?(trL()[k]||0):0;return (S&&S.tr&&S.tr[k])||0}/* 문 켜짐 = 🎒 프리셋마다 (15zzz) */
@@ -6739,10 +6751,10 @@ function bsKeptN(){try{return S.inv.filter(it=>isLow0(it)&&bsKeep(it)).length}ca
 function isLow0(it){if(inPreset(it)||it.unq/* 🌟 유니크 = ▼ 잣대 밖 (15zzzu) */)return false;if(!clsOk(it)||wtX(it)||uqBad(it)){const t=cmpTarget(it);return !!t&&ipow(it)<=ipow(t)}const c=S.eq[it.sl];return !!c&&eqGain(it)<=0}
 function sellLow(){const kn=bsKeptN();let gold=0,c=0;S.inv=S.inv.filter(it=>{if(isLow(it)){retGems(it);gold+=iprice(it);c++;return false}return true});if(c){S.gold+=gold;tip=null;log("▼ 약한 장비 "+c+"개 판매 (+"+gold.toLocaleString()+"G)"+(kn?" · 🔖 다른 🧩에 좋은 장비 "+kn+"개는 남겼어요":""),"g");save();render()}}
 function bulkSell(){const lw=S.inv.filter(isLow),lg=lw.reduce((a,it)=>a+iprice(it),0),ls=lw.reduce((a,it)=>a+dsVal(it),0);const cnt=[0,0,0,0,0,0],gs=[0,0,0,0,0,0],ds=[0,0,0,0,0,0];S.inv.forEach(it=>{cnt[it.g]++;gs[it.g]+=iprice(it);ds[it.g]+=dsVal(it)});const md=window._bm||"sell",f1=v=>Math.floor(v*10)/10;
-  popup("💰 일괄 판매 · 🔨 분해",'<div class="bmt"><button class="btn'+(md=="sell"?" sel":"")+'" data-bm="sell">💰 판매</button><button class="btn'+(md=="dis"?" sel":"")+'" data-bm="dis">🔨 분해</button></div><small style="color:var(--mut)">'+(md=="sell"?'고른 등급의 장비를 골드로 팔아요':'고른 등급의 장비를 분해해 장비 파편 ⚙️을 얻어요 (상점에서 장비 제작에 사용)')+' · 착용 중 장비 제외</small><button class="btn bsl-low" id="bslow"'+(lw.length?'':' disabled')+'>▼ 약한 장비 '+(md=="sell"?'판매':'분해')+' '+lw.length+'개<br><small>'+(md=="sell"?'+'+lg.toLocaleString()+'G':'⚙️ +'+f1(ls))+' · 착용 중인 것보다 약하거나 같은 장비'+(()=>{const kn=bsKeptN();return kn?'<br>🔖 다른 🧩에 좋은 장비 '+kn+'개는 남겨요':''})()+'</small></button><div class="bsl">'+GN.map((n,g)=>g<1?'':/* 일반은 이제 안 떨어져서 일괄 목록에서 뺌 (사용자 2026-11-09, 하나씩 팔기·분해는 그대로) */'<button class="btn bsg" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><b style="color:'+GC[g]+'">'+n+'</b> '+cnt[g]+'개<br><small>'+(md=="sell"?'+'+gs[g].toLocaleString()+'G':'⚙️ +'+f1(ds[g]))+'</small></button>').join("")+'</div><div class="adis"><b>🔨 자동 분해</b><small>획득 즉시 분해 · 고른 등급 이하 장비는 모두 분해돼요</small><div class="adb">'+[[-1,"끔"],[1,"고급 이하"],[2,"희귀 이하"],[3,"영웅 이하"]].map(([v,l])=>'<button class="btn'+((S.adis??-1)==v?" sel":"")+'" data-ad="'+v+'">'+l+'</button>').join("")+'</div></div>',[["닫기",closePop]]);window._np=1;
+  popup("💰 일괄 판매 · 🔨 분해",'<div class="bmt"><button class="btn'+(md=="sell"?" sel":"")+'" data-bm="sell">💰 판매</button><button class="btn'+(md=="dis"?" sel":"")+'" data-bm="dis">🔨 분해</button></div><small style="color:var(--mut)">'+(md=="sell"?'고른 등급의 장비를 골드로 팔아요':'고른 등급의 장비를 분해해 장비 파편 ⚙️을 얻어요 (상점에서 장비 제작에 사용)')+' · 착용 중 장비 제외</small><button class="btn bsl-low" id="bslow"'+(lw.length?'':' disabled')+'>▼ 약한 장비 '+(md=="sell"?'판매':'분해')+' '+lw.length+'개<br><small>'+(md=="sell"?'+'+lg.toLocaleString()+'G':'⚙️ +'+f1(ls))+' · 착용 중인 것보다 약하거나 같은 장비'+(()=>{const kn=bsKeptN();return kn?'<br>🔖 다른 🧩에 좋은 장비 '+kn+'개는 남겨요':''})()+'</small></button><div class="bsl">'+GN.map((n,g)=>g<1?'':/* 일반은 이제 안 떨어져서 일괄 목록에서 뺌 (사용자 2026-11-09, 하나씩 팔기·분해는 그대로) */'<button class="btn bsg" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><b style="color:'+GC[g]+'">'+n+'</b> '+cnt[g]+'개<br><small>'+(md=="sell"?'+'+gs[g].toLocaleString()+'G':'⚙️ +'+f1(ds[g]))+'</small></button>').join("")+'</div><div class="adis"><b>🔨 자동 분해</b><small>얻는 순간 분해 · 고른 등급 이하 · 전설은 아래 남길 것은 남겨요</small><div class="adb">'+[[-1,"끔"],[1,"고급 이하"],[2,"희귀 이하"],[3,"영웅 이하"],[4,"전설 이하"]].map(([v,l])=>'<button class="btn'+((S.adis??-1)==v?" sel":"")+'" data-ad="'+v+'">'+l+'</button>').join("")+'</div></div>',[["닫기",closePop]]);window._np=1;
   document.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{window._bm=b.dataset.bm;bulkSell()});
   document.querySelectorAll(".bsg").forEach(b=>b.onclick=()=>{(md=="sell"?sellGrade:disGrade)(+b.dataset.g);bulkSell()});$("bslow").onclick=()=>{md=="sell"?sellLow():disLow();bulkSell()};
-  document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{S.adis=+b.dataset.ad;save();log("🔨 자동 분해: "+({"-1":"끔","0":"일반","1":"고급 이하","2":"희귀 이하","3":"영웅 이하"})[b.dataset.ad],"o");bulkSell()})}
+  document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{S.adis=+b.dataset.ad;save();log("🔨 자동 분해: "+({"-1":"끔","0":"일반","1":"고급 이하","2":"희귀 이하","3":"영웅 이하","4":"전설 이하"})[b.dataset.ad],"o");bulkSell()})}
 const DSH=[.24,.8,2.4,6.4,16,40];/* ⚙️ 파편 [임시] 12-20 ×.2 (옛 1.2·4·12·32·80·200) */
 function dsVal(it){return Math.round((DSH[it.g]||0)*fpM("s")*100)/100}
 /* 🏔️ 제작 층 = 이 캐릭터가 오른 가장 높은 층 (성장 2차 a5) */function crFl(){return Math.min(TOPF,Math.max(S.fl||1,S.rbM||0,S.best||0))}
@@ -11725,7 +11737,7 @@ function camUpd(){const on=camOn()?1:0;camSet(on);if(!on)return;if(CAM.lz!==camL
   const s=CAM.s,VW=vw/s,VH=vh/s,lp=(c,V,L)=>V>=L?(L-V)/2:Math.max(0,Math.min(L-V,c-V/2)),tx=lp(cx,VW,FLW),ty=FLZ<1?-FLY-WALLT/FLZ:lp(cy,VH,H)-WALLT/* 🏛️ 뒷벽 (맵 시안 D, 01 flWall): 보는 칸을 WALLT만큼 위로 = 전장이 그만큼 아래로 내려가고 위에 뒷벽 띠 · 칸 높이·아래 창은 그대로 */;
   if(snap){CAM.x=tx;CAM.y=ty}else{CAM.x+=(tx-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}
   if(FLW>W)FLO=Math.round(Math.max(0,Math.min(FLW-W/FLZ,CAM.x+(VW-W/FLZ)/2))*2)/2;const Y0=-FLY-CAM.y,s1=(s/FLZ).toFixed(4);const X0=CAM.x-FLO;
-  const key=(-X0*s).toFixed(1)+","+(Y0*s).toFixed(1)+","+s1+(FLW>W?","+CAM.x.toFixed(1):"");if(key!==CAM.k){CAM.k=key;cv.style.transform="translate("+(-X0*s).toFixed(1)+"px,"+(Y0*s).toFixed(1)+"px) scale("+s1+")";if(cvWl)cvWl.style.transform="translate("+(-CAM.x*s).toFixed(1)+"px,"+((Y0-WALLT/FLZ)*s).toFixed(1)+"px) scale("+s1+")"}}
+  const key=(-X0*s).toFixed(1)+","+(Y0*s).toFixed(1)+","+s1+(FLW>W?","+CAM.x.toFixed(1):"");if(key!==CAM.k){CAM.k=key;cv.style.transform="translate("+(-X0*s).toFixed(1)+"px,"+(Y0*s).toFixed(1)+"px) scale("+s1+")";if(cvWl)cvWl.style.transform="translate("+(-(CAM.x-Math.min(0,FLO))*s).toFixed(1)+"px,"+((Y0-WALLT/FLZ)*s).toFixed(1)+"px) scale("+s1+")"}}
 function camQ(){return (CAM.sn||CAM.vw/520)*CAMBK}/* 큰 글 크기 = 보통 배율 × CAMBK (폰 = 오늘 그대로, 넓은 화면에서 글이 화면 폭만큼 커지지 않게) */
 /* 큰 글 = 보는 화면 가운데: 그 함수 동안만 W·H를 "오늘 세로 화면 ÷ CAMBK" 크기로 바꾸고, 그 칸을 지금 보이는 곳에 맞춤 (가로·카메라 꺼짐은 그대로) */
 function camScr(fn){return function(c){if(!CAM.on||!CAM.s)return fn.apply(this,arguments);const q=camQ(),u=q/CAM.s,W0=W,H0=H;c.save();c.translate(CAM.x,CAM.y);c.scale(u,u);W=Math.round(CAM.vw/q);H=Math.round(CAM.vh/q);try{return fn.apply(this,arguments)}finally{W=W0;H=H0;c.restore()}}}
@@ -11836,7 +11848,7 @@ window._gmMV=()=>({n:GMN.n||0,g:Math.round(1000*(GMN.g||0)/Math.max(1,mmp()))/10
 /* ✴️ 폭렬석 주변 폭발: 맞은 적 둘레(피의 폭발 반경 bxR) 다른 적 BRSN마리까지 같은 피해, 다음 프레임에 */
 const BRSN=5,BRFX=40;var GMQ=[];
 function gmSplash(m,e,t0){if(!m||!(e>0))return;/* 라-3: 맞음 줄 상한 없앰 (넘치면 맞을 것을 버림 = 숨은 규칙 · 때가 되면 빠짐) */const p=monPt(m);GMQ.push({m,e,x:p[0],y:p[1],at:t0||gnow()})}
-function gmStep(t){if(!GMQ.length||!S)return;const R=bxR(),keep=[];for(const q of GMQ){if(q.at>t){keep.push(q);continue}const L=spIn(q.x,q.y,R).filter(f=>f!==q.m&&!f._dieAt).slice(0,BRSN),gw=hgArm();if(gw)hkkMk(L);for(const f of L){let r;if(gw){if(!hkkAl(f))continue;r=hgGo(f,q.e,"burst",t,0)}else f.hp-=r=dmT(f,q.e,"burst");/* ixcore2: 문 켜짐 = ②′ (11b hgGo → hitSpr) · 꺼짐 = 옛 줄 */f._hitAt=t;const [X,Y]=monPt(f);if(bFx.length<BRFX||fxAllV()){if(bFx.length>=BRFX){const n=Math.min(t,_gt);fxCut(bFx,BRFX-1,e=>(n-e.t0)/420>1)}bFx.push({x:X,y:Y-monCY(f)*SZ,t0:t,s:(f.s||1)*.7})}/* ✨ 다 보기 = 안 버림 (12 fxAllV) */texts.push({x:X+14,y:Y-110*(f.s||1)*SZ,txt:r>0?"✴️"+q.e:"빗나감",col:r>0?"#ffb020":"#c79aff",big:0,ln:lnOf(f),t0:t})}if(L.length)spKill(L,0)}GMQ=keep}
+function gmStep(t){if(!GMQ.length||!S)return;const R=bxR(),keep=[];for(const q of GMQ){if(q.at>t){keep.push(q);continue}const L=spIn(q.x,q.y,R).filter(f=>f!==q.m&&!f._dieAt).slice(0,BRSN),gw=hgArm();if(gw)hkkMk(L);for(const f of L){let r;if(gw){if(!hkkAl(f))continue;r=hgGo(f,q.e,"burst",t,0)}else f.hp-=r=dmT(f,q.e,"burst");/* ixcore2: 문 켜짐 = ②′ (11b hgGo → hitSpr) · 꺼짐 = 옛 줄 */f._hitAt=t;const [X,Y]=monPt(f);if(bFx.length<BRFX||fxAllV()){if(bFx.length>=BRFX){const n=Math.min(t,_gt);fxCut(bFx,BRFX-1,e=>(n-e.t0)/420>1)}bFx.push({x:X,y:Y-monCY(f)*SZ,t0:t,s:(f.s||1)*.7})}/* ✨ 다 보기 = 안 버림 (12 fxAllV) */texts.push({x:X+14,y:Y-110*(f.s||1)*SZ,txt:r>0?"✴️"+q.e:"빗나감",col:r>0?"#ffb020":"#c79aff",big:0,ln:lnOf(f),t0:t})}if(L.length){spKill(L,0);wRing(t,q.x,q.y,8,R,300,"rgb(255,176,32)",3,1)/* 📏 12-21 번진 범위 테 (옛: 맞은 적마다 작은 불꽃만) · 번진 적이 있을 때만 (맞을 때마다 터지는 보석 = 화면이 덮이지 않게) */}}GMQ=keep}
 {const _bs=burnStep;burnStep=function(t){_bs(t);try{gmStep(t)}catch(e){console.error(e)}}}
 /* 전투력(03 cp)·자동장착(08 buildScore) 어림 — 새 보석도 고르게 */
 function gmCpM(nf){const G=gmC(),b=_pnB>0?_pnB:1;return (nf?1:(1+(G.range||0)*.3)*(1+(G.swift||0)*.2))/* nf = 📏🐾 고정 덤 뺌 (08 buildScore = 17k 실제 몫, 2026-11-26) · 전투력 cp는 그대로 */*(1+(G.pain||0)*gmPnS())*(1+gmMpV(G.mana||0))*(1+(G.roar||0)*_jwRA/b)*(1+(G.flood||0)*_jwFA/b)*(1+(G.rush||0)*_jwKA/b)}/* 🎷🟦⛏️ = 실제로 들어간 몫 (고통석처럼) */
@@ -11914,7 +11926,7 @@ function chDel(i){const x=chAt(i);if(!x||chLive().length<2)return;const V=new Se
   save();log(msg,"o");eqSig="";render();chList()}
 setTimeout(()=>{try{const m=sessionStorage.getItem("chDelMsg");if(m){sessionStorage.removeItem("chDelMsg");log(m,"o")}}catch(e){}},1200);
 /* 📦 계정 창고: 다른 직업 장비가 자동으로 들어옴 (내 직업이면 가방으로 꺼내기) · 자동 분해 등급이 먼저 */
-{const _gi=giveItem;giveItem=function(it){if(it&&S&&S.cls&&!clsOk(it)&&!((S.adis??-1)>=it.g)){stoPut(it);return}return _gi.apply(this,arguments)}}
+{const _gi=giveItem;giveItem=function(it){if(it&&S&&S.cls&&!clsOk(it)&&!adisHit(it)){stoPut(it);return}return _gi.apply(this,arguments)}}
 function stoPut(it){S.sto=S.sto||[];if(stoC(0)>=STOR){const v=dsVal(it);addShard(v);log("📮 받은 장비가 가득 차 "+iname(it)+" 자동 분해 (⚙️ +"+v+")","g");return}if(it.g>=4)S.leg=(S.leg||0)+1;/* 다른 직업 전설도 얻은 수 (칭호 · 12-20) */delete it.sb;S.sto.push(it);window._stoN=(window._stoN||0)+1;log("📮 "+(CLS[it.c]?CLS[it.c].ic+" ":"")+iname(it)+" → 받은 장비로","g")}
 /* 창고 장비 보기 = 보통 장비 카드(옵션 전부) · 내 직업이면 지금 낀 것과 ▲▼ 비교 */
 /* 📦 창고 두 칸 (2026-11-12 사용자 "창고는 내가 맡기고 싶을 때 맡기는 것"): 📦 창고 = 내가 가방에서 맡긴 장비(it.sb=1) · 📮 받은 장비 = 다른 직업 드랍이 자동으로(stoPut, 예전 창고 장비도 여기) · 한 배열 S.sto · 칸 수 따로 📦 STOB · 📮 STOR (02) · 손으로 맡길 땐 가득 차면 안 받음(분해 X) */
@@ -16134,7 +16146,7 @@ const YTAK={burn:1,eib:1};/* 원소 피해 = 🔥 화상 · 💠 깨짐 (dmT) ·
 function ytTaOn(){if(!S||!ytOn("yta"))return false;if(ytNw())return true;/* 짝 31: 문 켜짐 = 늘 (원소 = 회색 칸 HFAM.el) */if(ytOn("xch")&&zfChV()>=XCHX-1e-6)return true;if(ytOn("xri")&&Math.min(XRIX,zfSec()*XRIP)>=XRIX-1e-6)return true;return ytOn("ytb")&&ytbR()>=YTBX-1e-6}/* 🎼🌈🧘 중 하나라도 최대 (스킬 자유 3묶음) */
 function ytTaP(){if(!ytNw())return YTAP;return YTA0+(YTAP-YTA0)*(ytOn("xch")?Math.min(1,zfChV()/XCHX):0)}/* 짝 31: 혼자 YTA0 · 🎼가 키운 만큼 더 (🎼 최대 = 옛 YTAP) */
 function ytTaR(){try{if(typeof hkuOn=="function"&&hkuOn())return hkuTaR()}catch(e){}return ytR(YTAR)}/* 🌤️ 번지는 둘레 (12-14 9z_공용_모든몸_2 나): 문 켜짐 = 터지는 크기 (15zzk_u hkuTaR = 🍊와 같은 80 × 🛢️ · 모든 몸 한 숫자) · 꺼짐 = 옛 사거리 × YTAR · 번짐·빛 고리·카드가 같은 값 */
-function ytTaSp(m,r,dd){const R=ytTaR(),[x,y]=monPt(m),v=Math.max(1,Math.floor(r*ytTaP())),t=gnow(),s0=_sbX,sc=m._dxF;YT.taT=t;try{for(const o of spIn(x,y,R)){if(o===m)continue;const K=new Set(NS.bp);let q;o.hp-=q=dxqRun(o,sc,()=>dd(o,v,"yta"));if(q>0&&dd!==dmT)nsMn(o,v,q,K);o._hitAt=t;o._fh=o._fh||t;const [X,Y]=monPt(o);ytTx(X+8,Y-80*(o.s||1)*SZ,"🌤️"+v,"#fff1a8",lnOf(o),t);if(o.hp<=0)YT.kq.push(o);ytN("taHit")}}finally{_sbX=s0}}
+function ytTaSp(m,r,dd){const R=ytTaR(),[x,y]=monPt(m),v=Math.max(1,Math.floor(r*ytTaP())),t=gnow(),s0=_sbX,sc=m._dxF;YT.taT=t;nsBm(x,y,R,t,"sun");/* 📏 12-21 번진 범위 그림 (옛: 맞은 적 숫자만) */try{for(const o of spIn(x,y,R)){if(o===m)continue;const K=new Set(NS.bp);let q;o.hp-=q=dxqRun(o,sc,()=>dd(o,v,"yta"));if(q>0&&dd!==dmT)nsMn(o,v,q,K);o._hitAt=t;o._fh=o._fh||t;const [X,Y]=monPt(o);ytTx(X+8,Y-80*(o.s||1)*SZ,"🌤️"+v,"#fff1a8",lnOf(o),t);if(o.hp<=0)YT.kq.push(o);ytN("taHit")}}finally{_sbX=s0}}
 {const _f=eaFx;eaFx=function(m,d,r0,e,t,dl,dd){const v=_f.apply(this,arguments);try{if(e=="lch"&&v>0&&m===mon&&ytTaOn())ytTaSp(m,v,dd)}catch(er){console.error(er)}return v}}
 
 /* ===== 피해 감싸기 (맨 바깥 쪽 = 뒤 파일) : 🐳 · 🍳🏺 광선 · 🌤️ · 🏷️ · 🧃 셈 ===== */
@@ -17138,7 +17150,7 @@ window._zqV=()=>Object.assign({a:ZQ.a,d:ZQ.d,bl:!!ZQ.bl},ZQ.n);
    ❇️ zyc 폭풍 터짐 = 🏵️ 가득한 동안 ZYCI마다 내 둘레(구슬 원 ×ZYCR × 📏폭발) 적 모두에게 구슬 한 번(smDm satellite) ×ZYCM · 키 zyc (폭발) · 구슬이 한꺼번에 번쩍 + 큰 고리 + "❇️ 폭풍!"
    🏋️ zyd 내동댕이 = 🐙 촉수가 내리친 자리 둘레 ZYDR(× 📏폭발) 다른 적에게 그 피해 ×ZYDP · 키 zyd (폭발)
    🐋 zye 깊은 곳의 주인 = 셈 ZYEN번마다 큰 촉수 ZYEK개가 같은 순간 앞의 적(노린 적 먼저 → 나에게 가까운 순)을 들어 내리침 (🐙 한 방 ×ZYEM, 굵게) · "🐋 크라켄!" · 칸 아래 지금 수
-   🦣 zyf 땅 가르기 = 셈 ZYFN번마다 다음 👿 거인 내려찍기가 거인 앞쪽(바라보는 쪽)으로 싸움터 끝까지 땅을 가름: 그 줄(위아래 ZYFW) 위 적 모두 거인 한 방 ×ZYFM · 키 zyf (폭발) · 찬 동안은 안 셈 · 칸 아래 지금 수 (찼으면 빛남)
+   🦣 zyf 땅 가르기 = 셈 ZYFN번마다 다음 👿 거인 내려찍기가 거인 앞쪽(바라보는 쪽)으로 그 내려찍기 범위 ×ZYFL만큼 땅을 가름 (싸움터 끝에서 멈춤): 그 줄(위아래 ZYFW) 위 적 모두 거인 한 방 ×ZYFM · 키 zyf (폭발) · 찬 동안은 안 셈 · 칸 아래 지금 수 (찼으면 빛남)
    (2026-11-23 2바퀴, 같은 문서 §14 "자유도 점검") 🤜 → 🏵️ 합침 · 🏋️ → ✳️ 합침 = 둘 다 gone (id만 남김, 13 psFit) · 🏵️ 모든 소환수 · ❇️ 강화 3종 · 🦣 내려찍기(🗿👿🐙) 셈 · 🐋 검은 물 다리 6 (15zr zvArm)
    소리 없음 (사용자 2026-11-17) */
 const ZYAV=.08,ZYAN=10,ZYAT=2000,/* 🤜 겹마다 공속 +8% · 최대 10겹 · 2초 */
@@ -17146,7 +17158,7 @@ const ZYAV=.08,ZYAN=10,ZYAT=2000,/* 🤜 겹마다 공속 +8% · 최대 10겹 ·
   ZYCI=3000,ZYCJ=2500,ZYCR=2,ZYCM=15,/* ❇️ 3초마다 (문 켜짐 ZYCJ 2.5초 [임시] = 📣 진군 3초 XMRD 안에 한 번은 터짐 · 9z51 16-5 고침 3 · 읽는 곳 = zyCI) · 구슬 원 ×2 · 구슬 한 번 ×15 */
   ZYDR=80,ZYDP=.4,/* 🏋️ 둘레 80 · 40% */
   ZYEN=6,ZYEM=1.5,ZYEK=3,/* 🐋 6번 · ×1.5 · 촉수 3개 */
-  ZYFN=5,ZYFG=2,ZYFM=2,ZYFW=90,/* 🦣 내려찍기 5번 (👿 거인은 2번) · 그 내려찍기 ×2 (거인 = G) · 줄 위아래 90 */
+  ZYFN=5,ZYFG=2,ZYFM=2,ZYFW=90,ZYFL=4/* [임시] 12-21 사용자 "1" = 금 길이 = 그 내려찍기 범위 ×4 (싸움터 끝에서 멈춤) */,/* 🦣 내려찍기 5번 (👿 거인은 2번) · 그 내려찍기 ×2 (거인 = G) · 줄 위아래 90 */
   ZYEP=.4,ZYER=250,ZYEL=6,ZYEI=300;/* 🐋 다리 한 번 = 🐙 한 방 ×0.4 · 검은 물 반경 250 · 다리 6 · 0.3초 간격 */
 const ZY={n:{},inH:0,hc:0,e:0,eT:-1e9,f:0,fA:0,fT:-1e9,b:0,bD:-1e9,bT:-1e9,cN:0,cT:-1e9,dT:-1e9,oT:null,fx:[]};
 const ZYID=["zya","zyb","zyc","zyd","zye","zyf"];for(const id of ZYID)XSID[id]=1;XW.zya="";XW.zyb="";XW.zyc="";XW.zyd="bk";XW.zye="";XW.zyf="";/* 🐋🦣 = 모두 (2026-11-24 전용 열기 2-1) */
@@ -17177,9 +17189,9 @@ function zySmU(){let u=null;try{u=NS.cu||(HPQ.pe&&HPQ.pe.u)||null}catch(e){}retu
 function zyR5(w){const O=XS.on,G=ZY.kG;if(G&&G.zy)return;
   if(O.zye){if(ZY.e<ZYEN){ZY.e++;zyN("r5e")}if(ZY.e>=ZYEN)ZY.eQ=1}
   if(O.zyf&&w==="s"&&!ZY.fQ){const u=zySmU(),kk=G?"kraken":u&&u.k;if(!kk||!(kk=="kraken"||zqMk(kk))||!G&&!u)return;ZY.f=Math.min(ZYFN,ZY.f+1);zyN("r5f");ZY.fT0=gnow();
-    if(ZY.f>=ZYFN)ZY.fQ=G?{u:G.u&&smOk(G.u)?G.u:null,k:"kraken",x:G.x,y:G.y,d:G.x>=PX?1:-1,g:G.mul||1}:{u,k:kk,x:u.x,y:u.y,d:(u.dir||hFace||1)>=0?1:-1,g:u.g||1}}}
+    if(ZY.f>=ZYFN)ZY.fQ=G?{u:G.u&&smOk(G.u)?G.u:null,k:"kraken",x:G.x,y:G.y,d:G.x>=PX?1:-1,g:G.mul||1,R:zyfKR(G)}:{u,k:kk,x:u.x,y:u.y,d:(u.dir||hFace||1)>=0?1:-1,g:u.g||1,R:zyfR(u,0)}}}
 function zyR5Step(t){if(ZY.eQ){ZY.eQ=0;if(XS.on.zye&&ZY.e>=ZYEN&&mpPay("zye",t)){ZY.e=0;zyKraken(t)}}
-  const F=ZY.fQ;if(F){ZY.fQ=null;if(XS.on.zyf&&ZY.f>=ZYFN&&!dead&&S.hp>0&&mpPay("zyf",t)){ZY.f=0;zyCrack(F.u&&smOk(F.u)?F.u:null,t,F.k,F.x,F.y,F.d,F.g)}}}
+  const F=ZY.fQ;if(F){ZY.fQ=null;if(XS.on.zyf&&ZY.f>=ZYFN&&!dead&&S.hp>0&&mpPay("zyf",t)){ZY.f=0;zyCrack(F.u&&smOk(F.u)?F.u:null,t,F.k,F.x,F.y,F.d,F.g,F.R)}}}
 /* ===== 🤜 몰아치기 ===== */
 function zyAS(u,t){if(!u||!u.zyS)return 0;if(t-(u.zyT||-1e9)>ZYAT||u.zyL!==u.life||!(XS.on&&XS.on.zya)||!smOk(u)){u.zyS=0;return 0}return u.zyS}
 {const o=smMelee;smMelee=function(u,t,dt,j){const s=zyAS(u,t);if(!s)return o.apply(this,arguments);const a=SM.as;SM.as=a*(1+ZYAV*s);try{return o.apply(this,arguments)}finally{SM.as=a}}}
@@ -17225,10 +17237,12 @@ function zyKraken(t){if(dead||!S||!(S.hp>0)||t-bossWarn<2200)return;const P=zvSp
   shk(5,420,t);texts.push({x:c.x,y:c.y-180*SZ,txt:"🐋 크라켄!",col:"#f0d0ff",big:1,ln:"zye",t0:t})}
 /* ===== 🦣 땅 가르기 ===== */
 /* (2바퀴) 셈 = 내 소환수 내려찍기 (🗿 골렘·👿 거인 smSlam · 🐙 촉수 내리침 zoKrSlam, 🐋 다리 X) 하나 = ZYFN/N (거인 ZYFG번 · 그 밖 ZYFN번) → 다 차는 그 내려찍기가 금을 냄 · 피해 = 그 내려찍기 (그 소환수 한 방 × 합체) ×ZYFM */
-function zySlamCnt(u,k,x,y,d,t,g){if(!(XS.on&&XS.on.zyf))return;ZY.f+=ZYFN/(k=="giant"?ZYFG:ZYFN);ZY.fT0=t;if(ZY.f<ZYFN-1e-6)return;if(!mpPay("zyf",t)){ZY.f=ZYFN;return}/* 🫧 MP 모자라면 셈 가득에서 멈춤 → 다음 내려찍기에 다시 (15zzg) */ZY.f=0;zyCrack(u,t,k,x,y,d,g||1)}
-{const o=smSlam;smSlam=function(e,t){const u=e&&e.u,go=!!(u&&SMT[u.k]&&SMT[u.k].ar&&smOk(u)&&XS.on&&XS.on.zyf&&!zyNw());/* 짝 31: 문 켜짐 = R5 셈 (아래) */const r=o.apply(this,arguments);if(go&&smOk(u))try{zySlamCnt(u,u.k,u.x,u.y,(u.dir||hFace||1)>=0?1:-1,t,u.g)}catch(er){console.error(er)}return r}}
-{const o=zoKrSlam;zoKrSlam=function(G,t,d,m){const r=o.apply(this,arguments);try{if(G&&!G.zy&&d>0&&!zyNw())zySlamCnt(G.u,"kraken",G.x,G.y,G.x>=PX?1:-1,t,G.mul)}catch(e){console.error(e)}return r}}
-function zyCrack(u,t,k,x0,y0,d,g){const x1=d>0?BX1:BX0;k=k||"giant";ZY.fT=t;zyN("zyf");
+function zyfR(u,big){const D=u&&SMT[u.k];if(!D)return 0;if(!D.ar)return (D.rg||0)+46;/* 문 켜짐 R5 = 👻 망령 같은 근접 소환수 = 그 손 닿는 거리 (15i smCmd와 같은 식) */const a=u.k=="giant"?SMT.giant.ar*(1+(u.zg||0))*zoGM():D.ar;return a*smSz(u)*(big?GLBR:1)}/* 🦣 그 내려찍기 범위 = 15i smSlam R과 같은 식 (👿 = 15z 🗽 배율) */
+function zyfKR(G){return G&&(G.R||(typeof ZVN!="undefined"&&ZVN.kR)||(G.big?90:60))||0}/* 🐙 내리침 범위 (15zr zoKrHit R) */
+function zySlamCnt(u,k,x,y,d,t,g,R){if(!(XS.on&&XS.on.zyf))return;ZY.f+=ZYFN/(k=="giant"?ZYFG:ZYFN);ZY.fT0=t;if(ZY.f<ZYFN-1e-6)return;if(!mpPay("zyf",t)){ZY.f=ZYFN;return}/* 🫧 MP 모자라면 셈 가득에서 멈춤 → 다음 내려찍기에 다시 (15zzg) */ZY.f=0;zyCrack(u,t,k,x,y,d,g||1,R)}
+{const o=smSlam;smSlam=function(e,t){const u=e&&e.u,go=!!(u&&SMT[u.k]&&SMT[u.k].ar&&smOk(u)&&XS.on&&XS.on.zyf&&!zyNw());/* 짝 31: 문 켜짐 = R5 셈 (아래) */const r=o.apply(this,arguments);if(go&&smOk(u))try{zySlamCnt(u,u.k,u.x,u.y,(u.dir||hFace||1)>=0?1:-1,t,u.g,zyfR(u,e.big))}catch(er){console.error(er)}return r}}
+{const o=zoKrSlam;zoKrSlam=function(G,t,d,m){const r=o.apply(this,arguments);try{if(G&&!G.zy&&d>0&&!zyNw())zySlamCnt(G.u,"kraken",G.x,G.y,G.x>=PX?1:-1,t,G.mul,zyfKR(G))}catch(e){console.error(e)}return r}}
+function zyCrack(u,t,k,x0,y0,d,g,R){const xe=d>0?BX1:BX0,x1=R>0?(d>0?Math.min(xe,Math.max(x0,x0+R*ZYFL)):Math.max(xe,Math.min(x0,x0-R*ZYFL))):xe;/* 12-21: 길이 = 그 내려찍기 범위 ×ZYFL · 싸움터 끝에서 멈춤 (화면 모드 상관없음) */k=k||"giant";ZY.fT=t;zyN("zyf");
   ZY.fx.push({x0,y0,x1,t0:t,sd:Math.random()*100,e:hkdNw()?fxPdE():""});if(ZY.fx.length>4){if(fxAllV()){const n=_gt;fxCut(ZY.fx,4,F=>n-F.t0>=1200||n<F.t0-6e4)}else ZY.fx.shift()}/* 라-3 덧: 맞음마다 그림 = 다 보기는 끝난 것만 치움 (가볍게만 옛 상한) */shk(5,380,t);texts.push({x:x0+d*110,y:y0-160*SZ,txt:"🦣 땅 가르기!",col:"#ffc8a0",big:1,ln:"zyf",t0:t});
   const L=spAll().filter(m=>{const [X,Y]=monPt(m);return (X-x0)*d>=-20&&Math.abs(X-x0)<=Math.abs(x1-x0)+20&&Math.abs(Y-y0)<=ZYFW});if(!L.length)return;dEv("zyf",t);const O=SM.O||opSum(),G=SM.G||gemSum();
   NS.cu=u&&smOk(u)?u:null;const a=hkdNw()?hkeA("f"):0;/* 9z41 다6: 문 켜짐 = 소환수 큰 한 방 (15zzk_h hkwSm) */try{for(const m of L){const v=Math.max(1,Math.floor(smDm(k,m,false,O,G,SM.cd)*(g||1)*ZYFM));hkwSm(m,v,"zyf",k,NS.cu,t,"🦣","#ffc8a0",a)}}finally{NS.cu=null}try{boomFx(L,t,(x0+x1)/2,y0,0)}catch(e){}spKill(L,1)}
@@ -17250,7 +17264,7 @@ PSK.push(
   {id:"zyc",n:"폭풍 터짐",ic:"❇️",cls:"all",rb:0,ax:"sm",cat:"sm",hf:"sms",sh:"(폭발) 소환수 강화가 켜진 동안 "+ZYCI/1000+"초마다 둘레 구슬 한 번 ×"+ZYCM,ef:{},d:"(폭발) 소환수 강화가 켜진 동안 (🏵️ 폭풍 가득("+ZYBN+") · 🦸 금빛 · 📣 진군 중 아무거나) "+ZYCI/1000+"초마다 내 둘레와 걷는 소환수 둘레(구슬 원 ×"+ZYCR+") 적 모두에게 💫 구슬 한 번 피해 ×"+ZYCM+" (겹치면 한 번) · 큰 고리 + \"❇️ 폭풍!\" (💫가 있으면 구슬이 한꺼번에 번쩍) · 칸 덮개 = 다음까지 · 🏵️·🦸·📣 중 하나 필요"},
   {id:"zyd",gone:1,n:"내동댕이",ic:"🏋️",cls:"mage",rb:0,cat:"sm",sh:"(폭발) 🐙이 내리친 자리 둘레 적에게 "+_zyR(ZYDP)+"%",ef:{},d:"(폭발) 🐙 촉수가 내리친 자리 둘레 "+ZYDR+" 다른 적에게 그 피해의 "+_zyR(ZYDP)+"% · 땅 고리 · 🐙 필요 · 마도서 전용"},
   {id:"zye",n:"깊은 곳의 주인",ic:"🐋",cls:"all",rb:0,cat:"sm",sh:"소환수가 "+ZYEN+"번 맞힐 때마다 검은 물에서 다리 "+ZYEL+"개가 차례로 내리찍음",ef:{},d:"(소환) "+zyHitTx(ZYEN)+" 화면 안 적 있는 곳 하나에 반경 "+ZYER+" 검은 물 → "+(ZYEL*ZYEI/1000).toFixed(1)+"초 동안 큰 다리 "+ZYEL+"개가 차례로 내리찍음 (하나 = 🐙 한 방의 "+Math.round(ZYEP*100)+"% · 물 반경의 65% · 셈 X)"},
-  {id:"zyf",n:"땅 가르기",ic:"🦣",cls:"all",rb:0,cat:"sm",hf:"smm",sh:"(폭발) 소환수 내려찍기 "+ZYFN+"번마다 (👿 "+ZYFG+"번) 앞쪽 끝까지 땅을 가름",ef:{},d:"(폭발) 내 소환수 내려찍기(🗿 골렘·👿 거인·🐙 촉수) "+ZYFN+"번마다 (👿 거인은 "+ZYFG+"번마다) 그 내려찍기가 앞쪽(🐙 = 나에게서 먼 쪽)으로 싸움터 끝까지 땅을 가름: 그 줄(폭 "+ZYFW*2+") 위 적 모두 그 내려찍기 ×"+ZYFM+" · \"🦣 땅 가르기!\" + 큰 흔들림 · 칸 아래 지금 수 · 🗿·👿·🐙 중 하나 필요"});
+  {id:"zyf",n:"땅 가르기",ic:"🦣",cls:"all",rb:0,cat:"sm",hf:"smm",sh:"(폭발) 소환수 내려찍기 "+ZYFN+"번마다 (👿 "+ZYFG+"번) 그 내려찍기 범위의 "+ZYFL+"배만큼 앞으로 땅을 가름 · 그 줄 위 적 모두 그 내려찍기 ×"+ZYFM,ef:{},d:"(폭발) 내 소환수 내려찍기(🗿 골렘·👿 거인·🐙 촉수) "+ZYFN+"번마다 (👿 거인은 "+ZYFG+"번마다) 그 내려찍기가 앞쪽(🐙 = 나에게서 먼 쪽)으로 그 내려찍기 범위의 "+ZYFL+"배만큼 땅을 가름 (싸움터 끝에서 멈춤): 그 줄(폭 "+ZYFW*2+") 위 적 모두 그 내려찍기 ×"+ZYFM+" · \"🦣 땅 가르기!\" + 큰 흔들림 · 칸 아래 지금 수 · 🗿·👿·🐙 중 하나 필요"});
 for(const id of ["zyd","zye","zyf"]){const s=psGet(id);if(s)s.xo=XW[id]?"w":""}
 {const s=psGet("zyc");if(s)for(const f of ["sh","d"]){let v0=s[f];Object.defineProperty(s,f,{configurable:true,enumerable:true,get(){const i=zyCI();return i===ZYCI||typeof v0!="string"?v0:v0.split(ZYCI/1000+"초마다").join(i/1000+"초마다")},set(v){v0=v}})}}/* ❇️ 카드 간격 = zyCI (문 켜짐 2.5초 · 9z51 16-5 고침 3) */
 /* 회색 · "켜진 것" = 낀 것 + 그 스킬이 회색 아님 */
@@ -20686,8 +20700,8 @@ hkdD("zye",b=>String(b).replace(zyHitTx(ZYEN),hkuR5Tx(ZYEN)).replace(" · "+ZYEN
 hkrSh("zye",b=>"소환수·포대가 "+ZYEN+"번 맞힐 때마다 검은 물에서 다리 "+ZYEL+"개가 차례로 내리찍음");
 hkdD("zyc",b=>"(폭발) 소환수 버프가 있는 동안 (🏵️ 마력 폭풍 겹 · 📣 진군 명령 · 🦸 전군 강화 금빛 · 소환수 공격 속도 덤 · 🧚 정령) "+zyCI()/1000+"초마다 내 둘레와 걷는 소환수 둘레 (구슬 원 ×"+ZYCR+") 적 모두에게 구슬 한 번 피해 ×"+ZYCM+" (겹치면 한 번) · 큰 고리 + \"❇️ 폭풍!\" · 칸 덮개 = 다음까지");
 hkrSh("zyc",b=>"(폭발) 소환수 버프가 있는 동안 "+zyCI()/1000+"초마다 폭풍");
-hkdD("zyf",b=>"(폭발) "+hkuR5Tx(ZYFN,"근접 소환수")+" 마지막으로 친 그 소환수 앞쪽 (촉수 = 나에게서 먼 쪽)으로 싸움터 끝까지 땅을 가름: 그 줄 (폭 "+ZYFW*2+") 위 적 모두 그 소환수 한 방 ×"+ZYFM+" · \"🦣 땅 가르기!\" + 큰 흔들림 · 칸 아래 지금 수 · 줄 위 적마다 붙인 성질 (펑·울림·불) · 소환수가 친 것이라 〽️ 금은 안 쌓여요");
-hkrSh("zyf",b=>"(폭발) 근접 소환수가 "+ZYFN+"번 칠 때마다 땅을 갈라요");
+hkdD("zyf",b=>"(폭발) "+hkuR5Tx(ZYFN,"근접 소환수")+" 마지막으로 친 그 소환수 앞쪽 (촉수 = 나에게서 먼 쪽)으로 그 내려찍기 범위의 "+ZYFL+"배만큼 땅을 가름 (싸움터 끝에서 멈춤): 그 줄 (폭 "+ZYFW*2+") 위 적 모두 그 소환수 한 방 ×"+ZYFM+" · \"🦣 땅 가르기!\" + 큰 흔들림 · 칸 아래 지금 수 · 줄 위 적마다 붙인 성질 (펑·울림·불) · 소환수가 친 것이라 〽️ 금은 안 쌓여요");
+hkrSh("zyf",b=>"(폭발) 근접 소환수가 "+ZYFN+"번 칠 때마다 그 내려찍기 범위의 "+ZYFL+"배만큼 앞으로 땅을 갈라요");
 hkdD("zuc",b=>"(소환) 근접 소환수가 치는 자리 (휘두름 = 맞을 적 자리 · 내려찍기 = 그 자리 · 촉수 큰 팔 = 솟을 때) 둘레 "+ZMV.pR+" 보통 적을 그 자리 쪽으로 "+ZMV.pl+" 끌어와요 · 같은 소환수는 "+ZMCP/1000+"초에 한 번 · 문지기·보스 X");
 hkrSh("zuc",b=>"근접 소환수가 치는 자리로 적을 끌어와요");
 hkdD("zui",b=>{let R=ZMV.lR;try{if(S)R=hkwR(ZMV.lR*boomRM())}catch(e){}return "(폭발) 소환수가 나올 때 (처음·쓰러진 뒤 다시 · 거인 = 땅에 닿는 순간) 그 자리 둘레 쾅: 그 소환수 한 방 ×2 + 맞은 적 "+ZVN.rT/1000+"초 멈춤 (문지기·보스 "+ZSTT.st.bT/1000+"초) · 반경 = 몸 크기만큼 (🗿 골렘 크기 이상은 👿 거인도 "+ZMV.lR+"까지 · 🛢️가 키움 · 지금 "+R+" · 작은 소환수는 작게) · 쾅에 붙인 성질 (펑·울림·불) · 소환수가 친 것이라 〽️ 금은 안 쌓여요"});
@@ -22261,12 +22275,12 @@ function kbgDo2(e,s,t){if(dead||!S||!(S.hp>0))return 0;const [x,y]=kmrAt(e,s),L=
 /* ===== 🐲 ⛈️ 🗻 🔆 원소 큰 한 방 = eaUlt 한 번 (🎇 🌬️ = 아래 eaQ 줄기·터짐마다) ===== */
 const KBGU={edr:"🐲",eth:"⛈️",egl:"🗻",elb:"🔆"};
 function kbgEu2(e,R0,s,t,x0,y0){if(dead||!S||!(S.hp>0)||t-bossWarn<2200)return 0;const id=e.id,U=boomRo(EAUL[id]),fr=!!e.fr,um=R0.has?R0.mul:U.m*(fr?FUM*(EAS.fw||1):EAS.sp),q=kolTg(s);let x=x0,y=y0,L=[];if(q){const P=monPt(q);x=P[0];y=P[1]}kbgN(id+"2");
-  if(id=="egl"){x=PX;y=PY;L=spIn(x,y,U.r);for(const o of L)spHit(o,um,id,t,"🗻","#cfeeff",1);spFx({k:"frn",t0:t,x,y,R:U.r,sd:Math.random(),_bmd:1,_x:1})}
+  if(id=="egl"){x=PX;y=PY;L=spIn(x,y,U.r);for(const o of L)spHit(o,um,id,t,"🗻","#cfeeff",1);spFx({k:"frn",t0:t,x,y,R:U.r,sd:Math.random(),_bmd:1,_x:1});nsBm(x,y,U.r,t,"ics")/* 📏 12-21 첫 획 (15m)과 같이 공용 폭발 = 맞는 반경 (옛: _bmd만 = 안 그려짐) */}
   else if(id=="elb"){const G=x5BG(),w=U.w*G,sx=PX,sy=PY-40*SZ,ty=y-40*SZ,dx=x-sx,dy=ty-sy,Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln;
     for(const o of spAll()){const [ox,oy]=monPt(o),qy=oy-monCY(o)*SZ*.6,px=ox-sx,py=qy-sy,al=px*ux+py*uy,pp=Math.abs(px*uy-py*ux);if(al>-10&&pp<=w+((o.s||1)-1)*14){L.push(o);spHit(o,um,id,t,"🔆","#fff6b0",1)}}
     SPX.lb.push({x0:sx,y0:sy,x1:sx+ux*900,y1:sy+uy*900,t0:t,w:2.6*G});if(SPX.lb.length>LBFX+3)SPX.lb.splice(0,SPX.lb.length-LBFX-3)}
   else{L=spIn(x,y,U.r);for(const o of L)spHit(o,um,id,t,KBGU[id],id=="edr"?"#ffb060":"#fff6b0",1);
-    if(id=="edr")spFx({k:"mtrB",t0:t,x,y,R:U.r,sd:Math.random(),s:1,_bmd:1,_x:1});else{const Z=L.slice(0,6).map(m=>{const [mx,my]=monPt(m);return [mx,my-monCY(m)*SZ*.6]});spFx({k:"thd",t0:t,x,gy:y,sd:Math.random(),Z,_x:1});wRing(t,x,y,24,U.r,380,"rgb(150,185,255)",5,1)}}
+    if(id=="edr"){spFx({k:"mtrB",t0:t,x,y,R:U.r,sd:Math.random(),s:1,_bmd:1,_x:1});nsBm(x,y,U.r,t,"fbl")/* 📏 12-21 위와 같음 */}else{const Z=L.slice(0,6).map(m=>{const [mx,my]=monPt(m);return [mx,my-monCY(m)*SZ*.6]});spFx({k:"thd",t0:t,x,gy:y,sd:Math.random(),Z,_x:1});wRing(t,x,y,24,U.r,380,"rgb(150,185,255)",5,1)}}
   spKill(L,80);return L.length}/* 15m eaUlt 맞음 줄 그대로 (움찔 · 얼림 · 흔들림 · 번쩍 · boomFx · 알림 · 🔁 굴림 = 첫 획만) */
 const kbgEu2W=x5BW(kbgEu2);
 {const _u=eaUlt;eaUlt=function(e,t,x,y){if(!e||!KBGU[e.id]||!kmrOn()||dead||!S||!(S.hp>0)||t-bossWarn<2200)return _u.apply(this,arguments);const me=this,a=arguments,R0={k:e.id};
@@ -26634,7 +26648,7 @@ function kxHud(){if(!S||!S.cls)return;const B=S.bx;const v=document.querySelecto
 function kxPl(){const B=kxB();return S.rb?'이번 판 카드 '+B.n+'/'+kxCap():'카드 = 첫 환생 뒤'}/* 창 머리 오른쪽 글 */
 function kxWin(){const w=kxEl("kxw","kxw");w.hidden=false;w.classList.remove("kxwa");w.onclick=e=>{if(e.target===w)kxClose()};return w}
 function kxClose(){const w=document.getElementById("kxw");if(w){w.hidden=true;w.innerHTML=""}KX.sel=-1;KX.w=0;kxHud();try{render()}catch(e){}}
-function kxItH(r){if(!r||!r.it)return "";const it=r.it,u=r.got?(()=>{try{return upd(it)}catch(e){return ""}})():"",st=(()=>{try{const a=istats(it);return ["atk","def","hp","mp"].filter(k=>a[k]).slice(0,2).map(k=>SN[k]+" +"+a[k]).join(" · ")}catch(e){return ""}})();
+function kxItH(r){if(!r||!r.it)return "";const it=r.it,u=r.got?(()=>{try{return upd(it)}catch(e){return ""}})():"",st=(()=>{try{const a=istats(it);return ["atk","def","hp","mp"].filter(k=>a[k]).slice(0,2).map(k=>snK(k,it)+" +"+a[k]+snXt(k,a[k],it)).join(" · ")}catch(e){return ""}})();
   return '<div class="kxit g'+it.g+'"><span class="kxii">'+iic(it)+u+'</span><span><b style="color:'+GC[it.g]+'">'+GN[it.g]+' '+it.n+'</b><small>'+st+(u.indexOf('"cu"')>=0?' · <span class="kxup">▲ 지금보다 좋음</span>':'')+(r.eq?' · <span class="kxup">⚡ 바로 꼈어요</span>':r.got?'':' · <span class="kxdn">'+(r.st?'다른 직업 장비라 창고에 뒀어요':r.sh?'자동 분해 ⚙️+'+r.sh:'가방에 못 넣음')+'</span>')+'</small></span></div>'}
 function kxCardH(k,j,sel){const st=kxSt(k),a=kxAdd(k),[b,f]=kxBA(k,a),cap=f<b+a*OPD[k].b-1e-9,dots=[...Array(KXST)].map((_,i)=>'<i class="'+(i<st?"on":i<st+a?"nx":"")+'"></i>').join("");
   return '<button type="button" class="kxcd'+(sel?" sel":"")+'" data-kxj="'+j+'"><span class="kxci">'+kxIc(k)+'</span><span class="kxcn"><b>'+OPD[k].n+'</b> <small>'+kxSub(k)+'</small><br>'+kxFmt(k,b)+' → <b class="kxv">'+kxFmt(k,f)+'</b>'+(cap?' <small class="kxmx">(최대)</small>':'')+(a>1?' <small class="kxmx">(빠른 출발 2단)</small>':'')+'</span><span class="kxst"><span class="kxdt">'+dots+'</span>'+Math.min(KXST,st+a)+'/'+KXST+'</span></button>'}
@@ -27013,7 +27027,7 @@ function ls6CmpH(it,cur){const req=ireq(it),ok=clsOk(it),wx=wtX(it),ub=ok?uqBad(
     h+='<div class="l6c-pw'+(d>0?" u":d<0||ub||S.lv<req?" d":"")+'">'+t+'</div>'}
   h+='<div class="l6c-sc"><table class="l6c-t"><colgroup><col><col class="v"><col class="v"><col class="d"></colgroup><thead><tr><th>능력치</th><th>지금</th><th>고르면</th><th>차이</th></tr></thead><tbody>';
   const dd=(d,f,z)=>Math.abs(d)<z?'<td class="zr">-</td>':'<td class="'+(d>0?"up":"dn")+'">'+(d>0?"▲":"▼")+f(Math.abs(d))+'</td>',zr='<span class="zr">-</span>';
-  if(!me){const a=cur?istats(cur):{},b=istats(it);["atk","def","hp","mp"].forEach(k=>{const x=a[k]||0,y=b[k]||0;if(x||y)h+='<tr><td>'+SN[k]+'</td><td>'+(x?fN(x):zr)+'</td><td>'+(y?fN(y):zr)+'</td>'+dd(y-x,fN,.5)+'</tr>'});
+  if(!me){const a=cur?istats(cur):{},b=istats(it);["atk","def","hp","mp"].forEach(k=>{const x=a[k]||0,y=b[k]||0;if(x||y)h+='<tr><td>'+snK(k,it)+'</td><td>'+(x?fN(x):zr)+'</td><td>'+(y?fN(y):zr)+'</td>'+dd(y-x,fN,.5)+'</tr>'});
     /* 옵션: 02 itemCard opDiff와 같은 값 (꺼진 고유옵션은 빼고 회색 줄) */const uo=uqOffV(it),uc=cur&&cur.op?uqOffV(cur):"",A={},Bv={},N={},U={},OF={};
     (it.op||[]).forEach(x=>{const u=isUq(it,x);if(u)U[x.k]=1;if(x.u)N[x.k]=opNmU(x,it);if(uo&&u){OF[x.k]=(OF[x.k]||0)+x.v;return}A[x.k]=(A[x.k]||0)+x.v});
     (cur&&cur.op||[]).forEach(x=>{const u=isUq(cur,x);if(u){U[x.k]=1;if(x.u&&!N[x.k])N[x.k]=opNmU(x,cur)}if(!(uc&&u))Bv[x.k]=(Bv[x.k]||0)+x.v});
@@ -27158,7 +27172,7 @@ setInterval(()=>{try{if(pvOn()){ls6Lv();if(pvOpen()&&sheetName=="ps")pvSkR()}}ca
 const FG={hl:"",res:{},msg:null,aff:"",sig:"",tab:"st",cg:3,ds:new Set()};let fgA=null;
 const FGK=[["atk","공격"],["def","방어"],["hp","HP"],["mp","마력"]];
 function fgVis(){return sheetName=="fg"&&!$("sheet").hidden}
-function fgUp(sl,a,b){const A=slotBX(sl,a),Z=slotBX(sl,b),r=[];for(const[k,l]of FGK){const d=(Z[k]||0)-(A[k]||0);if(d)r.push(l+" "+(d>0?"+":"−")+Math.abs(d).toLocaleString())}return r.join(" · ")}
+function fgUp(sl,a,b){const A=slotBX(sl,a),Z=slotBX(sl,b),r=[];for(const[k,l]of FGK){const d=(Z[k]||0)-(A[k]||0);if(d)r.push((k=="atk"&&snK(k,S.eq&&S.eq[sl])==SN.mp?"마력":l)+" "+(d>0?"+":"−")+Math.abs(d).toLocaleString())}return r.join(" · ")}
 function fgRow(sl){const it=S.eq[sl],n=slv(sl),mx=n>=MAXE,no=stNo(sl),off=eqOff(sl),busy=!!(fgA||stA),r=FG.res[sl];
   const nm=it?'<em class="fg-n" style="color:'+GC[it.g]+'">'+it.n+'</em>':'<em class="fg-n fg-e">'+SL[sl][0]+' · 비어 있음</em>';
   const up=mx?"":fgUp(sl,n,n+1);
@@ -29138,7 +29152,7 @@ window._gnV=()=>({n:Object.assign({},GNW.n),rs:gnRs(),ds:gnDs(gnow()),aq:GNW.an?
    가. 빛기둥 = 영웅 이상 장비가 떨어진 자리에 등급 색 기둥 (영웅 2초 · 전설 이상 3.5초 = SCR3.bd · 굵고 길게 + 바닥 고리·반짝이·테두리) + 이름표 (옛 작은 "영웅 무기!" 글 대신)
    나. 세진 숫자 = 공격력이 오르면 아래 DPS 칸 자리에 "공격력 4 → 49 ▲" 1.5초 (장비·노드·대장간·레벨 업·보석 등 무엇이든 공격력이 오른 순간) · LEVEL UP·첫걸음 선물 글을 층 클리어 글과 다른 높이로
    다. 다음 한 가지 = 층 칸 밑 (세로 = 🔍 단추 왼쪽) 한 줄: 문(scr3NxAdd) → 빈 스킬 칸 → 가방의 더 좋은 장비 ▲ → 첫걸음 선물 → 가장 가까운 🪜 목표 · 누르면 그 창
-   보기만 (세기·저장 그대로) · 피해 숫자·치명 별은 안 건드림 (합치지도 않음) · 가볍게 (fxLite·그림 줄이는 중) = 빛기둥 꾸밈 (고리·반짝이·테두리)만 뺌 · 소리 없음
+   보기만 (세기·저장 그대로) · 피해 숫자·치명 별은 안 건드림 (합치지도 않음) · 가볍게 (fxLite·그림 줄이는 중) = 화면 테두리 번쩍 뺌 + 불똥·오르는 빛 수 줄임 (12-21 밤 새 빛기둥 = scr3BG 위 글) · 소리 없음
    원래 파일은 안 고침 = 감싸기만: dropIt·giveItem·killMon·fieldKill·bpGround·bpTop·addText · css = css/screen3.css (#scr3n·#scr3p·#scr3e)
    ★ 문: scr3NxAdd(fn) · fn() → null 또는 {t:"글(<b> 가능)", k:"ps"|"eq"|"gl"|"npg"|"rb"|함수, c:"sk"|"eq"|"gf"|"gl"} · 먼저 넣은 것이 맨 앞 · 스킬 칸 열기 시간 (사용자가 정하는 중)이 "스킬 칸 열기 시작"을 넣을 자리 */
 /* 빛기둥 굵기 = 가운데 기둥 (월드 단위 · 전설·유니크 L / 영웅 H) · 9z75 사용자 OK "1" = 가늘게 (옛 44 / 30) · 높이·밝기·흰 줄·화면 끝 번쩍 그대로 · 고리·반짝이 = 옛 크기 (SCR3.bwR) */
@@ -29152,10 +29166,14 @@ function scr3Rgb(h,a){const n=parseInt(String(h).slice(1),16);return "rgba("+(n>
 {const _f=fieldKill;fieldKill=function(f){try{if(f&&f.px!=null)SCR3.kp=[f.px,f.py,gnow()]}catch(e){}return _f.apply(this,arguments)}}
 /* 보스 상자 장비 = 빛기둥은 장비 하나에 한 번, 상자를 열 때만 (9z68 14_판정 3번 · 보스를 잡을 때 = kxDrop이 dropIt을 부르는 길 (KX.cap) 은 끔) */
 SCR3.op=0;if(typeof kxOpen1=="function"){const _o=kxOpen1;kxOpen1=function(){SCR3.op++;try{return _o.apply(this,arguments)}finally{SCR3.op--}}}
-{const _g=giveItem;giveItem=function(it){let on=0;try{on=((SCR3.dr>0&&!(typeof KX!="undefined"&&KX.cap))||SCR3.op>0)&&it&&it.g>=3&&String(addText)!="()=>{}"&&!document.hidden/* 방치 보상 (01 offlineReward = addText 빈 함수) · 꺼진 화면 = 안 그림 */;if(on)SCR3.skT=GN[it.g]+" "+SL[it.sl][0]+"!"}catch(e){on=0}
-  try{const r=_g.apply(this,arguments);if(on&&S.inv.includes(it))scr3Beam(it);return r}finally{SCR3.skT=null}}}
+{const _g=giveItem;giveItem=function(it){let on=0;try{on=((SCR3.dr>0&&!(typeof KX!="undefined"&&KX.cap))||SCR3.op>0)&&it&&it.g>=2&&String(addText)!="()=>{}"&&!document.hidden/* 방치 보상 (01 offlineReward = addText 빈 함수) · 꺼진 화면 = 안 그림 */;if(on&&it.g>=3)SCR3.skT=GN[it.g]+" "+SL[it.sl][0]+"!"}catch(e){on=0}
+  try{const r=_g.apply(this,arguments);if(on&&S.inv.includes(it))(it.g>=3?scr3Beam:scr3Ping)(it);return r}finally{SCR3.skT=null}}}
 function scr3Beam(it){const k=SCR3.kp,t=gnow(),p=k&&t-k[2]<1500?k:[MX,MY],L=it.g>=4,col=GC[it.g]||"#ffffff",nm=GN[it.g]+" "+(it.sl=="weapon"?wtNmI(it):SL[it.sl][0]);
-  const b={x:p[0],x0:p[0],y:p[1],g:it.g,L,col,nm,t0:t,d:L?SCR3.bd.L:SCR3.bd.H};scr3BX(b);SCR3.B.push(b);if(SCR3.B.length>12)SCR3.B.shift();if(!scr3Lite())scr3Edge(L?"L":"H",col)}
+  const b={x:p[0],x0:p[0],y:p[1],g:it.g,L,col,nm,t0:t,d:L?SCR3.bd.L:SCR3.bd.H};scr3BX(b);scr3Push(b);if(!scr3Lite())scr3Edge(L?"L":"H",col)}
+/* 희귀 = 기둥·이름표 없이 떨어진 자리에 작은 빛 (0.7초 · 옛 "희귀 ○○!" 글은 그대로) */
+function scr3Ping(it){const k=SCR3.kp,t=gnow(),p=k&&t-k[2]<1500?k:[MX,MY],b={x:p[0],x0:p[0],y:p[1],g:it.g,L:false,p:1,col:GC[it.g]||"#ffffff",nm:"",t0:t,d:700};scr3BX(b,10);scr3Push(b)}
+/* 12개까지 (넘치면 희귀 빛부터 · 없으면 가장 오래된 것) */
+function scr3Push(b){const B=SCR3.B;if(B.length>=12){const j=B.findIndex(x=>x.p);B.splice(j>=0?j:0,1)}B.push(b)}
 /* 기둥 · 이름표 = 같은 x · 지금 보이는 캔버스 가로 범위 안 (세로 폰은 캔버스가 화면보다 넓음 · 08 cvBox · 9z72 D-1) · 이름표 위 끝 = 위 HUD (체력 칸 · 오른쪽 위 칸 · 화면 위에 뜬 띠) 의 보이는 아래 끝 밑 (이름표 가로 폭과 겹치는 것만)
    그릴 때마다 다시 맞춤 (카메라 15n이 캔버스를 옮기면 떨어질 때 잰 자리가 화면 밖으로 감) · 캔버스·화면 칸 = 30ms 기억 · 위 HUD 칸 목록 (css 자리) = 500ms 기억 · hw = 이름표 반 폭 (b.hw · 없으면 보통 이름표를 잼) · 기둥·바닥 타원 반 폭보다 작으면 그것 */
 function scr3Geo(){const n=performance.now();let g=SCR3.geo;if(g&&n>=g.t&&n-g.t<30)return g;const o=g;g={t:n,v:[0,W],cr:null,vt:0,R:o&&n>=o.rT&&n-o.rT<500?o.R:null,rT:o?o.rT:0};
@@ -29166,22 +29184,65 @@ function scr3VisX(){return scr3Geo().v}
 function scr3TopY(x,hw){const g=scr3Geo(),cr=g.cr;if(!cr)return 0;const x0=cr.left+(x-hw)*cr.width/W,x1=cr.left+(x+hw)*cr.width/W;let yb=g.vt;for(const q of g.R){if(q[1]<x0||q[0]>x1)continue;yb=Math.max(yb,q[2])}return (yb-cr.top)/cr.height*H}/* 캔버스 y */
 function scr3BX(b,hw){if(hw==null)hw=b.hw;if(hw==null){try{const m=SCR3.mc||(SCR3.mc=document.createElement("canvas").getContext("2d"));m.font="bold 13px system-ui,sans-serif";hw=(m.measureText(b.nm).width+14)/2}catch(e){hw=40}}b.hw=hw;
   const v=scr3VisX(),h=Math.max(hw,SCR3.bw[b.L?"L":"H"]*1.75)+4,lo=v[0]+h,hi=v[1]-h;b.x=lo>hi?(v[0]+v[1])/2:Math.max(lo,Math.min(hi,b.x0));b.tY=scr3TopY(b.x,hw);return b}
-function scr3Edge(k,col){const v=document.querySelector(".view");if(!v)return;let e=document.getElementById("scr3e");if(!e){e=document.createElement("div");e.id="scr3e";v.append(e)}e.className="";e.style.setProperty("--c3",scr3Rgb(col,k=="L"?.6:.4));void e.offsetWidth;e.className="on"+k}
-function scr3BG(c,t){const B=SCR3.B;if(!B.length)return;const lite=scr3Lite();c.save();c.globalCompositeOperation="lighter";
-  for(let i=B.length-1;i>=0;i--){const b=B[i],q=(t-b.t0)/b.d;if(q>=1){B.splice(i,1);continue}if(q<0)continue;try{scr3BX(b)}catch(e){}/* 그릴 때마다 자리 다시 (카메라) */
-    const a=q<.1?q/.1:q>.7?(1-q)/.3:1,gr=q<.1?.5+q/.1*.5:1,w=SCR3.bw[b.L?"L":"H"]*gr,wR=SCR3.bwR*gr,h=b.L?400:300,x=b.x,y=b.y,col=b.col;
-    let g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,scr3Rgb(col,0));g.addColorStop(1,scr3Rgb(col,.18*a));c.fillStyle=g;c.fillRect(x-w*1.5,y-h,w*3,h);/* 흐린 빛 = 3w */
-    g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,scr3Rgb(col,0));g.addColorStop(.4,scr3Rgb(col,.45*a));g.addColorStop(1,scr3Rgb(col,.85*a));c.fillStyle=g;c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x-w*.18,y-h);c.lineTo(x+w*.18,y-h);c.lineTo(x+w/2,y);c.closePath();c.fill();/* 가운데 = 위로 갈수록 가늘게 */
-    g=c.createLinearGradient(0,y-h*.9,0,y);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(255,255,255,"+(.75*a)+")");c.fillStyle=g;{const lw=Math.max(2,w*.4);c.fillRect(x-lw/2,y-h*.9,lw,h*.9)}/* 흰 줄 = .4w · 적어도 2 */
-    c.beginPath();c.ellipse(x,y,w*1.75,w*.4,0,0,6.283);c.fillStyle=scr3Rgb(col,.45*a);c.fill();/* 바닥 = 작은 타원 3.5w × .8w */
-    if(b.L&&!lite){const r=q*2;if(r<1){c.beginPath();c.ellipse(x,y,wR*(1.2+r*2.4),wR*(.36+r*.7),0,0,6.283);c.lineWidth=3;c.strokeStyle=scr3Rgb(col,.8*(1-r)*a);c.stroke()}
-      c.fillStyle="rgba(255,255,255,"+(.9*a)+")";for(let j=0;j<6;j++){const u=(q*1.6+j/6)%1,sx=x+Math.sin(j*2.4+q*6)*wR*1.1,sy=y-u*h*.8,s=5.5*(1-u)+1.5;c.beginPath();c.moveTo(sx,sy-s);c.lineTo(sx+s*.7,sy);c.lineTo(sx,sy+s);c.lineTo(sx-s*.7,sy);c.fill()}}}
+function scr3Edge(k,col){const v=document.querySelector(".view");if(!v)return;let e=document.getElementById("scr3e");if(!e){e=document.createElement("div");e.id="scr3e";v.append(e)}e.className="";e.style.setProperty("--c3",scr3Rgb(col,k!="H"?.6:.4));void e.offsetWidth;e.className="on"+k}
+/* 🎨 12-21 밤 (사용자 "아이템 떨구는 것도 이펙트 간지나게해줘") + 둘째 (사용자 "이펙트 간지나게 하주면 안됨??" → "이펙트 아이템 드랍이랑 버프"): 모이는 고리 (기다림) → 꼬리별처럼 떨어지는 빛 → 땅에 닿는 순간 빛 번짐 + 하얀 심 + 땅 고리 + 불똥 → 등급 색 기둥 (넓은 번짐 · 흐린 빛 · 가운데 · 흰 줄 · 바닥 빛) + 천천히 오르는 빛
+   등급마다 (높을수록 기다림이 길고 터짐이 큼): 영웅 = 바닥 고리가 되풀이해 퍼짐 · 전설 = 도는 룬 고리 + 화면을 가로지르는 느린 빛 고리 + 살짝 흔들림 · 유니크 = 기둥이 넓게 터졌다 좁아짐 + 땅에 남는 금빛 룬 원 (육각별) + 두 겹 룬 고리 + 땅 고리 두 번 + 화면 빛 고리 둘 + 십자 번쩍 + 빛 비 + 흔들림 + 화면 테두리 금빛 두 번 · 희귀 = 기둥·이름표 없이 작은 빛 (scr3Ping) · 🌀 균열 빛기둥 (17zr) = 몸으로 빨려 들어가는 버프 = 다름
+   수 = 불똥·오르는 빛·빛 비만 [보통 ×1 · ✨ 스킬 이펙트 투명도를 낮춤 (17zz) ×.5 · 가볍게 (fxLite·그림 줄이는 중) ×.25] · 기둥·고리·번쩍은 늘 (떨어진 것은 늘 보임) · 흔들림·화면 테두리 = 가볍게면 안 함 (📳 흔들림 끄기도 따름) · 기둥 빛 = 기둥마다 처음 한 번 · 빛 번짐 = 색마다 한 번 만든 작은 그림 (scr3Gl · 그림마다 새 객체 X) */
+const SCR3F={m:[0,0,0,6,10,14],s:[0,0,6,10,14,16],r:[0,0,0,0,0,12],T:[150,150,100,150,240,380],gl:{}};
+function scr3Lv(){return scr3Lite()?.25:(typeof fxopK=="function"&&fxopK()<1)?.5:1}
+function scr3T(b){return b.p?100:SCR3F.T[b.uq?5:b.g]||150}
+/* 빛 번짐 그림 = 부드러운 동그라미 (색마다 한 번) · scr3Gd = 늘려 그림 (lighter 안에서 = 번짐) */
+function scr3Gl(col){let s=SCR3F.gl[col];if(s)return s;s=document.createElement("canvas");s.width=s.height=64;const x=s.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.22,"rgba(255,255,255,.62)");g.addColorStop(.55,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,64,64);SCR3F.gl[col]=s;return s}
+function scr3Gd(c,s,x,y,rx,ry,a){if(!(rx>0&&ry>0&&a>0))return;c.globalAlpha=Math.min(1,a);c.drawImage(s,x-rx,y-ry,rx*2,ry*2)}
+function scr3BG(c,t){const B=SCR3.B;if(!B.length)return;const fk=scr3Lv();c.save();c.globalCompositeOperation="lighter";c.lineCap="round";
+  for(let i=B.length-1;i>=0;i--){const b=B[i],e=t-b.t0,q=e/b.d;if(q>=1){B.splice(i,1);continue}if(q<0)continue;try{scr3BX(b)}catch(er){}/* 그릴 때마다 자리 다시 (카메라) */
+    c.save();c.translate(b.x,b.y);try{scr3Fall(c,b,e,fk);if(!b.p)scr3Pil(c,b,e,q,t,fk)}catch(er){console.error(er)}c.restore()}
+  c.restore()}
+/* 모이는 고리 → 떨어지는 빛 → 닿는 순간 (빛 번짐 · 땅 고리 · 화면 빛 고리 · 불똥 · 흔들림) */
+function scr3Fall(c,b,e,fk){const g=b.uq?5:b.g,P=b.p,T=scr3T(b),ws=P?6:SCR3.bw[b.L?"L":"H"],h=P?160:b.L?400:300,col=b.col,gl=scr3Gl(col),wh=scr3Gl("#fff");c.fillStyle=col;c.strokeStyle=col;
+  if(e<T){const p=e/T,y=-(1-p*p)*h*1.1;
+    if(!P){const R=ws*(2+(g>=5?14:9)*(1-p));c.globalAlpha=.25+.6*p;c.lineWidth=1.5+1.5*p;c.beginPath();c.ellipse(0,0,R,R*.3,0,0,6.283);c.stroke()}
+    if(g>=5){c.fillStyle="#fff";for(let j=0;j<8;j++){const an=j*.785+p*1.4,r=ws*16*(1-p)+3;c.globalAlpha=.4+.6*p;c.fillRect(Math.cos(an)*r-1.5,Math.sin(an)*r*.3-1.5,3,3)}c.fillStyle=col}/* 유니크 = 금빛 점이 모여듦 */
+    c.globalAlpha=.55;c.lineWidth=ws*1.4;c.beginPath();c.moveTo(0,y-90);c.lineTo(0,y);c.stroke();c.globalAlpha=1;c.strokeStyle="#fff";c.lineWidth=Math.max(2,ws*.45);c.beginPath();c.moveTo(0,y-50);c.lineTo(0,y);c.stroke();
+    scr3Gd(c,gl,0,y,ws*3,ws*3,.9);scr3Gd(c,wh,0,y,ws*1.3,ws*1.3,.9);return}
+  if(P){const p=Math.min(1,e/700);c.globalAlpha=.35*(1-p);c.beginPath();c.ellipse(0,0,ws*5,ws*1.3,0,0,6.283);c.fill()}/* 희귀 = 바닥 빛 */
+  const ei=e-T,D=P?520:g>=5?700:g>=4?600:500;
+  if(!b.hk){b.hk=1;if(!P&&g>=4&&!scr3Lite()){try{if(g>=5){shk(4,340);scr3Edge("U",col)}else shk(2.5,220)}catch(er){}}}/* 닿는 순간 한 번 */
+  if(ei<320){const p=ei/320,k=1-p,s=P?.5:g>=5?1.6:g>=4?1.25:1;scr3Gd(c,gl,0,-4,ws*(4+6*p)*s,ws*(2.4+3*p)*s,k);scr3Gd(c,wh,0,-4,ws*(2.4+2*p)*s,ws*(1.4+1.2*p)*s,k*k)}/* 빛 번짐 + 하얀 심 */
+  if(ei<D){const p=ei/D,R=ws*(1.5+p*(P?6:b.L?11:8));c.globalAlpha=(1-p)*.9;c.strokeStyle=col;c.lineWidth=(P?2:4)*(1-p)+1;c.beginPath();c.ellipse(0,0,R,R*.3,0,0,6.283);c.stroke();
+    if(g>=5&&p>.2){const p2=(p-.2)/.8,R2=ws*(1.5+p2*15);c.globalAlpha=(1-p2)*.6;c.beginPath();c.ellipse(0,0,R2,R2*.3,0,0,6.283);c.stroke()}}
+  if(g>=4&&!P){const DD=g>=5?1300:950,v=scr3VisX(),Rm=Math.max(120,(v[1]-v[0])*.8);for(let k=0;k<(g>=5?2:1);k++){const p=(ei-k*240)/DD;if(p<=0||p>=1)continue;const R=ws*3+Rm*(1-(1-p)*(1-p));c.globalAlpha=(1-p)*(k?.3:.45);c.strokeStyle=k?"#fff":col;c.lineWidth=2.4*(1-p)+.8;c.beginPath();c.ellipse(0,0,R,R*.3,0,0,6.283);c.stroke()}c.strokeStyle=col}/* 화면을 가로지르는 느린 빛 고리 */
+  const n=Math.round(SCR3F.s[g]*fk);if(n&&ei<650){const p=ei/650;c.globalAlpha=1-p;c.lineWidth=2;for(let j=0;j<n;j++){const an=-Math.PI*(.08+.84*((j*.618)%1)),sp=(.12+.22*((j*.37)%1))*(P?.6:g>=5?1.25:1),vx=Math.cos(an)*sp,vy=Math.sin(an)*sp,x=vx*ei,y=vy*ei+.0005*ei*ei,uy=vy+.001*ei,ul=8/Math.max(.05,Math.hypot(vx,uy));c.strokeStyle=j%2?"#fff":col;c.beginPath();c.moveTo(x-vx*ul,y-uy*ul);c.lineTo(x,y);c.stroke()}}}
+/* 기둥 · 바닥 · 등급 무늬 · 오르는 빛 */
+function scr3Pil(c,b,e,q,t,fk){const ei=e-scr3T(b);if(ei<0)return;const g=b.uq?5:b.g,L=b.L,a=q>.7?(1-q)/.3:1,ws=SCR3.bw[L?"L":"H"],gr=Math.min(1,ei/220),bu=g>=5&&ei<420?1+1.6*(1-ei/420)*(1-ei/420):1,w=ws*(.6+.4*gr)*(1+.07*Math.sin(t/110))*bu,h=L?400:300,col=b.col,wR=SCR3.bwR,gl=scr3Gl(col),wh=scr3Gl("#fff"),pu=.85+.15*Math.sin(t/180);
+  if(!b.G){const G=b.G=[];let x=c.createLinearGradient(0,-h,0,0);x.addColorStop(0,scr3Rgb(col,0));x.addColorStop(1,scr3Rgb(col,.28));G.push(x);x=c.createLinearGradient(0,-h,0,0);x.addColorStop(0,scr3Rgb(col,0));x.addColorStop(.4,scr3Rgb(col,.45));x.addColorStop(1,scr3Rgb(col,.85));G.push(x);x=c.createLinearGradient(0,-h*.9,0,0);x.addColorStop(0,"rgba(255,255,255,0)");x.addColorStop(1,"rgba(255,255,255,.75)");G.push(x)}
+  const G=b.G;c.save();c.scale(1,.35+.65*gr);c.globalAlpha=a;c.fillStyle=G[0];c.fillRect(-w*1.5,-h,w*3,h);c.globalAlpha=a*.6;c.fillRect(-w*3.2,-h*.8,w*6.4,h*.8);
+  c.globalAlpha=a;c.fillStyle=G[1];c.beginPath();c.moveTo(-w/2,0);c.lineTo(-w*.18,-h);c.lineTo(w*.18,-h);c.lineTo(w/2,0);c.closePath();c.fill();c.fillStyle=G[2];{const lw=Math.max(2,w*.4);c.fillRect(-lw/2,-h*.9,lw,h*.9)}
+  if(bu>1){c.globalAlpha=(bu-1)/1.6*.8;c.fillStyle="#fff";c.fillRect(-w*.35,-h,w*.7,h)}c.restore();/* 유니크 = 기둥이 넓게 터짐 */
+  scr3Gd(c,gl,0,-3,ws*(g>=5?5.5:g>=4?4.5:3.5)*pu,ws*(g>=5?2:1.6),.65*a);/* 바닥 빛 */
+  c.fillStyle=col;c.globalAlpha=.16*a;c.beginPath();c.ellipse(0,0,ws*4.5,ws*1.1,0,0,6.283);c.fill();c.globalAlpha=.5*a;c.beginPath();c.ellipse(0,0,ws*1.75,ws*.4,0,0,6.283);c.fill();c.strokeStyle=col;
+  if(g<4){for(let k=0;k<2;k++){const p=((ei+k*500)%1000)/1000,R=ws*(2+5*p);c.globalAlpha=(1-p)*.55*a;c.lineWidth=2;c.beginPath();c.ellipse(0,0,R,R*.3,0,0,6.283);c.stroke()}}
+  else{if(g>=5)scr3Rune(c,ei,t,a,wR);const R=wR*1.25*Math.min(1,.5+ei/400);c.save();c.scale(1,.3);c.rotate(t/1100);c.globalAlpha=.9*a;c.lineWidth=2.6;c.beginPath();c.arc(0,0,R,0,6.283);c.stroke();for(let j=0;j<8;j++){c.rotate(.7854);c.fillRect(R-6,-2.5,12,5)}
+    if(g>=5){const r=R*.7;c.rotate(-t/550);c.fillStyle="#fff";c.lineWidth=1.6;c.beginPath();c.arc(0,0,r,0,6.283);c.stroke();for(let j=0;j<6;j++){c.rotate(1.0472);c.beginPath();c.moveTo(r-7,0);c.lineTo(r,-7);c.lineTo(r+7,0);c.lineTo(r,7);c.closePath();c.fill()}}c.restore()}
+  if(g>=5){const f=ei<300?1.6-ei/300*.6:1,L2=ws*12*f*(.75+.25*Math.sin(t/160));c.globalAlpha=.8*a;c.fillStyle="#fff";c.fillRect(-L2,-7.5,L2*2,3);c.fillRect(-1.5,-6-L2*.55,3,L2*1.1);c.fillStyle=col;c.globalAlpha=.45*a;c.fillRect(-L2*.6,-10,L2*1.2,8)}
+  const n=Math.round(SCR3F.m[g]*fk);for(let j=0;j<n;j++){const u=(ei/(1700+(j%3)*450)+j/n)%1,x=Math.sin(j*2.4+ei/700)*ws*(1.2+(j%4)*.55),y=-u*h*.85,s=(1-u)*3.6+1.4;c.globalAlpha=Math.min(1,u*6)*(1-u)*a;c.fillStyle=j%2?"#fff":col;c.beginPath();c.moveTo(x,y-s);c.lineTo(x+s*.7,y);c.lineTo(x,y+s);c.lineTo(x-s*.7,y);c.fill()}}
+/* 유니크 = 땅에 남는 금빛 룬 원 (바깥 원 + 눈금 24 + 육각별 · 천천히 돎 · 기둥이 있는 동안 내내) · 닿는 순간 크게 찍혔다가 자리 잡음 */
+function scr3Rune(c,ei,t,a,wR){const p=Math.min(1,ei/500),R=wR*2.1*(1-(1-p)*(1-p)*(1-p)),st=ei<500?1-ei/500:0;if(!(R>1))return;c.save();c.scale(1,.3);c.strokeStyle="#ffe08a";c.fillStyle="#ffe08a";c.globalAlpha=(.55+.4*st)*a;c.lineWidth=2.2+3*st;c.beginPath();c.arc(0,0,R,0,6.283);c.stroke();c.lineWidth=1.2;c.globalAlpha=.4*a;c.beginPath();c.arc(0,0,R*.9,0,6.283);c.stroke();
+  {const o=-t/2600;c.globalAlpha=.7*a;c.lineWidth=3;c.beginPath();for(let j=0;j<24;j++){const an=o+j*.2618,cs=Math.cos(an),sn=Math.sin(an),r2=R*(j%3?.96:1.02);c.moveTo(cs*R*.9,sn*R*.9);c.lineTo(cs*r2,sn*r2)}c.stroke()}/* 눈금 = 한 줄 그림 */
+  c.rotate(t/1300);c.lineWidth=1.8;c.globalAlpha=(.5+.4*st)*a;const r=R*.86;c.beginPath();for(let s=0;s<2;s++){for(let j=0;j<3;j++){const an=s*1.0472+j*2.0944;j?c.lineTo(Math.cos(an)*r,Math.sin(an)*r):c.moveTo(Math.cos(an)*r,Math.sin(an)*r)}c.closePath()}c.stroke();c.restore()}
+/* 몸·몹 위 (bpTop · 피해 숫자 밑): 전설·유니크 닿는 순간 별 번쩍 + 유니크 빛 비 (몹 무리에 묻히지 않게 · 작게 · 짧게) */
+function scr3FT(c,t){const B=SCR3.B;if(!B.length)return;let fk=-1;c.save();c.globalCompositeOperation="lighter";
+  for(const b of B){if(b.p)continue;const g=b.uq?5:b.g;if(g<4)continue;const q=(t-b.t0)/b.d;if(q<0||q>=1)continue;const ei=t-b.t0-scr3T(b);if(ei<0||ei>=2600)continue;const ws=SCR3.bw.L,wh=scr3Gl("#fff"),col=b.col,a=q>.7?(1-q)/.3:1;c.save();c.translate(b.x,b.y);
+    if(ei<450){const p=ei/450,k=(1-p)*(1-p),Lx=ws*(g>=5?12:8)*(1-.5*p),Ly=Lx*.55,tw=Math.max(1.2,ws*.5*(1-p));c.fillStyle="#fff";c.globalAlpha=k;c.beginPath();c.moveTo(-Lx,-6);c.lineTo(0,-6-tw);c.lineTo(Lx,-6);c.lineTo(0,-6+tw);c.closePath();c.fill();c.beginPath();c.moveTo(0,-6-Ly);c.lineTo(tw,-6);c.lineTo(0,-6+Ly);c.lineTo(-tw,-6);c.closePath();c.fill();scr3Gd(c,wh,0,-6,ws*2.4,ws*2.4,k*.9)}
+    if(g>=5){if(fk<0)fk=scr3Lv();const n=Math.round(SCR3F.r[5]*fk),h=b.L?400:300,wR=SCR3.bwR;for(let j=0;j<n;j++){const u=((ei+j*157)%900)/900,lf=1-ei/2600,x=(((j*.618)%1)*2-1)*wR*1.8,y=-h*.95+u*(h*.95+wR*.4*((j*.37)%1)),s=(1-u*.5)*3.2+1;c.globalAlpha=Math.min(1,u*5)*(1-u)*lf*a;c.fillStyle=j%3?"#fff":col;c.beginPath();c.moveTo(x,y-s*1.6);c.lineTo(x+s*.6,y);c.lineTo(x,y+s*1.6);c.lineTo(x-s*.6,y);c.fill()}}
+    c.restore()}
   c.restore()}
 function scr3BT(c,t){const B=SCR3.B;if(!B.length)return;c.save();c.textAlign="center";c.textBaseline="middle";c.font="bold 13px system-ui,sans-serif";
-  for(const b of B){const q=(t-b.t0)/b.d;if(q<0||q>=1)continue;const a=q<.1?q/.1:q>.75?(1-q)/.25:1,tw=c.measureText(b.nm).width,x=b.x,y=Math.max((b.tY||0)+12,b.y-64)/* 위 HUD 밑 (17p scr3TopY) */,bw=tw+14,bh=20;
+  for(const b of B){const q=(t-b.t0)/b.d;if(q<0||q>=1||b.p)continue;const a=q<.1?q/.1:q>.75?(1-q)/.25:1,tw=c.measureText(b.nm).width,x=b.x,y=Math.max((b.tY||0)+12,b.y-64)/* 위 HUD 밑 (17p scr3TopY) */,bw=tw+14,bh=20;
     c.globalAlpha=a;c.fillStyle="rgba(12,8,16,.75)";c.beginPath();if(c.roundRect)c.roundRect(x-bw/2,y-bh/2,bw,bh,6);else c.rect(x-bw/2,y-bh/2,bw,bh);c.fill();c.lineWidth=1;c.strokeStyle=b.col;c.stroke();c.fillStyle=b.col;c.fillText(b.nm,x,y+1)}
   c.restore()}
 {const _g=bpGround;bpGround=function(c,t){const r=_g.apply(this,arguments);try{scr3BG(c,t)}catch(e){}return r}}
+{const _t=bpTop;bpTop=function(c,t){const r=_t.apply(this,arguments);try{scr3FT(c,t)}catch(e){console.error(e)}return r}}/* 별 번쩍·빛 비 = 이름표 밑 */
 {const _t=bpTop;bpTop=function(c,t){const r=_t.apply(this,arguments);try{scr3BT(c,t)}catch(e){}return r}}
 /* ── 나. 글 높이 ("N층 클리어!"·LEVEL UP!·첫걸음 선물이 같은 때 같은 자리 = 겹침 → 캐릭터 머리 위에 층층이 (클리어 → LEVEL UP → 선물) · 자기 줄이라 피해 숫자에 밀리거나 흐려지지 않음) · 빛기둥이 뜬 장비의 옛 작은 글은 이름표가 대신 ── */
 {const _a=addText;addText=function(x,y,txt,col,d,big){try{if(SCR3.skT&&txt===SCR3.skT){SCR3.skT=null;return}
@@ -30707,6 +30768,16 @@ const A={get on(){return on},up(){load();look();if(shown&&!SEQ.length)shown=null
  t:{get cam(){return cam},get mine(){return mine},get sam(){return sam},get busy(){return !!(fly||SEQ.length||EV.length)},get lite(){return lite},set lite(v){lite=v;sizeNow(1)},N,R,plan,far,view,pick,get HAS(){return HAS},get REC(){return REC},pt:id=>{const r=mp.getBoundingClientRect();return [X(N[id].x)+r.left,Y(N[id].y)+r.top]},bench(n){const t0=performance.now();for(let i=0;i<n;i++)base();const b=(performance.now()-t0)/n,t1=performance.now();for(let i=0;i<n;i++)fx(1e4+i*16);return [b,(performance.now()-t1)/n]}}};
 NPG.b=A;return A}
 
+/* ===== 💎 빛 값 크리스탈 (사용자 12-21 밤 "빛 얻을때 크리스탈 같이 주면 되지 않을까?" → "같이 줘~~ 크리스탈로 기다림을 건너뛰지 못하게 시간단축권을 팔기로 했자너")
+   빛마다 조건이 처음 채워질 때 그 빛의 크리스탈 값 (NPGC[i].r)을 한 번 줌 = 층 조건 (깬 층 npgFl) · 층 조건 없는 빛 (f 1) = 노드 문이 열릴 때 (Lv NPGLV)
+   저장 S.npgCr = 받은 빛 번호 (캐릭터 · 환생해도 남음) · 처음 볼 때 = 이미 산 빛 (연 것 + 여는 중·예약)은 받은 것으로 (두 번 X) · 남은 것 중 이미 채운 빛은 한 번에 줌
+   로그 + 가운데 알림 = 숨은 규칙 X · 1초마다 봄 (방치 셈 awyMute 안에서 주면 글이 안 보여서 · 층 깸·레벨 오름·불러오기 모두 여기서) */
+function npgCrOk(i){const c=NPGC[i];return c.f>1?npgFl()>=c.f:!npgLk()}
+function npgCrP(){if(!S||!S.lv||typeof NPGC=="undefined")return 0;let P=S.npgCr;if(!Array.isArray(P)){const b=Math.min(NPGC.length,npgN()+npgS().q.length);P=S.npgCr=[];for(let i=0;i<b;i++)P.push(i)}
+  let r=0,k=0,a=-1,z=0;for(let i=0;i<NPGC.length;i++){if(P.includes(i)||!npgCrOk(i))continue;P.push(i);k++;const v=NPGC[i].r||0;if(v){if(a<0)a=i;z=i;r+=v}}
+  if(!k)return 0;if(r>0){S.ruby=(S.ruby||0)+r;const w=z>a?(a+1)+"~"+(z+1)+"번째 빛 값":(a+1)+"번째 빛 값";log(RUBY+" 크리스탈 +"+r+" · "+w+" (빛을 열 때 써요)","g");try{gToast("크리스탈 +"+r,w)}catch(e){}}save();return r}
+setInterval(()=>{try{npgCrP()}catch(e){}},1000);
+
 /* ===== 💰 벌이 (2026-12-20 · 명세 docs/팀/게시판/플레이의견_2026-12-20/60_성장설계.md 3·4절 + 64_골드파편_기획.md 3절 · 숫자 모두 [임시]) =====
    사냥 = 100층까지 그대로, 그 위부터 크게 줄어 1000층에서 약 3% (골드·경험치 같은 눈금 incK · 07 mkMon·bossReward가 곱함 · 💰 골드 던전 카드 값은 그대로)
    층 첫 돌파 = 이 캐릭터가 처음 넘은 층마다 덩어리 (덤 없이 누구나 같음): 경험치 incX · 골드 incG · 10층마다 크리스탈 1 (S.ruby = 캐릭터마다)
@@ -30809,15 +30880,18 @@ function sftRift(s){const me=S,go=n=>{if(S!==me||GDG.on||S.lrp||(S.fl||1)<TOPF||
 function sftPay(R){if(sftWkD())return;S.sftW=sftWk();ckAdd(S,"sftL",S.sftW,S.sftW);R.wk=1;R.esh=sftEsh();mbxWeek(S.sftW,[["ess",SFTV.ess],["esh",R.esh]])}/* 늘 우편함으로 (사용자 12-20 "매주 선물받는건 우편이 나은거같아" · 17zt) */
 /* 🎁 이길 때마다 = 옛 1000층 주인 처치 보상 그대로 (사용자 12-21 "정상결전 왜 클리어 하면 상자 안줌?? 여기서 유니크 뜰 확률도 미약하게 있잖아"): 07 kmRw 한 번 = 골드·경험치 · 👑 보스 특수 보석 · 보스 상자 (유니크 굴림 15zzzu 포함 · 이번 판 처음 1000층이면 영웅↑) · 보스 셈 · 재료
    1000층 주인 하나만 (아홉 보스 = 탑의 910~990층에서 저마다 그대로 · 결전 안에서는 안 떨어뜨림) · 어디서 들어갔든 (탑 · 던전 창) 1000층 값으로 셈 · 결과 창 한 줄 + 로그 (kxDrop·kmRw 로그 그대로) */
-function sftLord(R){const f0=S.fl,z0=zone,fb=(S.best||0)<TOPF,g0=S.gold||0,B=kxB(),c0=B?B.ch.length:0,_dg=dropGem;let ng=0,m=null;S.fl=TOPF;zone=Math.min(3,chOf(TOPF));
+/* ✨ 경험치 = 받기 전·뒤 누적 (지난 레벨 몫 + 지금 경험치) 차이 = 보너스·레벨 업·최고 레벨 그대로 실제로 받은 값 (식을 다시 세지 않음 · 기획 12-21 결전_경험치 A) */
+function sftXt(){let t=S.exp||0;for(let l=1;l<(S.lv||1);l++)t+=needL(l);return t}
+function sftLord(R){const f0=S.fl,z0=zone,fb=(S.best||0)<TOPF,g0=S.gold||0,x0=sftXt(),B=kxB(),c0=B?B.ch.length:0,_dg=dropGem;let ng=0,m=null;S.fl=TOPF;zone=Math.min(3,chOf(TOPF));
   dropGem=function(){if(gmOk())ng++;return _dg.apply(this,arguments)};try{m=mkMon("b");if(!m)return;m._lx=MX;m._ly=MY;kmRw(m,"b",fb)}finally{dropGem=_dg;S.fl=f0;zone=z0}
-  R.lb={g:Math.max(0,(S.gold||0)-g0),gm:ng,bx:B&&B.ch.length>c0?(fb?"영웅↑":"희귀↑"):"",n:m?m.n:""}}
-function sftLordT(L,pk){if(!L)return "";const a=L.bx?"🎁 보스 상자 ("+L.bx+")":"",b="💰 "+L.g.toLocaleString()+"G"+(L.gm?" · 💎 보석 "+L.gm:"");/* pk = 17zu_popskin 이긴 창 (선물 칸 꼴) */
-  return pk?'<div class="pks-gs" style="margin:0 0 4px">👑 군주 처치 · '+(a?'<b style="color:var(--pk-h)">'+a+"</b> · ":"")+b+'</div>':'<div class="gdu-ln">'+(L.n||"👑 공허의 군주")+' 처치 · '+(a?"<b>"+a+"</b> · ":"")+b+'</div>'}
+  R.lb={g:Math.max(0,(S.gold||0)-g0),gm:ng,bx:B&&B.ch.length>c0?(fb?"영웅↑":"희귀↑"):"",n:m?m.n:"",x:Math.max(0,sftXt()-x0),cap:lvMax()?1:0}}
+/* 결과 창 한 줄 (+ 이번 판이 1000층 첫 돌파면 둘째 줄 L.fx = 17zq incPay로 실제로 받은 경험치) */
+function sftLordT(L,pk){if(!L)return "";const a=L.bx?"🎁 보스 상자 ("+L.bx+")":"",x=L.x>0?"✨ +"+hudN(L.x)+" · ":L.cap?"✨ 최고 레벨 · ":"",b=x+"💰 "+L.g.toLocaleString()+"G"+(L.gm?" · 💎 보석 "+L.gm:""),f=L.fx>0?"🎁 "+TOPF+"층 첫 돌파 ✨ +"+hudN(L.fx)+" (한 번만)":"";/* pk = 17zu_popskin 이긴 창 (선물 칸 꼴) */
+  return pk?'<div class="pks-gs" style="margin:0 0 4px">👑 군주 처치 · '+(a?'<b style="color:var(--pk-h)">'+a+"</b> · ":"")+b+'</div>'+(f?'<div class="pks-gs" style="margin:0 0 4px"><b style="color:var(--pk-h)">'+f+'</b></div>':""):'<div class="gdu-ln">'+(L.n||"👑 공허의 군주")+' 처치 · '+(a?"<b>"+a+"</b> · ":"")+b+'</div>'+(f?'<div class="gdu-ln"><b>'+f+'</b></div>':"")}
 /* ===== 깸 (17vz gdgFin 안 · 탑은 이미 되돌림 · 탑 spawn 앞) ===== */
 function sftWin(R){const V=S.sftV&&typeof S.sftV=="object"?S.sftV:(S.sftV={n:0,r:{}});V.r=V.r||{};V.n=(V.n||0)+1;S.sftB=SFTN;const wk=TPWK[wtNm()],o=wk&&V.r[wk],t=Math.round(R.el);R.rec=!!wk&&(!o||t<o.t);R.old=o?o.t:0;if(!R.re)s3Seen(4);/* 끝 장면을 다 본 판만 */if(R.rec)V.r[wk]={t,sk:psEqList().map(s=>s.id),d:Date.now()};
   try{sftLord(R)}catch(e){console.error(e)}
-  if((S.best||0)<TOPF){S.retry=null;S.rt=null;S.fl=TOPF;S.fk=0;window._skipN=0;try{floorClear()}catch(e){console.error(e)}}/* 이번 판 처음 = 1000층 클리어 (기록 · 층 첫 돌파 몫 · 정상 = 09 topClr) · 환생 뒤 다시 오른 1000층도 */
+  if((S.best||0)<TOPF){S.retry=null;S.rt=null;S.fl=TOPF;S.fk=0;window._skipN=0;const x0=sftXt();try{floorClear()}catch(e){console.error(e)}if(R.lb)R.lb.fx=Math.max(0,sftXt()-x0)}/* 이번 판 처음 = 1000층 클리어 (기록 · 층 첫 돌파 몫 · 정상 = 09 topClr) · 환생 뒤 다시 오른 1000층도 */
   sftPay(R);R.rf=SFT.tp&&!S.lrp&&rftOpen()?rftBest()+1:0;if(R.rf)sftRift(R.rf);
   log("👑 정상 결전 승리! "+awTm(R.el)+(R.rec?" · 새 기록":"")+(R.wk?" · ✉️ 주간 선물을 우편함으로 보냈어요":""),"g")}
 /* 오르다 짐 = 탑 보스에게 진 것과 같은 셈 (3번 막히면 재정비 · 08 rtFail) */
@@ -31261,7 +31335,7 @@ function vf3Hm(c,F,a,R,ang){if(!vf3K())return false;const lt=fxLite(),e=F.ea||"3
   vf3Rg(c,F.x,F.y,R,e,.4*k,1.6);if(!lt){const q=(ang*55+F.sd*400)%420;vf3Sh(c,F.x,F.y,R*.45,R*.9,e,Math.abs(q),420,Math.floor(Math.abs(ang)*55/420)*3+1,4,null,0,.6)}return true}
 /* ---- 🥢 겹 낙하 · 🌦️ 칼비 (15zn ygTop): 떨어지는 은빛 줄 + 꽂힌 곳 조각 (십자 X) ---- */
 function vf3Yf(c,x,y,H,q,e){if(vf3K())vf3Tl(c,x,y,0,1,H*(1.1+1.2*q),H*.1,e||"3st",.9*q)}
-function vf3Yh(c,x,y,H,a,e,lt){if(!vf3K()||a<0||a>320)return;const E=e||"3st",sd=Math.abs(x*3+y*7|0)%997,k=fxwK(c,x,y,2,.4);vfaBurst(c,x,y-5,H*.24,E,a*1.3,sd,true,.5+.4*k);if(!lt)vfaSparks(c,x,y-2,4,H*.6,E,a,320,sd,6);/* 하얀 별·십자로 안 보이게 = 큰 조각 없이 작은 불씨만 */if(!lt)vfaSmoke(c,x,y,H*.2,a,320,sd,.45,"dst")}
+function vf3Yh(c,x,y,H,a,e,lt){if(!vf3K()||a<0||a>320)return;const E=e||"3st",sd=Math.abs(x*3+y*7|0)%997,k=fxwK(c,x,y,2,.4);vfaBurst(c,x,y-5,H*.24,E,a*1.3,sd,true,.5+.4*k);if(!lt)vfaSparks(c,x,y-2,4,H*.88,E,a,320,sd,6);/* 📏 12-21 불씨 끝 = 맞는 반경 (옛 .6 = 약 68%) *//* 하얀 별·십자로 안 보이게 = 큰 조각 없이 작은 불씨만 */if(!lt)vfaSmoke(c,x,y,H*.2,a,320,sd,.45,"dst")}
 /* 🌛 파동 끝 터짐 (YG.fx): 옅은 판 대신 속 작은 불 + 맞는 테 R */
 function vf3Yx(c,F,a){if(!vf3K())return false;const e=F.e||"3cu",sd=Math.abs(F.x*3+F.y*7|0)%997;const k=fxwK(c,F.x,F.y,2,.6),r=Math.min(F.R,96);vfaRing(c,F.x,F.y,F.R,F.e||"",a,360);vfaBurst(c,F.x,F.y-9,Math.min(42,r*.42),F.e||"",a,sd,true,.55+.45*k);if(k>.6)vf3Sh(c,F.x,F.y-6,r*.1,r*.75,e,a,340,sd,fxLite()?3:6,null,0,1);return true}
 /* 🧵 덧베기 */
@@ -31659,8 +31733,8 @@ function vf5Fis(e){return vf5C("fis"+e,640,160,g=>{const E=FXGM.EC[e],Q=(VFP[e]|
   const p=(k,o)=>{g.beginPath();P.forEach((v,i)=>{const y=v[1]-v[2]*k-o;i?g.lineTo(v[0],y):g.moveTo(v[0],y)});for(let i=N;i>=0;i--)g.lineTo(P[i][0],P[i][1]+P[i][2]*k+o);g.closePath()},B=[];for(let i=2;i<N;i+=2)for(const s of [-1,1]){if(vfaH(i*s+850)<.74)continue;const v=P[i],l=14+20*vfaH(i+s*3+860),dx=(vfaH(i*2+s+870)-.1)*34;B.push([v[0],v[1],v[0]+dx*.45,v[1]+s*l*.5,v[0]+dx+10*(vfaH(i+880)-.5),v[1]+s*l])}
   const b=(w,col)=>{g.strokeStyle=col;for(const v of B){g.lineWidth=w;g.beginPath();g.moveTo(v[0],v[1]);g.lineTo(v[2],v[3]);g.stroke();g.lineWidth=w*.55;g.beginPath();g.moveTo(v[2],v[3]);g.lineTo(v[4],v[5]);g.stroke()}};
   b(9,"rgba("+Q+",.85)");p(13,6);g.fillStyle="rgba("+Q+",.9)";g.fill();b(4,"rgb("+E.o+")");p(13,1.5);g.fillStyle="rgb("+E.o+")";g.fill();b(1.5,"rgb("+E.m+")");p(10,0);g.fillStyle="rgb("+E.m+")";g.fill();p(7.4,-.5);g.fillStyle="rgb(10,4,12)";g.fill();g.save();g.clip();p(2,0);g.fillStyle="rgba("+E.o+",.85)";g.fill();g.restore()})}
-function vf5Zy(c,F,t){if(!vf5Ok())return false;const a=t-F.t0,e=a/1200;if(a<0||e>=1)return true;const g=Math.min(1,e*6),al=e<.6?1:1-(e-.6)/.4,d=F.x1>=F.x0?1:-1,L=Math.abs(F.x1-F.x0),E=vf5E(F.e,"5dk"),H=ZYFW*2*AUY,hx=F.x0+d*L*g;if(L<2)return true;c.save();c.beginPath();c.rect(d>0?F.x0-4:hx,F.y0-H,L*g+4,H*2);c.clip();vf5I(c,vf5Fis(E),F.x0+d*L/2,F.y0,L+8,H,al,0,d);c.restore();
-  if(!FXGM.lite()){const n=Math.max(4,Math.round(L/46));for(let i=0;i<n;i++){const q=(i+.5)/n,b=a-q*200;if(b<0)continue;const x=F.x0+d*L*q;vfaSmoke(c,x,F.y0+(vfaH(i+3)-.5)*20,24,b,620,i*7,.75,i%2?"smk":"dst");if(b<420)vf5Ft(c,vf5Up("soil",E,9,0),x,F.y0+5,44,46*Math.sin(b/420*3.1)*(.6+.5*vfaH(i+9)),1-b/420,i&1?1:-1)}}return true}
+function vf5Zy(c,F,t){if(!vf5Ok())return false;const a=t-F.t0,e=a/1200;if(a<0||e>=1)return true;const g=Math.min(1,e*6),al=e<.6?1:1-(e-.6)/.4,d=F.x1>=F.x0?1:-1,L=Math.abs(F.x1-F.x0),E=vf5E(F.e,"5dk"),H=ZYFW*2/* 📏 12-21 그림 높이 = 맞는 줄 (위아래 ZYFW · 맞음은 AUY 없이 화면 그대로 · 옛 ×AUY = 55%) */,hx=F.x0+d*L*g;if(L<2)return true;c.save();c.beginPath();c.rect(d>0?F.x0-4:hx,F.y0-H,L*g+4,H*2);c.clip();vf5I(c,vf5Fis(E),F.x0+d*L/2,F.y0,L+8,H,al,0,d);c.restore();
+  if(!FXGM.lite()){const n=Math.max(4,Math.round(L/46));for(let i=0;i<n;i++){const q=(i+.5)/n,b=a-q*200;if(b<0)continue;const x=F.x0+d*L*q;vfaSmoke(c,x,F.y0+(vfaH(i+3)-.5)*ZYFW*1.2,24,b,620,i*7,.75,i%2?"smk":"dst");if(b<420)vf5Ft(c,vf5Up("soil",E,9,0),x,F.y0+5,44,46*Math.sin(b/420*3.1)*(.6+.5*vfaH(i+9)),1-b/420,i&1?1:-1)}}return true}
 /* 🦍 큰 휩쓸기 (W.L = 닿는 앞 · W.Hh = 위아래) */
 function vf5Swp(c,W,e){if(!vf5Ok())return false;const E=vf5E(W.e,VF5S[W.uk]||"5so"),R=Math.max(20,W.L),cy=W.y-20*Math.min(3,W.bs)*SZ,r=Math.min(1,W.Hh/Math.max(1,R)*1.12),u=Math.min(1,e*1.7),a=-1.25+2.5*(1-Math.pow(1-u,2)),fa=e<.4?1:1-(e-.4)/.6;c.save();c.translate(W.x,cy);c.scale(W.d,r/AUY);vfaArc(c,0,0,R,-1.25,a,E,fa);if(!FXGM.lite())vfaArc(c,0,0,R*.8,-1.25,a-.2,"5so",.5*fa);c.restore();
   if(!FXGM.lite())for(let i=0;i<4;i++){const b=-1+.66*i;if(b<a)vfaSmoke(c,W.x+W.d*Math.cos(b)*R*.85,cy+Math.sin(b)*R*r*.85+8,R*.13,e*360-i*25,420,i*9,.55,"dst")}return true}
@@ -32245,8 +32319,8 @@ window._nbV=()=>({n:Object.assign({},NBG.n),q:NBG.q.length,ph:NBG.ph,gd:nbGdL(),
    한 판 = 세 겹 × 100칸 + 문지기 · 여기 = 씨앗 하나로 판을 짜기만 (싸움 = 17zr_rift_run · 기둥 = 17zr_rift_pylon) · 화면·저장 X → 브라우저 없이 시험 (tests/rift_roll.js)
    rftRoll(씨앗, 도전?) → {sd, ly:[{z 장소, m:[적 둘], k 결, L:[명단]} ×3], g 문지기 구역} · 명단 한 칸 = {k "n" 일반·"g" 🐗 거대·"e" ✨ 정예·"b" 👑 보스, s 적 둘 중 하나, p 기둥 종류 (정예만 · 없으면 -1)}
    같은 씨앗 = 늘 같은 판 (도전 = 단계가 씨앗 · 방치 = 균열마다 새 씨앗) · 숫자 [임시] */
-const RFK={s:{ic:"🌱",nm:"떼",n:65,g:1,e:4,el:1,cap:18,nx:3,f0:3,mn:2},d:{ic:"🛡️",nm:"방패",n:38,g:5,e:7,el:0,cap:10,nx:3,f0:2,mn:0},b:{ic:"🐗",nm:"큰 놈",n:19,g:13,e:6,el:2,cap:5,nx:2,f0:1,mn:0}};/* 결: 마리 수 · el 정예 묶음 (1 하나씩 · 0 한두 마리 · 2 둘씩) · cap 화면에 한 번에 · nx 이만큼 남으면 다음 물결 · f0 첫머리 일반 · mn 묶음 사이 일반 (가장 적게) */
-const RFP={n:1,g:3,e:5,b:12},RFLY=100,RFRUN=15,RFBP=[50,75],RFPY={p:.1,n:2,k:4},RFSHT={skarch:1,shaman:1,wisp:1,priest:1,whelp:1};/* 막대 칸 값 · 겹 칸 · 일반만 이어지는 끝 · 보스가 나오는 자리 (앞 명단 칸 합) · 기둥 확률·한 판 수·종류 · 쏘는 적 (한 겹에 한 종류만) */
+const RFK={s:{ic:"🌱",nm:"떼",n:390,g:1,e:4,el:1,cap:30,nx:3,f0:3,mn:2},d:{ic:"🛡️",nm:"방패",n:228,g:5,e:7,el:0,cap:14,nx:3,f0:2,mn:0},b:{ic:"🐗",nm:"큰 놈",n:114,g:13,e:6,el:2,cap:6,nx:2,f0:1,mn:0}};/* 결: 마리 수 · el 정예 묶음 (1 하나씩 · 0 한두 마리 · 2 둘씩) · cap 화면에 한 번에 · nx 이만큼 남으면 다음 물결 · f0 첫머리 일반 · mn 묶음 사이 일반 (가장 적게) */
+const RFP={n:0.16666666666666666,g:3,e:5,b:12},RFLY=100,RFRUN=90,RFBP=[50,75],RFPY={p:.1,n:2,k:4},RFSHT={skarch:1,shaman:1,wisp:1,priest:1,whelp:1};/* 막대 칸 값 (일반 1/6 · 마리 ×6 = w10 밸런스 2026-12-21_균열_벽.md · 사용자 12-21 "ㅇㅇ바꿔줘") · 겹 칸 · 일반만 이어지는 끝 · 보스가 나오는 자리 (앞 명단 칸 합) · 기둥 확률·한 판 수·종류 · 쏘는 적 (한 겹에 한 종류만) */
 function rftRng(s){s=s>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function rftSeed(s){return (Math.imul(s|0,2654435761)^0x51F7)>>>0}/* 도전 단계 → 씨앗 */
 function rftShuf(A,R){for(let i=A.length-1;i>0;i--){const j=Math.floor(R()*(i+1)),x=A[i];A[i]=A[j];A[j]=x}return A}
@@ -32270,7 +32344,7 @@ function rftRoll(sd,ch){const R=rftRng(sd),M=rftMobs(),Z=rftShuf([0,1,2,3,4,5,6,
    도전 = 10분 (RFV.lim) · 단계마다 정해진 판 · 깨면 그 단계가 방치로 열림 / 방치 = 끝없이 이어짐 · 나갔다 와도 하던 균열 그대로 (S.rft.c) · 다른 단계에 갔다 오면 막대 0 · 같은 판 (S.rft.q)
    쓰러짐: 첫째·둘째 = 그 자리에서 일어나 이 겹만 막대 0부터 (문지기 앞이면 문지기만 가득 찬 체력으로) · 셋째 = 방치면 같은 단계의 새 균열, 도전이면 실패
    저장 = S.rft {b 깬 최고 단계 · c 하던 균열 · q 다른 단계의 판} · S.rftRun = 균열 안에서 저장됐다는 표 · 화면이 꺼진 동안 = 멈춤 (켤 때 17zr_rift_off가 줌) · 숫자 = 모두 [임시] (RFV) */
-const RFV={h0:4,xg:4,gb:2,mb:1.5,cx:1e7,hp:1.1,at:1.05,lim:600000,fall:3,sh:.04,bs:40,w:{s:15,d:7,b:3},dx:200,dl:300,gdl:900,tin:240,tout:420,max:5000,say:1800};/* h0 = 1단계부터 균열 몹 체력 × · xg = 몹마다 경험치·골드 × · gb·mb = 균열의 주인·중간 보스 체력 × 더 · cx = 균열 끝 경험치 (단계마다 ×hp) (사용자 12-21 "더 어렵게 균열" · 밸런스 2026-12-21_균열_1000층.md) · 단계마다 체력·공격 × · 도전 제한 ms · 쓰러짐 수 · 💎 껍질 끝 · 보스가 나오는 가장 낮은 막대 · 물결 마리 · 나오는 거리 · 겹 끝/문지기 뒤 쉼 · 찢어짐 닫힘·열림·그림 기다림 끝 · 글 ms */
+const RFV={h0:4,xg:4,gb:12,mb:3,cx:1e7,hp:1.4,at:1.05,hn:1.5,he:2,lim:600000,fall:3,sh:.04,bs:40,w:{s:24,d:10,b:4},dx:200,dl:300,gdl:900,tin:240,tout:420,max:5000,say:1800};/* w10 (사용자 12-21 밤 "ㅇㅇ바꿔줘" · 밸런스 2026-12-21_균열_벽.md · tests/rift_hard/wall/x6h6.json) = hn 일반 ×1.5 · he 정예·거대 ×2 (h0 위에) [임시] · h0 = 1단계부터 균열 몹 체력 × · xg = 몹마다 경험치·골드 × · gb·mb = 균열의 주인·중간 보스 체력 × 더 · cx = 균열 끝 경험치 (단계마다 ×hp) (사용자 12-21 "더 어렵게 균열" · 밸런스 2026-12-21_균열_1000층.md) · 단계마다 체력·공격 × · 도전 제한 ms · 쓰러짐 수 · 💎 껍질 끝 · 보스가 나오는 가장 낮은 막대 · 물결 마리 · 나오는 거리 · 겹 끝/문지기 뒤 쉼 · 찢어짐 닫힘·열림·그림 기다림 끝 · 글 ms */
 const RFT={on:0,ch:0,s:0,R:null,ly:0,dn:[],ou:[],pt:0,gt:0,fall:0,el:0,lt:0,id:0,sd:1,bq:-1,rs:0,km:null,zz:null,nl:0,res:null,sv:null,tr:null,bk:0,pu:{},pn:0,pre:-1,hon:0,ht:0,bt:-1e9,bx:0,by:0,clr:0,rst:0,kc:{n:0,g:0,e:0,b:0,o:0},tm:[],sel:0,nx:null};
 function rftD(){if(!S.rft||typeof S.rft!="object")S.rft={b:0};return S.rft}
 function rftBest(){return Math.max(0,Math.floor((S&&S.rft&&S.rft.b)||0))}/* 이 캐릭터가 깬 최고 = 고르는 창·자리 (탑의 S.best처럼) */
@@ -32316,11 +32390,11 @@ function rftRdy(i){let ok=true;for(const k of rftSp(i)){const D=MSP[k];if(!D)con
 /* 적 고르기 (15k mPk): 이름·색은 그 적의 것 · 고향 성질 = 가장 약한 단계 (15s "정찰병" 길 gs 2) */
 {const _x=mPk;mPk=function(fl,kind,MZ,sp){if(!RFT.on)return _x.apply(this,arguments);const l=rftL();if(!sp)sp=l?l.m[Math.random()<.5?0:1]:"club";_pkG=2;for(const z in MSPZ){if(+z==9)continue;const p=MSPZ[z].find(q=>q[1]==sp);if(p)return p}return [sp,sp]}}
 {const _x=gsSeen;gsSeen=function(){if(!RFT.on)return _x.apply(this,arguments)}}
-{const _m=mkMon;mkMon=function(kind,sp){const m=_m.apply(this,arguments);if(!RFT.on||!m||typeof m!="object")return m;const n=RFT.s-1,h=rftHK();m.hp=Math.max(1,Math.floor(m.hp*h));m.max=Math.max(1,Math.floor(m.max*h));m.atk=Math.max(1,Math.floor(m.atk*Math.pow(RFV.at,n)));m.x=Math.floor((m.x||0)*RFV.xg);m.g=Math.floor((m.g||0)*RFV.xg);if(m.zt&&m.zt.sh>RFV.sh)m.zt.sh=RFV.sh;
+{const _m=mkMon;mkMon=function(kind,sp){const m=_m.apply(this,arguments);if(!RFT.on||!m||typeof m!="object")return m;const n=RFT.s-1,h=rftHK()*(kind=="n"?RFV.hn:kind=="el"?RFV.he:1);m.hp=Math.max(1,Math.floor(m.hp*h));m.max=Math.max(1,Math.floor(m.max*h));m.atk=Math.max(1,Math.floor(m.atk*Math.pow(RFV.at,n)));m.x=Math.floor((m.x||0)*RFV.xg);m.g=Math.floor((m.g||0)*RFV.xg);if(m.zt&&m.zt.sh>RFV.sh)m.zt.sh=RFV.sh;
   if(kind!="b"&&!m.rl){for(const z in RLT)if(+z!=9&&RLT[z][m.sp]=="r"){m.rl="r";m.rlI=RLW.r.iv;m._zic=ztIc(m);break}}/* 🏹 쏘는 적은 어디서나 쏨 (15zzn · 능력치 그대로) */return m}}
 {const _x=ztIc;ztIc=function(m){const s=_x.apply(this,arguments);return RFT.on&&m&&m._rfS&&s.indexOf("🛡️")<0?"🛡️"+s:s}}
 function rftMk(i){const l=rftL(),o=l.L[i],m=mkMon(o.k=="e"?"el":"n",l.m[o.s]);delete m.t0;m._rfT=RFT.id;m._rfI=i;m._rfK=0;m._rfS=0;m._zAg=1;
-  if(o.k=="g"){const W=RLW.b;m.rl="b";m.rlI=W.iv;m.s*=W.s;m.hp=m.max=Math.max(1,Math.floor(m.max*W.hp));m.atk=Math.max(1,Math.floor(m.atk*W.at));m.g=Math.max(1,Math.floor(m.g*W.rw));m.x=Math.max(1,Math.floor(m.x*W.rw));m.n="거대한 "+m.n}/* 🐗 = 15zzn 값 그대로 */
+  if(o.k=="g"){const W=RLW.b;m.rl="b";m.rlI=W.iv;m.s*=W.s;m.hp=m.max=Math.max(1,Math.floor(m.max*W.hp*RFV.he/RFV.hn));m.atk=Math.max(1,Math.floor(m.atk*W.at));m.g=Math.max(1,Math.floor(m.g*W.rw));m.x=Math.max(1,Math.floor(m.x*W.rw));m.n="거대한 "+m.n}/* 🐗 = 15zzn 값 그대로 */
   if(l.k=="d"){m.sb=m.sbx=Math.max(m.sbx||0,m.kind=="el"?SBN.el:SBN.n);m._rfS=1}/* 🛡️ 결 = 모두 방패 칸 (15k) */m._zic=ztIc(m);return m}
 function rftAlive(){let n=0;const L=rftL().L;for(let i=0;i<L.length;i++)if(RFT.ou[i]&&!RFT.dn[i]&&L[i].k!="b")n++;return n}
 function rftStand(){return fld.some(f=>f.hp>0&&!f._dieAt)}
@@ -32360,7 +32434,8 @@ function rftIn0(s,ch,c){const D=rftD(),R=RFT;let bk=0;dgUp();/* 쓰러진 채 = 
 /* 다음 겹 · 문지기 · 새 균열 (찢어짐 뒤) */
 function rftNext(){if(RFT.gt)return;if(RFT.ly>=2){rftBoss(1);S.fk=rftPts();return}const i=RFT.ly+1;rftTear(RFV.dl,()=>rftRdy(i),()=>rftLyGo(i))}
 function rftCX(s){return Math.floor(RFV.cx*Math.pow(RFV.hp,Math.max(1,s||1)-1))}/* 균열 끝 경험치 (한 판에 한 번) */
-function rftHK(){return RFV.h0*Math.pow(RFV.hp,RFT.s-1)}/* 균열 몹 체력 × (카드 글도 이것) */
+function rftHK(){return RFV.h0*Math.pow(RFV.hp,RFT.s-1)}/* 균열 몹 체력 × (일반 ×hn · 정예·거대 ×he · 보스 ×1 = mkMon 감쌈) */
+function rftHpTx(s){const h=RFV.h0*Math.pow(RFV.hp,s-1),b=h/bhK(TOPF),f=v=>"×"+(+v.toFixed(2));return "체력 (1000층 같은 적보다): 일반 "+f(h*RFV.hn)+" · 정예·거대 "+f(h*RFV.he)+" · 보스 "+f(b*RFV.mb)+" · 주인 "+f(b*RFV.gb)}/* 카드 글 (w10 · 숨은 규칙 X) */
 function rftWin(){RFT.kc.o++;const cx=rftCX(RFT.s);try{effRec(cx,0,"o");gain(cx);log("✨ 균열 "+RFT.s+"단계 끝 경험치 "+xTxt(hudN(cx)),"g")}catch(e){console.error(e)}if(RFT.ch){rftOver({ok:1,cx});return}RFT.clr++;rftD().c=null;log("✅ 균열 "+RFT.s+"단계를 끝냈어요 · 다음 균열이 열려요","o");rftSay("✅ 균열 끝!","✨ 경험치 +"+hudN(cx)+" · 다음 균열이 열려요",1500);rftRe(RFV.gdl)}
 function rftRe(dl){if(!(RFT.nx&&RFT.nx.f))rftNx({sd:rftSeedN()},0);const c=RFT.nx.c;rftTear(dl,()=>rftRdy(4),()=>{RFT.nx=null;rftNew(c)})}
 function rftOver(r){if(!RFT.on||RFT.res)return;r.s=RFT.s;r.ly=RFT.ly;r.gt=RFT.gt;r.p=rftPts()/(RFLY*3);r.el=RFT.el;r.ghp=r.gt&&mon&&mon.max>0?Math.max(0,Math.ceil(Math.max(0,mon.hp)/mon.max*100)):0;r.ch=RFT.ch;r.bk=RFT.bk;RFT.res=r;rftTear(r.now?0:RFV.gdl,null,()=>rftFin(r),1)}
@@ -32448,8 +32523,8 @@ function rftSel(){const b=rftBest(),c=S.rft&&S.rft.c;return Math.max(1,Math.min(
 function rftPc(h){if(h.gt)return 100;let p=h.ly*RFLY;try{rftRoll(h.sd,0).ly[h.ly].L.forEach((o,i)=>{if(h.dn[i]=="1")p+=RFP[o.k]})}catch(e){}return Math.floor(p/3)}
 function rftCard(f){const B=$("sbody");if(!B||!S)return;{const t=$("stitle");if(t&&t.textContent!=="균열")t.textContent="균열"}const b=rftBest(),n=b+1,s=rftSel(),w=rftCan(n,1),w2=b?rftCan(s,0):"",h=rftHas(s),pr=h?rftPc(h):0,sg=[b,s,w,w2,pr,h?h.fl:""].join("|");if(!f&&B._rft===sg&&B.querySelector(".rft-w"))return;B._rft=sg;const L=[];for(let i=Math.max(1,b-4);i<=b;i++)L.push(i);
   B.innerHTML='<div class="rft-w"><div class="rft-c"><b class="rft-h">🌀 방치 · 끝없이 이어져요</b>'+(b?'<div class="rft-st"><button type="button" data-rs="'+(s-1)+'"'+(s>L[0]?"":" disabled")+'>◀</button><b>'+s+'단계</b><button type="button" data-rs="'+(s+1)+'"'+(s<b?"":" disabled")+'>▶</button></div>'+(h?'<small>하던 균열: 막대 '+pr+'% · 💀 '+(h.fl||0)+'/'+RFV.fall+'</small>':'')+'<button type="button" class="rft-go" data-rg="0"'+(w2?" disabled":"")+'>'+(w2||s+"단계 돌기")+'</button>':'<small>도전을 하나 깨면 그 단계가 열려요</small>')+'</div>'+
-    '<div class="rft-c"><b class="rft-h">⚔️ 도전 · '+n+'단계</b><small>제한 '+Math.round(RFV.lim/60000)+'분 · 몇 번이든 · 적 체력 ×'+(RFV.h0*Math.pow(RFV.hp,n-1)).toFixed(2)+' · 공격 ×'+Math.pow(RFV.at,n-1).toFixed(2)+'<br>단계마다 판이 정해져 있어요 · 깨면 방치로 열려요</small><button type="button" class="rft-go" data-rg="1"'+(w?" disabled":"")+'>'+(w||n+"단계 도전")+'</button></div>'+
-    '<div class="rft-c rft-r"><b class="rft-h">균열 규칙</b><small>· 세 겹을 지나면 <b>균열의 주인</b> · 겹마다 장소와 적이 바뀌어요<br>· 막대 (한 판 300칸): 일반 1 · 거대 3 · 정예 5 · 보스 12 (쪼개지거나 불려 나온 적은 0)<br>· 🌱 떼 = 많이, 하늘 틈에서 쏟아짐 · 🛡️ 방패 = 모두 방패 칸, 바닥에서 솟음 · 🐗 큰 놈 = 거대한 적, 틈에서 내려섬<br>· 나오는 중인 <b>검보라 그림자</b>는 맞지도 때리지도 않아요<br>· 보스는 떼 사이에 끼어들고 <b>체력·MP를 채워 주지 않아요</b><br>· 쓰러지면 이 겹부터 다시 · <b>세 번 쓰러지면</b> 방치는 새 균열, 도전은 실패<br>· 정예를 잡으면 10%로 <b>빛기둥</b> (20초 · 한 판에 둘까지): 피해 +50% / 공격·이동 속도 +50% / MP 안 닳음 / 받는 피해 절반<br>· 들어가 있는 동안 탑은 멈춰요</small></div></div>'}
+    '<div class="rft-c"><b class="rft-h">⚔️ 도전 · '+n+'단계</b><small>제한 '+Math.round(RFV.lim/60000)+'분 · 몇 번이든 · 공격 ×'+Math.pow(RFV.at,n-1).toFixed(2)+'<br>'+rftHpTx(n)+'<br>단계마다 판이 정해져 있어요 · 깨면 방치로 열려요</small><button type="button" class="rft-go" data-rg="1"'+(w?" disabled":"")+'>'+(w||n+"단계 도전")+'</button></div>'+
+    '<div class="rft-c rft-r"><b class="rft-h">균열 규칙</b><small>· 세 겹을 지나면 <b>균열의 주인</b> · 겹마다 장소와 적이 바뀌어요<br>· 막대 (한 판 300칸): 일반 '+(RFP.n<1?"1/"+Math.round(1/RFP.n):RFP.n)+' · 거대 '+RFP.g+' · 정예 '+RFP.e+' · 보스 '+RFP.b+' (쪼개지거나 불려 나온 적은 0)<br>· 🌱 떼 = 많이, 하늘 틈 셋에서 쏟아짐 · 🛡️ 방패 = 모두 방패 칸, 바닥에서 솟음 · 🐗 큰 놈 = 거대한 적, 틈에서 내려섬<br>· 나오는 중인 <b>검보라 그림자</b>는 맞지도 때리지도 않아요<br>· 보스는 떼 사이에 끼어들고 <b>체력·MP를 채워 주지 않아요</b><br>· 쓰러지면 이 겹부터 다시 · <b>세 번 쓰러지면</b> 방치는 새 균열, 도전은 실패<br>· 정예를 잡으면 10%로 <b>빛기둥</b> (20초 · 한 판에 둘까지): 피해 +50% / 공격·이동 속도 +50% / MP 안 닳음 / 받는 피해 절반<br>· 들어가 있는 동안 탑은 멈춰요</small></div></div>'}
 {const _x=renderSheet;renderSheet=function(){if(sheetName!="rft")return _x.apply(this,arguments);try{rftCard()}catch(e){console.error(e)}}}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#sbody .rft-w [data-rs],#sbody .rft-w [data-rg]");if(!t)return;e.stopPropagation();if(t.dataset.rs){if(!t.disabled)RFT.sel=+t.dataset.rs;rftCard(1);return}if(t.disabled)return;const ch=+t.dataset.rg,s=ch?rftBest()+1:rftSel();if(rftCan(s,ch)){rftCard(1);return}closeSheet();rftGo(s,ch)},true);
 {const _x=ls6Fr;ls6Fr=function(m){if(m=="rft")return '<span class="fr" style="font-size:20px">🌀</span>';return _x.apply(this,arguments)}}
@@ -32469,9 +32544,52 @@ asAdd("rpy",()=>rftPy(1)?RPY.s:0);
 {const _x=ztHitD;ztHitD=function(){RPQ.no++;try{return _x.apply(this,arguments)}finally{RPQ.no--}}}/* 바닥 불은 밟을 때 (ztHurt) 한 번만 절반 */
 {const _x=ztHurt;ztHurt=function(v,c){return rftPy(3)&&v>0?_x.call(this,Math.max(1,Math.floor(v*RPY.g)),c):_x.apply(this,arguments)}}
 {const _x=turStep;turStep=function(t){const r=_x.apply(this,arguments);if(rftPy(2)&&S){if((S.mp||0)<RPQ.mp)S.mp=Math.min(mmp(),RPQ.mp);else RPQ.mp=S.mp}return r}}/* MP = 쓰자마자 쓰기 앞 값으로 (어디서 쓰든 같음) */
-{const _x=raDraw;raDraw=function(c,t){const r=_x.apply(this,arguments);if(RPQ.k<0||!RFT.on)return r;if(t>=RPQ.u){rftPyOff();return r}const L=RPY.L[RPQ.k],e=Math.max(0,t-RPQ.t0),lf=RPQ.u-t,dn=Math.min(1,e/160),a=Math.min(1,lf/1500),x=RPQ.x,y=RPQ.y,h=260,w=13+3*Math.sin(t/120);c.save();c.globalCompositeOperation="lighter";
-  const g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,"rgba("+L[2]+",0)");g.addColorStop(1,"rgba("+L[2]+",.75)");c.globalAlpha=a*(e<500?1:.55);c.fillStyle=g;c.fillRect(x-w,y-h,w*2,h*dn);c.fillStyle="rgba(255,255,255,.5)";c.fillRect(x-3,y-h,6,h*dn);c.save();c.translate(x,y);c.scale(1,AUY);c.strokeStyle="rgba("+L[2]+",.8)";c.lineWidth=3;c.beginPath();c.arc(0,0,30+4*Math.sin(t/200),0,6.283);c.stroke();c.restore();c.restore();
-  c.save();c.textAlign="center";c.font="bold 14px system-ui,sans-serif";c.lineWidth=3.5;c.lineJoin="round";c.strokeStyle="rgba(0,0,0,.85)";const s=L[0]+" "+Math.ceil(lf/1000)+"초",ty=PY-128*Math.max(.8,SZ);c.strokeText(s,PX,ty);c.fillStyle="rgb("+L[2]+")";c.fillText(s,PX,ty);c.restore();return r}}
+/* 🎨 12-21 밤 (사용자 "아이템 떨구는것과 비슷해서 이펙트를 다르게") + 둘째 (사용자 "이펙트 간지나게 하주면 안됨??" → "이펙트 아이템 드랍이랑 버프") = 힘이 차오르는 순간으로: 장비 빛기둥 (17p) = 그 자리에 서서 밖으로 퍼짐 / 버프 = 모든 빛이 내 몸으로 모이고 몸을 감쌈
+   ① 기둥이 내 자리에 내리꽂힘 → 1초 안에 가늘어지며 사라짐 ② 불똥이 내 가슴으로 빨려 듦 ③ 발밑 문양이 크게 찍혔다가 발 크기로 줄어듦 (안으로) ④ 몸이 그 색으로 번쩍 + 머리 위로 솟는 빛 + 몸을 타고 오르는 고리 셋 + 두 줄 소용돌이가 머리 위로 감아 오름
+   ⑤ 켜져 있는 동안: 발밑 문양 = 종류마다 모양 (⚔️ 칼날 넷 · ⚡ 꺾쇠 여섯 (빨리 돎) · 💧 물방울 여섯 · 🛡️ 육각 둘) + 문양 위를 도는 그 아이콘 셋 + 몸 뒤 그 색 빛 + 몸 둘레 불꽃 (몸 뒤 = 내 몸을 안 가림) · 끝나기 3초 전 깜빡 + 머리 위 아이콘·남은 초
+   가볍게 (fxLite·그림 줄이는 중) = 불똥·불꽃·오르는 빛 수만 줄임 (17p scr3Lv) · 색 = RPY.L · 빛 번짐 = 17p scr3Gl (색마다 한 번) · 아이콘 그림 = 종류마다 한 번 · 기둥 빛 = 켤 때 한 번 (그림마다 새 객체 X) */
+const RPYC=RPY.L.map(l=>"rgb("+l[2]+")"),RPYF={g:null,n:-1,ic:[]};
+function rpyIc(k){let s=RPYF.ic[k];if(s)return s;s=document.createElement("canvas");s.width=s.height=40;const x=s.getContext("2d");x.textAlign="center";x.textBaseline="middle";x.font="26px system-ui,sans-serif";x.fillText(RPY.L[k][0],20,22);RPYF.ic[k]=s;return s}
+function rpyAbs(c,t,e){const k=RPQ.k,col=RPYC[k],fk=scr3Lv(),bs=Math.max(.8,SZ),hx=PX,hy=PY-52*bs,gl=scr3Gl(col),wh=scr3Gl("#fff");c.save();c.globalCompositeOperation="lighter";c.strokeStyle=col;c.fillStyle=col;c.lineCap="round";
+  if(e<1000){const x=RPQ.x,y=RPQ.y,h=260,dn=Math.min(1,e/160),a=e<300?1:1-(e-300)/700,w=(13+3*Math.sin(t/120))*(e<300?1:a);/* ① 기둥 = 내리꽂힘 → 1초 안에 가늘어지며 사라짐 */
+    if(RPYF.n!==RPQ.n){const g=c.createLinearGradient(0,-h,0,0),L=RPY.L[k];g.addColorStop(0,"rgba("+L[2]+",0)");g.addColorStop(1,"rgba("+L[2]+",.8)");RPYF.g=g;RPYF.n=RPQ.n}
+    c.save();c.translate(x,y);c.globalAlpha=a;c.fillStyle=RPYF.g;c.fillRect(-w,-h,w*2,h*dn);c.fillStyle="#fff";c.globalAlpha=a*.6;c.fillRect(-1-2*a,-h,2+4*a,h*dn);if(e<160){scr3Gd(c,gl,0,-h*(1-dn),30,30,.9);scr3Gd(c,wh,0,-h*(1-dn),12,12,.9)}c.restore();c.fillStyle=col;
+    const n=Math.round(16*fk)||4;c.lineWidth=3;for(let j=0;j<n;j++){const p=(e-120-j*560/n)/320;if(p<=0||p>=1)continue;/* ② 불똥 = 기둥 둘레에서 내 가슴으로 */
+      const an=j*2.399,sx=x+Math.cos(an)*(36+j%3*20),sy=y-24-(j*53)%200,e1=p*p,e0=Math.max(0,p-.18),e2=e0*e0,px=sx+(hx-sx)*e1,py=sy+(hy-sy)*e1;
+      c.globalAlpha=1-p*.35;c.beginPath();c.moveTo(sx+(hx-sx)*e2,sy+(hy-sy)*e2);c.lineTo(px,py);c.stroke();c.fillStyle="#fff";c.fillRect(px-1.5,py-1.5,3,3);c.fillStyle=col}}
+  if(e>=140&&e<660){const p=(e-140)/520,k1=1-p;scr3Gd(c,gl,hx,hy,(26+18*p)*bs,(50+12*p)*bs,k1);scr3Gd(c,wh,hx,hy,(10+6*p)*bs,(22+6*p)*bs,k1*k1*.8);/* ③ 몸이 그 색으로 번쩍 */
+    scr3Gd(c,gl,hx,PY-(150+40*p)*bs,(12-6*p)*bs,(100+30*p)*bs,k1*.6);scr3Gd(c,wh,hx,PY-(150+40*p)*bs,(4-2*p)*bs,(80+20*p)*bs,k1*.5)}/* 머리 위로 솟는 빛 */
+  if(e<1350)for(let j=0;j<3;j++){const p=(e-250-j*170)/600;if(p<=0||p>=1)continue;const R=(42-18*p)*bs,yy=PY-p*112*bs;c.globalAlpha=(1-p);c.strokeStyle=col;c.lineWidth=4.5-2*p;c.beginPath();c.ellipse(hx,yy,R,R*.32,0,0,6.283);c.stroke();c.strokeStyle="#fff";c.lineWidth=1.5;c.globalAlpha=(1-p)*.8;c.beginPath();c.ellipse(hx,yy,R,R*.32,0,0,6.283);c.stroke()}/* ④ 몸을 타고 오르는 고리 셋 */
+  if(e>=200&&e<1600){const hp=(e-200)/1000,fa=e<1300?1:(1600-e)/300;for(let s=0;s<2;s++){for(let m=0;m<2;m++){if(!m&&fk<1)continue;c.beginPath();let on=0;for(let i=0;i<=16;i++){const v=i/16;if(v>hp*1.25||v<hp*1.25-.65)continue;const an=v*10+s*3.1416+e/110,R=(30-10*v)*bs,x=hx+Math.cos(an)*R,y=PY-6*bs-v*140*bs+Math.sin(an)*R*.3;on?c.lineTo(x,y):c.moveTo(x,y);on=1}
+    if(on){c.globalAlpha=fa*(m?.85:.4);c.strokeStyle=m?"#fff":col;c.lineWidth=m?1.8:4;c.stroke()}}}}/* 두 줄 소용돌이가 몸을 감아 오름 */
+  c.restore()}
+/* 발밑 문양 = 바닥 그림 (몸 밑 · 나를 따라옴) + 앞쪽 반은 몸·몹 위에 한 번 더 (rpyFr · 몹 무리에 묻히지 않게) · 닿을 때 크게 찍혔다가 줄어듦 · 끝나기 3초 전 깜빡 */
+function rpyR(t){const e=Math.max(0,t-RPQ.t0),lf=RPQ.u-t,p=e<160?0:Math.min(1,(e-160)/380);RPYF.R=40*Math.max(.8,SZ)*(1+1.4*(1-p)*(1-p));RPYF.st=e<160?0:1-p;RPYF.a=e<160?e/160*.4:1;RPYF.b=lf<3000?.5+.5*Math.cos(t/90):1;return RPQ.k>=0&&RFT.on&&t<RPQ.u&&!dead&&!!S}
+function rpySig(c,t,R,bl){const k=RPQ.k;c.save();c.translate(PX,PY);c.scale(1,AUY);c.save();c.rotate(t/650);c.lineWidth=8;c.globalAlpha=.22*bl;for(let i=0;i<3;i++){c.beginPath();c.arc(0,0,R,i*2.094,i*2.094+1.25);c.stroke()}c.lineWidth=3.2;c.globalAlpha=.95*bl;for(let i=0;i<3;i++){c.beginPath();c.arc(0,0,R,i*2.094,i*2.094+1.25);c.stroke()}
+  for(let i=0;i<3;i++){const an=i*2.094+1.25;c.beginPath();c.arc(Math.cos(an)*R,Math.sin(an)*R,3.4,0,6.283);c.fill()}c.restore();
+  c.globalAlpha=.75*bl;c.lineWidth=2.6;c.lineJoin="round";
+  if(k==0){c.rotate(-t/900);for(let i=0;i<4;i++){c.rotate(1.5708);c.beginPath();c.moveTo(R*.3,-5);c.lineTo(R*.96,0);c.lineTo(R*.3,5);c.closePath();c.fill()}c.lineWidth=1.6;c.beginPath();c.arc(0,0,R*.3,0,6.283);c.stroke()}/* ⚔️ 칼날 넷 */
+  else if(k==1){c.rotate(t/240);for(let i=0;i<6;i++){c.rotate(1.0472);c.beginPath();c.moveTo(R*.5,-8);c.lineTo(R*.72,0);c.lineTo(R*.5,8);c.stroke()}}/* ⚡ 꺾쇠 여섯 = 빨리 돎 */
+  else if(k==2){c.rotate(-t/1100);for(let i=0;i<6;i++){c.rotate(1.0472);c.beginPath();c.moveTo(R*.88,0);c.quadraticCurveTo(R*.66,-8,R*.56,0);c.quadraticCurveTo(R*.66,8,R*.88,0);c.fill()}c.lineWidth=1.4;c.beginPath();c.arc(0,0,R*.45,0,6.283);c.stroke()}/* 💧 물방울 여섯 */
+  else{for(let s=0;s<2;s++){c.save();c.rotate((s?-1:1)*t/1400);const r=R*(s?.5:.8);c.beginPath();for(let i=0;i<6;i++){const an=i*1.0472;i?c.lineTo(Math.cos(an)*r,Math.sin(an)*r):c.moveTo(r,0)}c.closePath();c.lineWidth=s?1.8:3;c.stroke();c.restore()}}/* 🛡️ 육각 둘 */
+  c.restore()}
+/* 몸 뒤 빛 + 불꽃 (몸 그림보다 먼저 = 몸을 안 가림) */
+function rpyFl(c,t,bl,fk,gl,bs){const pu=.85+.15*Math.sin(t/160);scr3Gd(c,gl,PX,PY-48*bs,26*bs,60*bs,.55*bl*pu);const n=Math.max(3,Math.round(11*fk));
+  for(let j=0;j<n;j++){const u=(t/(520+j*43)+j*.37)%1,sd=j%2?1:-1,x=PX+sd*(13+((j*7)%5)*4.5)*bs*(1-u*.45)+Math.sin(t/130+j)*2.5*bs,y=PY-6*bs-u*96*bs,s=((1-u)*9+3)*bs;
+    c.globalAlpha=Math.min(1,u*6)*(1-u)*.85*bl;c.beginPath();c.moveTo(x,y-s*2.4);c.quadraticCurveTo(x+s,y-s*.2,x,y+s);c.quadraticCurveTo(x-s,y-s*.2,x,y-s*2.4);c.fill()}}
+/* 몸 위 = 작은 불티만 (몸을 안 가림) */
+function rpyEm(c,t,bl,fk,bs){const n=Math.max(2,Math.round(6*fk));c.fillStyle="#fff";for(let j=0;j<n;j++){const u=(t/(900+j*70)+j*.29)%1,x=PX+Math.sin(j*2.4+t/400)*(16+j%3*6)*bs,y=PY-10*bs-u*110*bs;c.globalAlpha=Math.min(1,u*5)*(1-u)*.9*bl;c.fillRect(x-1.2,y-1.2,2.4,2.4)}}
+function rpyGnd(c,t){if(!rpyR(t))return;const R=RPYF.R,bl=RPYF.b,bs=Math.max(.8,SZ),k=RPQ.k,col=RPYC[k],fk=scr3Lv(),gl=scr3Gl(col),A=RPYF.a,st=RPYF.st;
+  c.save();c.globalCompositeOperation="lighter";c.strokeStyle=col;c.fillStyle=col;
+  scr3Gd(c,gl,PX,PY,R*(1.15+.35*st),R*(1.15+.35*st)*AUY,(.45+.5*st)*bl*A);/* 문양 바닥 빛 (찍힐 때 밝게) */
+  const m=Math.max(1,Math.round(3*fk));for(let j=0;j<m;j++){const u=(t/1500+j/m)%1,an=j*2.094+t/650;c.globalAlpha=(1-u)*.75*bl;c.fillRect(PX+Math.cos(an)*R-1.5,PY+Math.sin(an)*R*AUY-u*64*bs-1.5,3,3)}/* 오르는 빛 */
+  c.globalAlpha=.16*bl;c.beginPath();c.ellipse(PX,PY,R*1.08,R*1.08*AUY,0,0,6.283);c.fill();rpySig(c,t,R,bl*A);
+  if(t-RPQ.t0>=160){rpyFl(c,t,bl,fk,gl,bs);c.globalCompositeOperation="source-over";const ic=rpyIc(k),z=15*bs;for(let i=0;i<3;i++){const an=t/650+i*2.094+.62;c.globalAlpha=.9*bl;c.drawImage(ic,PX+Math.cos(an)*R-z/2,PY+Math.sin(an)*R*AUY-z/2,z,z)}}/* 문양 위를 도는 아이콘 셋 */
+  c.restore()}
+function rpyFr(c,t){if(!rpyR(t))return;const R=RPYF.R;c.save();c.beginPath();c.rect(PX-R-12,PY,R*2+24,R);c.clip();c.globalCompositeOperation="lighter";c.strokeStyle=c.fillStyle=RPYC[RPQ.k];rpySig(c,t,R,RPYF.b*.85*RPYF.a);c.restore();if(t-RPQ.t0>=900){c.save();c.globalCompositeOperation="lighter";rpyEm(c,t,RPYF.b,scr3Lv(),Math.max(.8,SZ));c.restore()}}
+{const _g=bpGround;bpGround=function(c,t){const r=_g.apply(this,arguments);try{rpyGnd(c,t)}catch(e){console.error(e)}return r}}
+{const _x=raDraw;raDraw=function(c,t){const r=_x.apply(this,arguments);if(RPQ.k<0||!RFT.on)return r;if(t>=RPQ.u){rftPyOff();return r}const L=RPY.L[RPQ.k],e=Math.max(0,t-RPQ.t0),lf=RPQ.u-t;try{rpyFr(c,t);if(e<1400)rpyAbs(c,t,e)}catch(er){console.error(er)}
+  c.save();c.textAlign="center";c.font="bold 14px system-ui,sans-serif";c.lineWidth=3.5;c.lineJoin="round";c.strokeStyle="rgba(0,0,0,.85)";const s=L[0]+" "+Math.ceil(lf/1000)+"초",ty=PY-128*Math.max(.8,SZ);c.strokeText(s,PX,ty);c.fillStyle=RPYC[RPQ.k];c.fillText(s,PX,ty);c.restore();return r}}
 
 /* ===== 🌀 균열에서 떨어지는 것 + 🔨 전설 자동 분해 (2026-12-20 · 기획 68_균열_설계.md 5절 · 사용자 12-20 "유니크는 천장이 있으면 안된다는게 내 의견임.." = 꼭 나옴·쌓이는 확률 X · 상자 X = 잡은 자리) =====
    한 마리마다 세 번 따로 굴림: 유니크 (RFDV.u) · 전설 (RFDV.l) · 영웅 이하 (RFDV.p = 장비가 안 되고 그 자리에서 ⚙️ 파편) · 단계마다 유니크·전설 확률 ×(1 + up) · 카드에 지금 단계 숫자 그대로
@@ -32506,15 +32624,17 @@ function rfdKill(k,s,at){const r=rfdRoll(k,s);if(r.p>0){addShard(r.p);rfdTx(at[0
 /* ── 🔨 전설 자동 분해 ── */
 try{ACK.add("adl")}catch(e){console.error(e)}
 const ADLR=[["up","▲ 지금 낀 것보다 좋은 것"],["pr","🔖 다른 프리셋에 더 좋은 것"],["op","◆ 내가 고른 고유 옵션"],["cl","📮 다른 직업 것"]];
+/* 켜짐 = 켬 또는 위 🔨 자동 분해가 전설 이하 (S.adis 4) · 둘은 따로 저장 (합치지 않음) */
+function adlOn(){return !!(S.adl&&S.adl.on)||S.adis==4}
 function adlD(){let a=S.adl;if(!a||typeof a!="object")a=S.adl={on:0,up:1,pr:1,op:1,cl:1};if(!a.ok||typeof a.ok!="object")a.ok={};return a}
 function adlKs(){return Object.keys(GEW).filter(k=>!GEW[k][2]&&OPD[k])}
 /* 남기는 까닭 ("" = 분해) · 잣대 = 08 ▼ 약한 장비 (isLow0 · bsKeep) 그대로 */
 function adlWhy(it){const a=adlD();if(a.op&&adlOk(it))return "◆ 고른 고유 옵션";if(!clsOk(it))return a.cl?"📮 다른 직업 것":"";if(a.up&&!isLow0(it))return wtX(it)||uqBad(it)?"▲ 견줄 장비보다 좋음":"▲ 지금 낀 것보다 좋음";if(a.pr&&(inPreset(it)||bsKeep(it)))return "🔖 다른 프리셋에 좋음";return ""}
-{const _g=giveItem;giveItem=function(it){if(!it||it.g!=4||it.unq||!S||!S.cls||window._ptK||KX.cap||!S.adl||!S.adl.on)return _g.apply(this,arguments);let w="";try{w=adlWhy(it)}catch(e){console.error(e);w="?"}const C=RFO.gv;
+{const _g=giveItem;giveItem=function(it){if(!it||it.g!=4||it.unq||!S||!S.cls||window._ptK||KX.cap||!adlOn())return _g.apply(this,arguments);let w="";try{w=adlWhy(it)}catch(e){console.error(e);w="?"}const C=RFO.gv;
   if(w){const r=_g.apply(this,arguments);if(S.inv.includes(it)||(S.sto||[]).includes(it)){if(C)C.why[w]=(C.why[w]||0)+1;log("📌 "+iname(it)+" 남김 · "+w,"o")}return r}/* 가방이 가득 차 분해된 것은 남긴 수에 안 셈 */
   const v=dsVal(it),at=RFDQ.at||(SCR3.kp&&Math.abs(gnow()-SCR3.kp[2])<1500?SCR3.kp:[MX,MY]);addShard(v);RFDQ.n++;S.adl.n=(S.adl.n||0)+1;if(C)C.ld++;log("🔨 "+iname(it)+" 자동 분해 (⚙️ +"+rfdNum(v)+")","g");if(!SCR3.op||RFDQ.at)rfdTx(at[0],at[1]-RFDY[1],"🔨 전설 분해 ⚙️+"+rfdNum(v),GC[4],150)}}
-function adlH(){const a=adlD(),n=adlKn()/* 남길 옵션 = 프리셋마다 (17zv ㉢) */;return '<b>🔨 전설 자동 분해</b><small>얻는 순간 분해 · 탑과 균열 모두</small><div class="adb adl-o"><button class="btn'+(a.on?"":" sel")+'" data-adl="off">끔</button><button class="btn'+(a.on?" sel":"")+'" data-adl="on">켬</button></div>'+
-  (a.on?'<div class="adl-k"><small>이런 전설은 남겨요 (눌러서 끄고 켜기)</small>'+ADLR.map(([k,t])=>'<button class="btn'+(a[k]?" sel":"")+'" data-adl="'+k+'"><i>'+(a[k]?"✔":"✕")+'</i>'+t+(k=="op"?" <em>"+n+"개</em>":"")+'</button>').join("")+(a.op?'<button class="btn adl-p" data-adl="pick">◆ 고유 옵션 고르기 ▸</button>':'')+'</div>':'')+'<small class="adl-f">🌟 유니크와 🎲 천장 전설은 늘 남아요'+(a.n?' · 지금까지 분해 '+a.n.toLocaleString()+'개':'')+'</small>'}
+function adlH(){const a=adlD(),n=adlKn()/* 남길 옵션 = 프리셋마다 (17zv ㉢) */,on=adlOn(),up=S.adis==4;return '<b>🔨 전설 자동 분해</b><small>얻는 순간 분해 · 탑과 균열 모두'+(up?' · 위에서 전설 이하를 골라 켜져 있어요':'')+'</small><div class="adb adl-o"><button class="btn'+(on?"":" sel")+'" data-adl="off"'+(up?" disabled":"")+'>끔</button><button class="btn'+(on?" sel":"")+'" data-adl="on">켬</button></div>'+
+  (on?'<div class="adl-k"><small>이런 전설은 남겨요 (눌러서 끄고 켜기)</small>'+ADLR.map(([k,t])=>'<button class="btn'+(a[k]?" sel":"")+'" data-adl="'+k+'"><i>'+(a[k]?"✔":"✕")+'</i>'+t+(k=="op"?" <em>"+n+"개</em>":"")+'</button>').join("")+(a.op?'<button class="btn adl-p" data-adl="pick">◆ 고유 옵션 고르기 ▸</button>':'')+'</div>':'')+'<small class="adl-f">🌟 유니크와 🎲 천장 전설은 늘 남아요'+(a.n?' · 지금까지 분해 '+a.n.toLocaleString()+'개':'')+'</small>'}
 function adlPick(){}/* 고르는 창 = 프리셋마다 (17zv ㉢이 바꿔 끼움) */
 {const _b=bulkSell;bulkSell=function(){const o=$("popb").querySelector(".adl"),y=o?$("popb").scrollTop:0,r=_b.apply(this,arguments);try{const p=$("popb"),d=document.createElement("div");d.className="adis adl";d.innerHTML=adlH();p.append(d);if(y)p.scrollTop=y;
   d.querySelectorAll("[data-adl]").forEach(b=>b.onclick=()=>{const k=b.dataset.adl,a=adlD();if(k=="pick"){adlPick();return}if(k=="on"||k=="off"){a.on=k=="on"?1:0;log("🔨 전설 자동 분해: "+(a.on?"켬":"끔"),"o")}else a[k]=a[k]?0:1;save();bulkSell()})}catch(e){console.error(e)}return r}}
@@ -32522,12 +32642,12 @@ function adlPick(){}/* 고르는 창 = 프리셋마다 (17zv ㉢이 바꿔 끼�
 function rfdPc(v){v*=100;return (v>=10?Math.round(v*10)/10:+v.toFixed(v<.1?4:v<1?3:2))+"%"}
 function rfdCardH(s){const dm=rfdDm(),tr=(n,f,c)=>'<tr'+(c?' class="'+c+'"':'')+'><th>'+n+'</th>'+RFDK.map(k=>'<td>'+f(k)+'</td>').join("")+'</tr>';
   return '<b class="rft-h">🎁 떨어지는 것 · '+s+'단계</b><table class="rfd-t"><tr><th></th>'+RFDK.map(k=>'<th>'+RFDS[k]+'</th>').join("")+'</tr>'+tr("🌟 유니크",k=>unqPc(rfdU(k,s,dm)),"u")+tr("전설",k=>rfdPc(rfdL(k,s,dm)),"l")+tr("⚙️ 파편",k=>rfdPc(rfdP(k,dm)))+'</table>'+
-  '<small>'+(dropB()>0?'· 내 드롭률 <b>'+dropPc()+' 포함</b><br>':'')+'· 한 마리마다 따로 굴리고 <b>잡은 자리에</b> 떨어져요 · 모두 1000층 장비<br>· 유니크는 꼭 나오는 때도, 쌓이는 확률도 없어요<br>· 영웅 이하는 장비 대신 <b>바로 ⚙️ 파편</b> (한 번에 '+rfdNum(rfdSh(0))+' ~ '+rfdNum(rfdSh(3))+')<br>· 유니크와 전설은 단계마다 확률이 첫 단계의 '+Math.round(RFDV.up*100)+'%씩 올라요<br>· 전설은 🎒 일괄 판매·분해 창에서 자동 분해할 수 있어요 (지금 '+(S.adl&&S.adl.on?"켬":"끔")+') · 균열에서 얻는 순간 분해되면 ⚙️ '+rfdNum(dsVal({g:4})*RFDV.sh)+'</small>'}
+  '<small>'+(dropB()>0?'· 내 드롭률 <b>'+dropPc()+' 포함</b><br>':'')+'· 한 마리마다 따로 굴리고 <b>잡은 자리에</b> 떨어져요 · 모두 1000층 장비<br>· 유니크는 꼭 나오는 때도, 쌓이는 확률도 없어요<br>· 영웅 이하는 장비 대신 <b>바로 ⚙️ 파편</b> (한 번에 '+rfdNum(rfdSh(0))+' ~ '+rfdNum(rfdSh(3))+')<br>· 유니크와 전설은 단계마다 확률이 첫 단계의 '+Math.round(RFDV.up*100)+'%씩 올라요<br>· 전설은 🎒 일괄 판매·분해 창에서 자동 분해할 수 있어요 (지금 '+(adlOn()?"켬":"끔")+') · 균열에서 얻는 순간 분해되면 ⚙️ '+rfdNum(dsVal({g:4})*RFDV.sh)+'</small>'}
 
 /* ===== 🌙 균열 자리 비움 (2026-12-20 · 기획 68_균열_설계.md 6절 "자리를 비운 동안") =====
    방치로 돌던 균열 안에서 게임을 끄거나 화면을 끄면 (1분부터 · OFFMAX 12시간까지) = 탑 방치 보상 대신 이것 하나 · 도전 중에 끄면 = 도전 앞에 돌던 균열 (없으면 탑) · 도전 중 화면만 끄면 멈춤 그대로
    다시 켜면 (12-20 사용자 "추천이 맞는거같다") = 그 단계의 새 균열 첫 겹으로 바로 들어감 (rfoBoot → rfoIn · 들어갈 때까지 탑 싸움은 멈춤) · 창은 먼저 뜸 [받기][탑으로] · 탑 자리는 그대로 (RFT.sv)
-   안전: 못 들어가면 (오류 · RFOV.in) 또는 들어간 지 20초 안에 두 번 꺼지면 = 탑에서 시작 + 까닭 한 줄 · S.rft.rz {t 들어간 때 · n 바로 꺼진 수 · ok 제대로 나감}
+   안전: 못 들어가면 (오류 · RFOV.in) 또는 들어간 지 20초 안에 두 번 꺼지면 (튕김 · 화면 꺼짐·pagehide·🌙 게임 끄기로 나간 것은 안 셈 = ok) =탑에서 시작 + 까닭 한 줄 · S.rft.rz {t 들어간 때 · n 바로 꺼진 수 · ok 제대로 나감}
    잡은 수 = 그 단계에서 최근 실제로 잡은 빠르기 (S.rft.ra[단계] · 종류마다 · 쓰러진 시간·찢어짐까지 · 1배속) × 비운 시간 → 한 마리마다 17zr_rift_drop과 같은 굴림 (rfdRoll) · 골드·경험치도 잰 값
    한 번만: S.rft.aw {s, t 나간 때} = 저장에 남아 있다가 주는 순간 지우고 바로 저장 (주기 전에 또 새로고침해도 그대로 · 준 뒤에는 없음) · 결과 창 = S.rft.rp (받기를 누를 때까지 남음)
    기록 ra = {i 방치로 잰 것, c 도전을 깬 판} · 방치로 10분 넘게 재면 c는 안 씀 · 20분이 넘으면 반으로 (최근 것이 더 큼) · 숫자 [임시] */
@@ -32580,7 +32700,7 @@ function rfoShow(){const D=S&&S.rft,o=D&&D.rp;if(!o||!$("pop").hidden||(typeof T
 setInterval(()=>{try{if(S&&S.rft&&S.rft.rp&&!document.hidden)rfoShow()}catch(e){console.error(e)}},700);
 /* 게임을 켤 때 = 탑 방치 보상 (17e g8Off) 자리에서 대신 */
 try{const D=S&&S.cls&&S.rft,a=D&&D.aw;if(a&&a.s>0&&a.t>0&&G8.oT){RFO.p={s:a.s,t:a.t};RFO.bt=a.s}else if(a)delete D.aw}catch(e){console.error(e)}
-function rfoBoot(){const p=RFO.p;if(!p)return false;G8.oT=null;window._offT=null;const D=rftD(),z=D.rz||(D.rz={n:0,t:0}),n=Date.now();z.n=z.t&&(Math.abs(n-z.t)<RFOV.quick||(!z.ok&&p.t-z.t<RFOV.quick))?(z.n||0)+1:0;
+function rfoBoot(){const p=RFO.p;if(!p)return false;G8.oT=null;window._offT=null;const D=rftD(),z=D.rz||(D.rz={n:0,t:0}),n=Date.now();z.n=z.t&&!z.ok&&(Math.abs(n-z.t)<RFOV.quick||p.t-z.t<RFOV.quick)?(z.n||0)+1:0;/* 제대로 나갔으면 (ok · 화면 꺼짐·게임 끄기) 셈 X (12-21 밤 사용자: 균열 자리 비움을 잠깐씩 두 번 보고 끄니 탑으로 감) */
   const w=z.n>=2?"⚠️ 균열이 켜자마자 두 번 꺼져서 탑에서 시작해요":!rftOpen()||p.s>rftBest()?"⚠️ 그 균열 단계가 닫혀 있어서 탑에서 시작해요":"";if(w){z.n=z.t=0;RFO.ln=w;rfoGo(p.s,n-p.t);rfoTx();return true}
   z.t=n;z.ok=0;RFO.rs=p.s;try{rfoGo(p.s,n-p.t)}finally{rfoIn(p.s)}return true}
 function rfoTx(){log(RFO.ln,"b");rftSay("🗼 탑에서 시작해요",RFO.ln.slice(3),4000)}
@@ -32594,6 +32714,8 @@ function rfoFail(){rfoCut();if(RFT.on){const v=RFT.sv;try{rftFin({q:1})}catch(e)
 /* 창의 [탑으로] */
 function rfoLv(){if(RFO.rs){rfoCut();save();render();return}if(RFT.on&&!RFT.ch&&!RFT.res)rftOver({lv:1,now:1})}
 {const _p=paused;paused=function(){return _p.apply(this,arguments)||!!RFO.rs||!!(RFO.p&&performance.now()-RFO.t1<4000)}}/* 들어갈 때까지 탑은 안 싸움 (탑 자리 그대로) */
+function rfoOk(){const z=S&&S.rft&&S.rft.rz;if(z&&(RFT.on||RFO.rs))z.ok=1}/* 제대로 나감 표 */
+{const _x=xqTk;xqTk=function(){try{if(XQ.st==2&&XQ.n<=1&&xqOpen())rfoOk()}catch(e){console.error(e)}return _x.apply(this,arguments)}}/* 🌙 게임 끄기 (17l) = 3·2·1 끝에 save → 앱 닫힘 (pagehide·화면 꺼짐이 안 올 수 있음) */
 addEventListener("pagehide",()=>{const z=S&&S.rft&&S.rft.rz;if(z&&(RFT.on||RFO.rs)){z.ok=1;save()}});
 {const w=f=>function(){try{if(RFO.p){rfoBoot();return}}catch(e){console.error(e)}return f.apply(this,arguments)};if(TSN.g8f){const _t=w(TSN.g8f);TSN.g8f=_t;g8Off=function(){if(TSN.on&&!TSN.st){TSN.g8=1;return}return _t.apply(this,arguments)}}else g8Off=w(g8Off)}
 /* 화면이 꺼졌다 켜질 때 (방치 균열 안) */
@@ -32751,7 +32873,7 @@ function rlkWall(){const w=cvWl;if(!w)return;const n=FLW/W;if(n==1){if(w._rl){w.
   for(const v of RLK.s)v.width=v.height=0;RLK.s=[];w.width=1920*n;const c=w.getContext("2d");c.drawImage(s,0,0);c.translate(3840,0);c.scale(-1,1);c.drawImage(s,0,0);c.setTransform(2,0,0,2,0,100);s.width=0;w._rl=1;
   try{for(const o of RLK.R)rlkRk(c,o,0,o.x);rlkTr(c)}catch(e){console.error(e)}
   rlkWw()}
-function rlkWw(){const n=FLW/W*FLZ;cvWl.style.removeProperty("width");if(lsOn()&&FLW>W)cvWl.style.setProperty("width","calc(var(--lw,100%)*"+n+")","important");else cvWl.style.width=W*n+"px"}
+function rlkWw(){const n=FLW>RLKW?FLW/W*FLZ:1;/* 탑 멀리 = 960 창 그대로 (17zr_tower_far) */cvWl.style.removeProperty("width");if(lsOn()&&FLW>W)cvWl.style.setProperty("width","calc(var(--lw,100%)*"+n+")","important");else cvWl.style.width=W*n+"px"}
 {const _x=makeFloor;makeFloor=function(){const v=_x.apply(this,arguments);try{if(rlkOn()&&FLW>W){rlkBake(v);rlkTint(v.getContext("2d"),0);RLK.fc=v;rlkWall()}else if(cvWl&&cvWl._rl)rlkWall()}catch(e){console.error(e)}return v}}
 /* ----- 그리기 ----- */
 function rlkT1(c,o,al){const v=RLK.t[o.i],w=v._w,y=FLZ<1?(o.i?-118:-182):-50;if(!v._t)return;c.save();c.globalAlpha*=(o.i?.85:1)*(al||Math.min(1,(performance.now()-v._t)/600));/* 큰 틈 하나만 또렷하게 */c.translate(o.x,y);c.scale(o.f,1);c.drawImage(v,-w/2,0,w,220-y);c.restore()}/* 멀리 = 위로 더 찢어짐 (발치는 그대로) */
@@ -32770,25 +32892,25 @@ const RLKW=W;
 {const _x=bossZoom;bossZoom=function(c){if(FLZ<1)c.scale(FLZ,FLZ);if(FLO||FLY)c.translate(-FLO,FLY);return _x.apply(this,arguments)}}
 {const _x=dpsTick;dpsTick=function(){W=RLKW;RLK.dr=0;return _x.apply(this,arguments)}}
 {const _x=frame;frame=function(){try{return _x.apply(this,arguments)}finally{W=RLKW;RLK.dr=0}}}
-function rlkSet(){const on=rlkOn(),w=on?RLKV.w:RLKW;if(FLW===w)return;const o=FLO;FLW=w;BX1=w-40;FLO=0;CAM.s=0;CAM.k="";RLK.lo=null;RLK.d=1;{const z=rlkFar();FLZ=z?RLKZ.z:1;FLY=z?RLKZ.y:0}CAM.bt="";if(on)try{camBtn()}catch(e){}/* 가로로 켜면 🔍가 아직 없음 */
+function rlkSet(){const on=rlkOn(),w=on?RLKV.w:RLKW;if(FLW===w)return;const o=FLO;FLW=w;BX1=w-40;FLO=0;CAM.s=0;CAM.k="";RLK.lo=null;RLK.d=1;flZSet();CAM.bt="";if(on)try{camBtn()}catch(e){}/* 가로로 켜면 🔍가 아직 없음 */
   if(!on){const nx=Math.max(BX0,Math.min(BX1,PX-o)),dx=nx-PX,t=gnow();PX=nx;hm={x0:nx,y0:PY,x1:nx,y1:PY,t0:t,dur:0};arrive=marrive=t;try{for(const u of SM.L)if(typeof u.x=="number")u.x=Math.max(BX0,Math.min(BX1,u.x+dx))}catch(e){console.error(e)}FLZ=1;FLY=0;rlkFree();if(cvWl){cvWl.style.removeProperty("width");cvWl.style.transform="";cvWl.style.width=RLKW+"px"}}}
 {const _x=rftDraw;rftDraw=function(){try{rlkSet()}catch(e){console.error(e)}return _x.apply(this,arguments)}}
-{const _x=camUpd;camUpd=function(){if(FLW!==(rlkOn()?RLKV.w:RLKW))rlkSet();else if((FLZ<1)!==rlkFar())rlkZs();const r=_x.apply(this,arguments);if(FLW>W&&!CAM.on){/* 가로 = 창이 주인공을 따라감 (세로 카메라와 같은 빠르기) */const n=performance.now(),g=Math.max(0,Math.min(FLW-W/FLZ,PX-W/FLZ/2)),d=RLK.lo;if(d==null)FLO=g;else FLO+=(g-FLO)*(1-Math.exp(-Math.min(500,Math.max(0,n-d))/CAMT));RLK.lo=n;FLO=Math.round(FLO*2)/2;
+{const _x=camUpd;camUpd=function(){if(FLW!==(rlkOn()?RLKV.w:RLKW))rlkSet();else if((FLZ<1)!==flFar())rlkZs();const r=_x.apply(this,arguments);if(FLW>W&&!CAM.on){/* 가로 = 창이 주인공을 따라감 (세로 카메라와 같은 빠르기) */const n=performance.now(),g=Math.max(0,Math.min(FLW-W/FLZ,PX-W/FLZ/2)),d=RLK.lo;if(d==null)FLO=g;else FLO+=(g-FLO)*(1-Math.exp(-Math.min(500,Math.max(0,n-d))/CAMT));RLK.lo=n;FLO=Math.round(FLO*2)/2;
     if(cvWl){const k=(parseFloat(cv.parentNode.style.getPropertyValue("--lw"))||0)/W;cvWl.style.transform="translateX("+(-FLO*k*FLZ-L6C.d).toFixed(1)+"px)";if(!cvWl._rs){cvWl._rs=1;rlkWw()}}}
   else{RLK.lo=null;if(cvWl&&cvWl._rs){cvWl._rs=0;rlkWw();CAM.k=""}}return r}}
 /* 화면 칸 ↔ 전장 칸을 바꾸는 곳: 캔버스 = 960짜리 창 → W를 960으로 두고 + FLO */
-const rlkW0=fn=>function(){const w=W,h=H;if(FLW>RLKW){W=RLKW/FLZ;H=h/FLZ}try{return fn.apply(this,arguments)}finally{W=w;H=h}},rlkPx=fn=>function(){if(FLW<=RLKW)return fn.apply(this,arguments);const w=W,h=H,p=PX,q=PY;W=RLKW/FLZ;H=h/FLZ;PX-=FLO;PY+=FLY;try{return fn.apply(this,arguments)}finally{W=w;H=h;PX=p;PY=q}};
-cvBox=rlkW0(cvBox);zsKs=rlkW0(zsKs);ls6CamF=rlkPx(ls6CamF);ls6Mini=rlkPx(ls6Mini);l6wDraw=rlkPx(l6wDraw);
-{const _x=rlkW0(visX);visX=function(){if(FLW<=RLKW)return _x();if(!lsOn())return [0,FLW];const r=_x();return [r[0]+FLO,r[1]+FLO]}}
+const rlkW0=fn=>function(){const w=W,h=H;if(flWd()){W=RLKW/FLZ;H=h/FLZ}try{return fn.apply(this,arguments)}finally{W=w;H=h}},rlkPx=fn=>function(){if(!flWd())return fn.apply(this,arguments);const w=W,h=H,p=PX,q=PY;W=RLKW/FLZ;H=h/FLZ;PX-=FLO;PY+=FLY;try{return fn.apply(this,arguments)}finally{W=w;H=h;PX=p;PY=q}};
+cvBox=rlkW0(cvBox);zsKs=rlkW0(zsKs);ls6CamF=rlkPx(ls6CamF);ls6CamM=rlkW0(ls6CamM);ls6Mini=rlkPx(ls6Mini);l6wDraw=rlkPx(l6wDraw);
+{const _x=rlkW0(visX);visX=function(){if(!flWd())return _x();if(!lsOn())return [0,FLW];const r=_x();return [Math.max(0,r[0]+FLO),Math.min(FLW,r[1]+FLO)]}}
 {const _x=zvView;zvView=function(){const r=_x.apply(this,arguments);if(FLW>RLKW&&!(CAM.on&&CAM.s>0))return [Math.max(BX0,FLO+16),Math.min(BX1,FLO+RLKW/FLZ-16),r[2],r[3]];return r}}
-{const _x=rlkW0(goldTgt);goldTgt=function(){const r=_x();return FLW>RLKW&&!(CAM.on&&CAM.s)?[r[0]+FLO,r[1]-FLY]:r}}
-{const _x=rlkW0(scr3VisX);scr3VisX=function(){const r=_x();return FLO?[r[0]+FLO,r[1]+FLO]:r}}
+{const _x=rlkW0(goldTgt);goldTgt=function(){const r=_x();return flWd()&&!(CAM.on&&CAM.s)?[r[0]+FLO,r[1]-FLY]:r}}
+{const _x=rlkW0(scr3VisX);scr3VisX=function(){const r=_x();return FLO?[Math.max(0,r[0]+FLO),Math.min(FLW,r[1]+FLO)]:r}}
 {const _x=rlkW0(scr3TopY);scr3TopY=function(x,h){return _x(x-FLO,h)-FLY}}
-{const _x=wFlashDraw;wFlashDraw=function(c,t){if(FLW<=RLKW||CAM.on)return _x.apply(this,arguments);const w=W,h=H;W=RLKW/FLZ;H=h/FLZ;c.save();c.translate(FLO,-FLY);try{return _x.apply(this,arguments)}finally{c.restore();W=w;H=h}}}
+{const _x=wFlashDraw;wFlashDraw=function(c,t){if(!flWd()||CAM.on)return _x.apply(this,arguments);const w=W,h=H;W=RLKW/FLZ;H=h/FLZ;c.save();c.translate(FLO,-FLY);try{return _x.apply(this,arguments)}finally{c.restore();W=w;H=h}}}
 if(typeof dfxRift=="function"){const _x=rlkPx(dfxRift);dfxRift=function(){return _x.apply(this,arguments)}}/* 🌀 찢어짐 연출 (17zr_doorfx)의 주인공 자리 */
 /* ===== 🔍 멀리 ===== */
-function rlkFar(){return rlkOn()&&S.rft.cz===3}
-function rlkZs(){const z=rlkFar();FLZ=z?RLKZ.z:1;FLY=z?RLKZ.y:0;FLO=0;CAM.s=0;CAM.k="";CAM.bt="";RLK.lo=null;try{if(!z&&cvWl)cvWl._rl=0;flDraw()}catch(e){console.error(e)}}
+function rlkFar(){return rlkOn()&&rlkCz()===3}/* 균열에서 안 골랐으면 탑에서 고른 것 (rlkCz) */
+function rlkZs(){const z=flFar();FLO=0;flZSet();CAM.s=0;CAM.k="";CAM.bt="";RLK.lo=null;try{if(!z&&cvWl)cvWl._rl=0;flDraw()}catch(e){console.error(e)}}
 /* 하늘 = 허공 (어둠 → 보랏빛 · 성운 · 별 · 떠 있는 벽 조각) + 윗부분이 뜯겨 나간 뒷벽 · 바닥 밑 = 이어진 바닥이 깨져 끝나고 허공 · s = 물들인 뒷벽 띠 (전장 y -50~1 · 1920×102px) */
 function rlkSky(s){const K=4/3,Z=RLKZ,r=rlkRn((RFT.R.sd^(RFT.gt?555:RFT.ly*71+9))>>>0),w=FLW,h=Z.top,v=rlkCv(RLK.s,0,w*K,Math.round(h*K)),c=v.getContext("2d");let g=c.createLinearGradient(0,0,0,h);c.scale(v.width/w,v.height/h);g.addColorStop(0,"#080318");g.addColorStop(.45,"#1c0b46");g.addColorStop(.8,"#43187e");g.addColorStop(1,"#5a2496");c.fillStyle=g;c.fillRect(0,0,w,h);c.save();c.globalCompositeOperation="lighter";
   for(let i=0;i<34;i++){const z=50+r()*110;c.globalAlpha=.1+r()*.16;c.save();c.translate(r()*w,r()*h*.95);c.rotate((r()-.5)*.8);c.scale(1.7,.6);c.drawImage(rlkGlow(["110,50,220","200,70,190","50,90,220"][i%3]),-z,-z,z*2,z*2);c.restore()}
@@ -32804,9 +32926,9 @@ function rlkSky(s){const K=4/3,Z=RLKZ,r=rlkRn((RFT.R.sd^(RFT.gt?555:RFT.ly*71+9)
 {const _x=txKA;txKA=function(x){const r=_x(x);if(r&&FLZ<1&&!dmNum(x))TXK.k*=1/FLZ;return r}}/* ⚡ 위와 같은 곱 (12 txKA · 12-21) */
 {const _x=plate;plate=function(x,y){if(!(FLZ<1&&RLK.dr))return _x.apply(this,arguments);const c=ctx,k=1/FLZ;c.save();c.translate(x,y);c.scale(k,k);c.translate(-x,-y);try{return _x.apply(this,arguments)}finally{c.restore()}}}
 /* 🔍 단추: 균열 안 = 보통 → 크게 → 멀리 (가로 = 보통 ↔ 멀리) · 탑에서 고른 것 (S.camZ)은 안 건드림 */
-function rlkCz(){const z=S.rft.cz;return z===1||z===2||z===3?z:S.camZ===2?2:1}
+function rlkCz(){const z=S.rft&&S.rft.cz;return z===1||z===2||z===3?z:S.camZ===2||S.camZ===3?S.camZ:1}
 {const _x=camLv;camLv=function(){return rlkOn()?rlkCz()==2?2:1:_x()}}
-{const _x=camS;camS=function(vw,vh){return rlkFar()?camSN(vw,vh)*RLKZ.z:_x.apply(this,arguments)}}
+{const _x=camS;camS=function(vw,vh){return flFar()?camSN(vw,vh)*RLKZ.z:_x.apply(this,arguments)}}
 {const _x=camBtn;camBtn=function(){const b=_x.apply(this,arguments);if(b){if(!b._rz){const o=b.onclick;b._rz=1;b.onclick=function(){if(!rlkOn())return o.apply(this,arguments);const z=rlkCz();S.rft.cz=lsOn()?z==3?1:3:z%3+1;save();CAM.lz=-1;camBtn()}}const n=rlkOn()?["","보통","크게","멀리"][lsOn()&&rlkCz()==2?1:rlkCz()]:"";if(n&&b.textContent!=="🔍 "+n){b.textContent="🔍 "+n;CAM.bt=""}}return b}}
 /* ===== 떼를 작은 무리로 ===== */
 {const _x=rftWave;rftWave=function(t){const n0=fld.length,r=_x.apply(this,arguments);if(FLW<=RLKW||!r)return r;try{rlkPack(fld.slice(n0).filter(f=>f._rfT===RFT.id),t)}catch(e){console.error(e)}return r}}
@@ -32816,28 +32938,69 @@ function rlkPack(L,t){if(!L.length)return;const V=RLKV,z=V.pk[rftL().k]||4,n=Mat
 function rlkWake(t){let a=0,b=null,d=1e9,nr=0;for(const f of fld){if(!(f.hp>0)||f._dieAt)continue;if(!f._rlW){a++;continue}if(f.agg){f._rlW=0;a++;continue}const x=Math.abs(f.px-PX);if(x<d){d=x;b=f}}if(!b)return;nr=d<RLKV.near;if(!nr&&a>RLKV.left)return;for(const f of fld)if(f._rlW&&Math.abs(f.px-b.px)<110){f._rlW=0;f._zAg=1}}
 {const _x=rftStep;rftStep=function(t){const r=_x.apply(this,arguments);if(FLW>RLKW&&!paused()&&!(dead>0))rlkWake(t);return r}}
 
+/* ===== 🔍 멀리 · 탑 (사용자 12-21 "3탑에서도 넣어보자 멀리서 보는걸 선호해서 부탁해") = 균열의 🔍 멀리 (17zr_rift_look RLKZ 같은 배율·하늘)를 탑·던전·정상 결전에도 =====
+   싸움터는 960 그대로 (몹·자리·규칙 그대로 = 보는 것만) · 캔버스 안에서 전장을 RLKZ.z배로 줄여 그림 → 캔버스 = 전장 x -240~1200 (FLO -240 = 싸움터가 가운데) · y -115~545 · 뒷벽 띠 (#cvwl) = 그 위 76칸
+   싸움터 밖 = 그 층 바닥 그림의 잘려 있던 위·아래 (그림에 있는 만큼, 01 makeFloor pt) + 모자란 곳·양옆은 거울로 잇고 바깥으로 갈수록 어둡게 · 바닥 그림 만들 때 한 번 구움 (TFR.e) · 매 장은 보이는 띠만 찍음
+   고른 것 = S.camZ 3 (세로 보통 → 크게 → 멀리 · 가로 보통 ↔ 멀리) · 옛 판은 3을 보통으로 읽음 (15n camLv) */
+const TFR={e:null,pt:null,u:"",ok:0,n:0},TFRP=20;/* e = 구운 바깥 그림 (1칸 = 1px) · pt = 지금 바닥 그림 칠하기 (01 flWall로 받음) · u·ok = 캔버스 뒤 그림 (아래) · TFRP = 흔들림 여유 */
+function tfrFar(){return !!S&&S.camZ===3&&!rlkOn()}
+function flFar(){return rlkFar()||tfrFar()}/* 🔍 멀리가 켜졌나 (균열·탑) */
+function flWd(){return FLW>RLKW||FLZ<1}/* 캔버스가 960 창과 다름 (넓은 균열 · 멀리) */
+function tfrX(){return (RLKW/RLKZ.z-RLKW)/2}/* 양옆 여백 = 240 */
+function flZSet(){const z=flFar();FLZ=z?RLKZ.z:1;FLY=z?RLKZ.y:0;if(FLW<=RLKW)FLO=z?-tfrX():0}
+function tfrGeo(){const X=tfrX()+TFRP,T=Math.ceil(RLKZ.y+(WALLT+1)/RLKZ.z)+1,B=Math.ceil(H/RLKZ.z-RLKZ.y-H)+TFRP;return {X,T,B,w:W+X*2,h:T+H+B}}
+{const _x=flWall;flWall=function(pt){TFR.pt=pt;return _x.apply(this,arguments)}}
+function tfrFree(){if(TFR.e){TFR.e.width=TFR.e.height=0;TFR.e=null}if(cvWl)cvWl._tf=0;tfrBg("")}
+/* ⚡ 캔버스 뒤 그림 (12-21 · 가로에서 띠를 매 장 찍으면 headless 약 15% 느림): 구운 그림을 캔버스 칸 (전장 x -240~1200 · y -115~545) 그대로 잘라 #cv 배경으로 → 매 장은 띠를 지우기만 (흔들림·보스 확대 중엔 예전처럼 찍음) */
+function tfrBg(u){const o=TFR.u;TFR.u=u;TFR.ok=0;const st=cv.style;if(u){st.backgroundImage="url("+u+")";st.backgroundSize="100% 100%";st.backgroundRepeat="no-repeat"}else if(o){st.backgroundImage=st.backgroundSize=st.backgroundRepeat=""}if(o)setTimeout(()=>URL.revokeObjectURL(o),3000)}
+function tfrBgMk(v,G){const n=++TFR.n,q=document.createElement("canvas"),w=Math.round(RLKW/RLKZ.z),h=Math.round(H/RLKZ.z);q.width=w;q.height=h;q.getContext("2d").drawImage(v,TFRP,G.T-RLKZ.y,w,h,0,0,w,h);if(!q.toBlob)return;
+  q.toBlob(b=>{q.width=q.height=0;if(n!==TFR.n||!b||!TFR.e)return;const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{if(n!==TFR.n||!TFR.e){URL.revokeObjectURL(u);return}tfrBg(u);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(TFR.u===u)TFR.ok=1}))};im.onerror=()=>URL.revokeObjectURL(u);im.src=u},"image/jpeg",.92)}
+function tfrBake(){const pt=TFR.pt;if(!pt)return;const G=tfrGeo(),{X,T,w,h}=G;let v=TFR.e;if(!v)v=TFR.e=document.createElement("canvas");v.width=w;v.height=h;const c=v.getContext("2d");
+  c.setTransform(.5,0,0,.5,X,T);const g=pt(c,-T*2,(h-T)*2);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="source-over";c.globalAlpha=1;
+  /* 그림에 없는 위·아래 = 거울 (이음매가 그림 끝) */const a=g?Math.max(0,Math.round(T+g[0]/2)):T,b=g?Math.min(h,Math.round(T+g[1]/2)):T+H;
+  if(a>0){c.save();c.translate(0,2*a);c.scale(1,-1);c.drawImage(v,0,a,w,a,0,a,w,a);c.restore()}if(b<h){const n=h-b;c.save();c.translate(0,2*b);c.scale(1,-1);c.drawImage(v,0,b-n,w,n,0,b-n,w,n);c.restore()}
+  /* 양옆 = 싸움터 끝을 거울로 */c.save();c.translate(2*X,0);c.scale(-1,1);c.drawImage(v,X,0,X,h,X,0,X,h);c.restore();c.save();c.translate(2*(X+W),0);c.scale(-1,1);c.drawImage(v,W,0,X,h,W,0,X,h);c.restore();
+  /* 바깥으로 갈수록 어둡게 (거울 자리만) */const D="6,5,10",sh=(g0,x,y,ww,hh)=>{g0.addColorStop(0,"rgba("+D+",0)");g0.addColorStop(1,"rgba("+D+",.6)");c.fillStyle=g0;c.fillRect(x,y,ww,hh)};
+  sh(c.createLinearGradient(X,0,0,0),0,0,X,h);sh(c.createLinearGradient(X+W,0,w,0),X+W,0,X,h);if(a>0)sh(c.createLinearGradient(0,a,0,0),0,0,w,a);if(b<h)sh(c.createLinearGradient(0,b,0,h),0,b,w,h-b);
+  /* 뒷벽 띠 = 캔버스 위 76칸 (전장 x -240~1200) */if(cvWl){const q=cvWl.getContext("2d"),k=(WALLT+1)/RLKZ.z;q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-over";q.globalAlpha=1;q.drawImage(v,TFRP,T-RLKZ.y-k,w-TFRP*2,k,0,0,cvWl.width,cvWl.height);cvWl._tf=1}TFR.ok=0;tfrBgMk(v,G)}
+{const _x=makeFloor;makeFloor=function(){const v=_x.apply(this,arguments);try{if(tfrFar())tfrBake();else tfrFree()}catch(e){console.error(e)}TFR.pt=null;return v}}
+/* 매 장: 싸움터 밖 띠만 (세로 = 보이는 칸만) · 불빛·효과보다 먼저 */
+function tfrDraw(c){const v=TFR.e,{X,T}=tfrGeo(),P=TFRP;let x0=FLO-P,x1=FLO+RLKW/FLZ+P;if(CAM.on&&CAM.s>0){x0=Math.max(x0,CAM.x-P);x1=Math.min(x1,CAM.x+CAM.vw/CAM.s+P)}if(x1<=x0)return;const y0=-FLY-P,y1=H/FLZ-FLY+P,ww=x1-x0;
+  if(TFR.ok){const m=c.getTransform(),k=CVQ*FLZ;if(Math.abs(m.a-k)<1e-6&&!m.b&&!m.c&&Math.abs(m.e+k*FLO)<.01&&Math.abs(m.f-k*FLY)<.01){c.clearRect(x0,y0,ww,-y0);c.clearRect(x0,H,ww,y1-H);if(x0<0)c.clearRect(x0,0,-x0,H);if(x1>W)c.clearRect(W,0,x1-W,H);return}}/* 뒤 그림이 보이게 지우기만 */
+  c.drawImage(v,x0+X,y0+T,ww,1-y0,x0,y0,ww,1-y0);c.drawImage(v,x0+X,T+H-1,ww,y1-H+1,x0,H-1,ww,y1-H+1);if(x0<0)c.drawImage(v,x0+X,T,-x0+1,H,x0,0,-x0+1,H);if(x1>W)c.drawImage(v,X+W-1,T,x1-W+1,H,W-1,0,x1-W+1,H)}
+{const _x=torchDraw;torchDraw=function(c,t){if(FLZ<1&&FLW<=RLKW&&TFR.e){try{tfrDraw(c)}catch(e){console.error(e)}RLK.dr=1/* 글·이름판 크기 = 균열 멀리와 같이 (17zr dmS·plate) */}return _x.apply(this,arguments)}}
+/* 가로는 15n 카메라가 꺼져 🔍 단추를 안 만듦 → 여기서 한 번 · 균열 드나듦 = 글 다시 */
+{const _x=camUpd;camUpd=function(){const r=rlkOn();if(S&&S.cls&&(!CAM.b&&lsOn()||CAM.b&&TFR.r!==r)){TFR.r=r;CAM.bt="";try{camBtn()}catch(e){}}return _x.apply(this,arguments)}}/* 균열을 드나들면 글도 다시 */
+/* 🔍 단추 (탑): 세로 = 보통 → 크게 → 멀리 · 가로 = 보통 ↔ 멀리 (균열과 같은 꼴 · 균열 안은 17zr 그대로) */
+function tfrCz(){const z=S&&S.camZ;return z===2||z===3?z:1}
+{const _x=camBtn;camBtn=function(){const b=_x.apply(this,arguments);if(b){if(!b._tz){const o=b.onclick;b._tz=1;b.onclick=function(){if(rlkOn())return o.apply(this,arguments);const z=tfrCz();S.camZ=lsOn()?z==3?1:3:z%3+1;save();CAM.lz=-1;camBtn()}}if(!rlkOn()&&S){const z=tfrCz(),n="🔍 "+["","보통","크게","멀리"][lsOn()&&z==2?1:z];if(b.textContent!==n){b.textContent=n;CAM.bt=""}}}return b}}
+/* 큰 글·화면 덮개 (보스 경고·토벌 실패·남은 시간 · 정상 결전 등장) = 가로 탑 멀리에서도 캔버스 전체 (균열 wFlashDraw와 같은 꼴 · 세로는 15n camScr 그대로) */
+const tfrScr=fn=>function(c){if(!(FLZ<1&&FLW<=RLKW)||CAM.on)return fn.apply(this,arguments);const w=W,h=H;W=RLKW/FLZ;H=h/FLZ;c.save();c.translate(FLO,-FLY);try{return fn.apply(this,arguments)}finally{c.restore();W=w;H=h}};
+bossWarnFx=tfrScr(bossWarnFx);bossFailFx=tfrScr(bossFailFx);bossTimeFx=tfrScr(bossTimeFx);/* 화면 번쩍 = 17zr wFlashDraw (flWd) */
+{const _x=s3Vw;s3Vw=function(){const r=_x.apply(this,arguments);if(!(FLZ<1&&FLW<=RLKW))return r;if(CAM.on&&CAM.s){const y=Math.max(-FLY,CAM.y);return {x:CAM.x,y,w:CAM.vw/CAM.s,h:CAM.y+CAM.vh/CAM.s-y}}if(L6C.on&&L6C.cw)return {x:r.x+FLO,y:-FLY,w:r.w,h:H/FLZ};return {x:FLO,y:-FLY,w:RLKW/FLZ,h:H/FLZ}}}
+
 /* ===== 🌀 균열 나오는 방식 (2026-12-20 · 사용자 "균열은 뭔가 몬스터 나오는 방식도 다르고 하는게 좋지 않을까" → 셋 섞기 "추천으로 해주고" · 기획 86_균열_나오는방식.md 3·4절) =====
    겹의 결마다: 🌱 떼 = 가는 쪽 하늘 틈 둘이 번쩍 → 줄줄이 뛰어나와 달려옴 · 🛡️ 방패 = 내 둘레 바닥 금이 달아오름 → 터지며 솟아 둘러쌈 · 🐗 큰 놈 = 틈이 크게 벌어짐 → 하나씩 쿵 내려섬 · ✨ 정예 = 어느 겹이든 제 보라 틈에서 혼자 · 👑 보스 = 예전 그대로 (17zr_rift_run rftBoss)
    바뀌는 것 = 자리와 때뿐 (명단 · 마리 수 · 막대 · 떨어지는 것 · 기둥 · 세 번 쓰러짐은 run 그대로) · rftWave가 들판에 넣은 적의 px·py·born만 다시 씀 (맨 바깥 감싸기 · 17zr_rift_look의 작은 무리 자리·잠자는 무리 대신)
    나오는 중 = born 앞 (게임에 이미 있는 "아직 안 나타난 적" = 안 맞고 안 때림) · 보임 = 검보라 그림자 → 땅에 닿는 순간 제 색 + 번쩍
    안 멈추게: 다음 물결을 더 일찍 부름 (RFK.nx 떼 3 → 12 · 방패 3 → 7 · 큰 놈 2 → 4) · 한꺼번에 덤비지 않게: 한 물결 = 두 무리 (pk 먼저 · 나머지는 g2 뒤) · 방패 = 앞·뒤로 번갈아 솟음 (sd) · 잠자는 무리 (_rlW) 없음 = 다 달려옴 (멀리 걸어가 찾지 않음)
    하늘 틈은 자리 (RLK.T의 x)만 씀 · 번쩍·벌어짐 그리기 = rinTear 하나 · 조각 그림 = 처음 한 번 셈 (rinBk) · 게임 난수 = 자리에만 (그림은 씨앗) · 숫자 [임시] */
-const RINV={on:1,nx:{s:12,d:7,b:4},pk:{s:7,d:4},t:{w:600,g2:400,g:45,em:340,sx:64,far:300},f:{w:600,g2:200,g:22,em:260,r:92,ry:58},b:{w:600,g:220,gn:30,em:330,sx:66},e:{w:700,g:260,em:420,d:140},ft:[190,140,165,105]};/* ft 틈 모양마다 발끝 높이 (RLK.T의 i · 17zr_rift_look) · pk 첫 무리 마리 · g2 둘째 무리까지 · w 예고 ms · g 한 마리씩 사이 · em 그림자로 보이는 동안 · sx 내리는 폭 · far 첫 틈이 이보다 멀면 가장 가까운 틈 · r 내 둘레 거리 (80 밖) · d 정예 틈까지 */
+const RINV={on:1,nx:{s:18,d:8,b:4},pk:{s:7,d:6},t:{w:600,g2:400,g:45,em:340,sx:64,far:300},f:{w:600,g2:200,g:22,em:260,r:92,ry:58},b:{w:600,g:220,gn:30,em:330,sx:66},e:{w:700,g:260,em:420,d:140},ft:[190,140,165,105]};/* ft 틈 모양마다 발끝 높이 (RLK.T의 i · 17zr_rift_look) · pk 첫 무리 마리 · g2 둘째 무리까지 · w 예고 ms · g 한 마리씩 사이 · em 그림자로 보이는 동안 · sx 내리는 폭 · far 첫 틈이 이보다 멀면 가장 가까운 틈 · r 내 둘레 거리 (80 밖) · d 정예 틈까지 */
 for(const k in RINV.nx)RFK[k].nx=RINV.nx[k];
 RFK.s.tx="틈에서 쏟아져요";RFK.d.tx="바닥에서 솟아요";RFK.b.tx="틈을 찢고 내려와요";
 const RIN={G:[],F:[],S:{},I:null,n:{t:0,f:0,b:0,e:0},sh:-1e9,ms:0,sd:-1};
 function rinUp(m,t){return !!(m&&m._ri&&m.born>t)}/* 아직 나오는 중 */
 /* ===== 자리와 때 ===== */
 function rinSet(m,k,x,y,b,ox,oy){x=Math.max(BX0,Math.min(BX1,x));y=Math.max(BY0,Math.min(BY1,y));m.px=x;m.py=y;m.born=b;m.w={x0:x,y0:y,x1:x,y1:y,t0:b,dur:0,ps:rnd(300,900)};m._zAg=1;m._rlW=0;m._rd=0;m._ri={k,ox,oy,em:RINV[k].em,sd:(m._rfI|0)*7+3};RIN.n[k]++}
-/* 하늘 틈 둘: 가는 쪽으로 가장 가까운 것 (너무 멀면 그냥 가장 가까운 것) + 그다음 것 · 틈이 없으면 자리만 */
-function rinTs(x){const T=RLK.T.slice().sort((a,b)=>a.x-b.x);if(!T.length)return [170,-170].map(d=>({x:Math.max(BX0+60,Math.min(BX1-60,x+d*RLK.d))}));
+/* 하늘 틈 셋 (w10 · 사용자 12-21 "여러군데에서"): 가는 쪽으로 가장 가까운 것 (너무 멀면 그냥 가장 가까운 것) + 그 너머 + 뒤쪽 · 틈이 없으면 자리만 · 떼 물결은 셋에 번갈아 나눠 0.4초씩 차례로 */
+function rinTs(x){const T=RLK.T.slice().sort((a,b)=>a.x-b.x);if(!T.length)return [170,-170,340].map(d=>({x:Math.max(BX0+60,Math.min(BX1-60,x+d*RLK.d))}));
   const ah=()=>T.filter(o=>(o.x-x)*RLK.d>30).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x));let A=ah();if(!A.length){RLK.d=-RLK.d;A=ah()}
-  let a=A[0];if(!a||Math.abs(a.x-x)>RINV.t.far)a=T.reduce((p,o)=>Math.abs(o.x-x)<Math.abs(p.x-x)?o:p);const i=T.indexOf(a);return [a,T[i+RLK.d]||T[i-RLK.d]||a]}
+  let a=A[0];if(!a||Math.abs(a.x-x)>RINV.t.far)a=T.reduce((p,o)=>Math.abs(o.x-x)<Math.abs(p.x-x)?o:p);const i=T.indexOf(a);return [a,T[i+RLK.d]||a,T[i-RLK.d]||T[i+2*RLK.d]||a]}
 function rinFt(o){const y=RINV.ft[o.i];return y==null?165:y}
 function rinPlace(L,t){const k=rftL().k,V=RINV,E=L.filter(m=>m.kind=="el"),N=L.filter(m=>m.kind!="el"),q=t<hm.t0+hm.dur?posAt(hm,t+V.f.w):[PX,PY],cx=q[0],cy=q[1];
   if(N.length){if(k=="d")[N.slice(0,V.pk.d),N.slice(V.pk.d)].forEach((A,j)=>{if(!A.length)return;const n=A.length,sd=RIN.sd=-RIN.sd,P=[],t0=t+j*V.f.g2;A.forEach((m,i)=>{const a=((i+.5)/n-.5)*2.3+rnd(-.1,.1),r=V.f.r+rnd(0,22),y=Math.max(BY0,Math.min(BY1,cy+Math.sin(a)*V.f.ry)),dx=Math.sqrt(Math.max(0,r*r-(y-cy)*(y-cy)));let x=cx+sd*dx;if(x<BX0||x>BX1)x=cx-sd*(dx+40);rinSet(m,"f",x,y,t0+V.f.w+i*V.f.g+rnd(0,70));P.push([m.px,m.py,m.born,m.s>1.3?1.5:1])});RIN.G.push({k:"f",P,t0,t1:t0+V.f.w+n*V.f.g+90})});
     else if(k=="b"){const o=rinTs(cx)[0],n=N.length;let b=t+V.b.w;N.sort((x,y)=>(x.rl=="b")-(y.rl=="b"));N.forEach((m,i)=>{rinSet(m,"b",o.x+(i-(n-1)/2)*V.b.sx+rnd(-10,10),rnd(BY0+18,BY0+74),b,o.x,rinFt(o)*.45);if(i<n-1)b+=N[i+1].rl=="b"?V.b.g:V.b.gn});RIN.G.push({k:"b",o,x:o.x,t0:t,t1:b})}
-    else{const T=rinTs(cx);[N.slice(0,V.pk.s),N.slice(V.pk.s)].forEach((A,j)=>{if(!A.length)return;const o=T[j],t0=t+j*V.t.g2;let b=t0+V.t.w;for(const m of A){rinSet(m,"t",o.x+rnd(-V.t.sx,V.t.sx),rnd(BY0+6,BY0+72),b,o.x+rnd(-7,7),rinFt(o)-rnd(12,34));b+=V.t.g+rnd(0,V.t.g*.3)}RIN.G.push({k:"t",o,x:o.x,t0,t1:b})})}}
+    else{const T=rinTs(cx);T.map((_,j)=>N.filter((m,i)=>i%T.length==j)).forEach((A,j)=>{if(!A.length)return;const o=T[j],t0=t+j*V.t.g2;let b=t0+V.t.w;for(const m of A){rinSet(m,"t",o.x+rnd(-V.t.sx,V.t.sx),rnd(BY0+6,BY0+72),b,o.x+rnd(-7,7),rinFt(o)-rnd(12,34));b+=V.t.g+rnd(0,V.t.g*.3)}RIN.G.push({k:"t",o,x:o.x,t0,t1:b})})}}
   E.forEach((m,i)=>{const s=i%2?-RLK.d:RLK.d,x0=cx+s*(V.e.d+rnd(0,50)),x=x0<BX0+30||x0>BX1-30?cx-s*(V.e.d+60):x0,b=t+V.e.w+i*V.e.g;rinSet(m,"e",x,rnd(BY0+16,BY1-30),b,x,0);RIN.G.push({k:"e",x:m.px,y:m.py,s:m.s,t0:b-V.e.w,t1:b})});
   if(RIN.G.length>24)RIN.G.splice(0,RIN.G.length-24)}
 {const _x=rftWave;rftWave=function(t){const n0=fld.length,r=_x.apply(this,arguments);if(r&&RINV.on)try{rinPlace(fld.slice(n0).filter(f=>f._rfT===RFT.id&&f._rfI!=null),t)}catch(e){console.error(e)}return r}}
@@ -33940,12 +34103,15 @@ function s3Rg(c,t){const s=S3Z.sc,m=mon;if(!s||!m||m._s3!=9)return;const v=s3Vw(
       (일꾼이나 풀린 그림으로 재면 줄이는 길이 달라 몇 px가 달라짐 = 싸움이 달라져서 안 씀 · tests/sftlag1221/exeq.py)
    보스·장면·숫자·싸움은 하나도 안 바꿈 · 그때가 앞당겨질 뿐 · 일꾼이 안 되는 곳 (file:// 등 · 17zr RFW.bad) = ① 옛 길 그대로 (처음 그릴 때) */
 const SPWX={};/* 그림 주소 + "|" + 줄 → mExt 값 */
-{const _m=mExt;mExt=function(D,r){const I=D&&D.img,k=I&&I._lu?I._lu+"|"+r:null;if(k&&SPWX[k]&&!(D._ex&&D._ex[r]))(D._ex=D._ex||{})[r]=SPWX[k];const v=_m.apply(this,arguments);if(k&&D._ex&&D._ex[r]===v)SPWX[k]=v;return v}}
+/* 🚪 (12-21 밤 · 문 렉) 잰 값을 이 기기에 남겨 둠 (localStorage "arcadia_spwx" · 게임 저장과 따로 · 같은 기기·같은 브라우저 판 (userAgent)·같은 그림 주소 (그림이 바뀌면 주소가 바뀜) 일 때만 씀) = 다음에 켤 때 다시 안 잼 · 값은 이 기기가 잰 그대로 */
+try{const o=JSON.parse(localStorage.getItem("arcadia_spwx")||"null");if(o&&o.u===navigator.userAgent&&o.v&&typeof o.v=="object")for(const k in o.v){const v=o.v[k];if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite))SPWX[k]=v}}catch(e){}
+let _spwT=0;function spwSv(){if(_spwT)return;_spwT=setTimeout(()=>{_spwT=0;try{localStorage.setItem("arcadia_spwx",JSON.stringify({u:navigator.userAgent,v:SPWX}))}catch(e){}},3000)}
+{const _m=mExt;mExt=function(D,r){const I=D&&D.img,k=I&&I._lu?I._lu+"|"+r:null;if(k&&SPWX[k]&&!(D._ex&&D._ex[r]))(D._ex=D._ex||{})[r]=SPWX[k];const v=_m.apply(this,arguments);if(k&&D._ex&&D._ex[r]===v){if(SPWX[k]!==v){SPWX[k]=v;spwSv()}}return v}}
 function spwSp(a){const g=Math.min(3,Math.max(0,GDG.on?GDG.gi|0:0)),L=a?[0,1,2,3,4,5,6,7,8,9]:[...S3G[g],...(S3G[g+1]||[]),9],K=new Set();for(const i of L){const B=bossOf(SFTF[i]);if(B&&B.sp&&MSP[B.sp])K.add(B.sp)}return K}
 function spwExOk(D){const u=D.img._lu;return !D.n[0]||!!u&&!!SPWX[u+"|0"]&&(!D.n[4]||!!SPWX[u+"|4"])}
 function spwKick(){if(!S||!(sftIn()||SFT.w)||typeof RFW=="undefined"||RFW.bad)return;for(const k of spwSp()){const D=MSP[k];artReq(D.img);if(imgOk(D.img))try{rftBm(D)}catch(e){console.error(e)}}}
-/* 멈춘 장면 동안 = 결전 보스 열 장의 몸 크기를 한 프레임에 한 장씩 (다 쟀으면 아무것도 안 함) */
-function spwExStep(){const s=S3Z.sc;if(!s||s.k=="end"||!sftIn())return;for(const k of spwSp(1)){const D=MSP[k];if(spwExOk(D))continue;artReq(D.img);if(!imgOk(D.img))continue;mExt(D,0);if(D.n[4])mExt(D,4);return}}
+/* 멈춘 장면 동안 = 결전 보스 열 장의 몸 크기를 한 프레임에 한 장씩 (다 쟀으면 아무것도 안 함 · 문이 다 열린 뒤부터) */
+function spwExStep(){const s=S3Z.sc;if(!s||s.k=="end"||!sftIn())return;if(typeof DGD!="undefined"&&DGD.el)return;/* 🚪 문이 화면에 있는 동안 (열리는 중) 은 안 잼 = 문이 매끄럽게 열림 (12-21 밤) */for(const k of spwSp(1)){const D=MSP[k];if(spwExOk(D))continue;artReq(D.img);if(!imgOk(D.img))continue;mExt(D,0);if(D.n[4])mExt(D,4);return}}
 {const _f=frame;frame=function(){try{spwExStep()}catch(e){console.error(e)}return _f.apply(this,arguments)}}
 setInterval(spwKick,300);
 
@@ -34253,7 +34419,7 @@ function dfxStreak(G,t,R,a){const c=G.c;c.save();c.globalCompositeOperation="lig
 function dfxHole(G,R,C,a){if(R<=0)return;const c=G.c;c.save();c.globalCompositeOperation="destination-out";c.fillStyle="#000";c.beginPath();c.arc(G.x,G.y,R,0,6.3);c.fill();c.restore();dfxRing(G,R,C,a)}
 /* p = 쉬는 동안 (실금) 0~1 · s = 닫히기 시작한 뒤 ms · o = 바꿔 끼운 뒤 ms (-1 = 아직) */
 function dfxRfDraw(G,p,s,o){const c=G.c,kd=G.kind,out=kd=="out",S=G.pc&&s>=0?s+85:s,g=G.pc?Math.max(p,dfxK(0,40,s)):dfxK(0,85,S);c.setTransform(G.d,0,0,G.d,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over";c.clearRect(0,0,G.w,G.h);
-  const sn=dfxK(80,135,S),bg=dfxK(130,410,S),Hw=sn<=0?0:dfxEo(sn)*Math.min(46,G.w*.11)+dfxEi(bg)*G.dg*2.1,Ln=G.h*.48+dfxEo(sn)*G.h*.08+bg*bg*G.dg*2.6,full=bg>=.97;
+  const sn=dfxK(80,135,S),bg=dfxK(110,250,S),Hw=sn<=0?0:dfxEo(sn)*Math.min(46,G.w*.11)+dfxEi(bg)*G.dg*2.1,Ln=G.h*.48+dfxEo(sn)*G.h*.08+bg*bg*G.dg*2.6,full=bg>=.97;if(full)G.fu=1;
   if(sn>0)dfxVoid(G,S);const T=sn>0&&!full?dfxTear(G,Ln,Hw,S):null;
   if(!full){c.fillStyle=G.pt;c.beginPath();c.rect(0,0,G.w,G.h);if(T)dfxPoly(c,T.o);c.fill("evenodd")}
   if(g>0&&!full){const fl=.75+.25*Math.sin(S*.09+p*60),a=1-dfxK(.3,.8,bg);c.save();if(T){c.beginPath();c.rect(0,0,G.w,G.h);dfxPoly(c,T.o);c.clip("evenodd")}c.translate(G.x,G.y);c.rotate(G.tl);c.lineJoin="miter";const n=14*g,up=G.cr.slice(0,14).reverse(),dn=G.cr.slice(13);
@@ -34271,9 +34437,9 @@ function dfxRfDraw(G,p,s,o){const c=G.c,kd=G.kind,out=kd=="out",S=G.pc&&s>=0?s+8
 /* 때·멈춤·그림 기다림 = 17zr_rift_run rftTear 그대로, 그림만 이 판으로 */
 {const _o=rftTear;rftTear=function(dl,rdy,fn,f){const o=RFT.tr;if(o&&o.pz&&!f)return false;const w=document.querySelector(".view"),v=$("cv");if(DFX.bad||!w||!v||v.parentNode!==w)return _o.apply(this,arguments);rftTrX(o);
   const T=RFT.tr={pz:1,x:0,el:null,tm:0},at=(ms,g)=>{T.tm=setTimeout(()=>{if(!T.x)g()},ms)},kind=f?"out":RFT.on?"mv":"in",pre=Math.min(dl,380),lt=dfxLo();let t0=0,ts=0,G=null;
-  const draw=()=>{if(T.x||!G)return;const n=performance.now();try{dfxRfDraw(G,pre?Math.min(1,(n-t0)/pre):0,ts?n-ts:-1,T.sw?n-T.sw:-1)}catch(x){console.error(x);DFX.bad=1;G=null;if(T.el){T.el.className="";T.el.innerHTML="<b></b><i></i>"}}},loop=()=>{if(T.x||!G||!T.el||!T.el.isConnected)return;if(!dfxSlow(G,performance.now()))draw();requestAnimationFrame(loop)};
+  const draw=()=>{if(T.x||!G)return;const n=performance.now();try{dfxRfDraw(G,pre?Math.min(1,(n-t0)/pre):0,ts?n-ts:-1,T.sw?n-T.sw:-1)}catch(x){console.error(x);DFX.bad=1;G=null;if(T.el){T.el.className="";T.el.innerHTML="<b></b><i></i>"}}},loop=()=>{if(T.x||!G||!T.el||!T.el.isConnected)return;if(!dfxSlow(G,performance.now()))draw();if(G&&G.fu)G.fp=(G.fp||0)+1;requestAnimationFrame(loop)};
   const mk=()=>{const e=T.el=document.createElement("div");e.id="rftear";e.className=lt?"lt fx":"fx";try{G=dfxRift(w,kind,lt);G.pc=pre>0;e.append(G.v)}catch(x){console.error(x);DFX.bad=1;G=null;e.className="";e.innerHTML="<b></b><i></i>"}v.after(e);t0=performance.now();draw();requestAnimationFrame(loop)};
-  const go=()=>{ts=performance.now();if(!T.el)mk();/* 그림 준비에 든 시간도 쉼 안에서 셈 = 예전보다 늦게 바뀌지 않게 */at(Math.max(60,RFV.tin-(performance.now()-ts)),()=>{const w0=performance.now();T.el.classList.add("sh");const ck=()=>{if(rdy&&performance.now()-w0<RFV.max){let k=true;try{k=rdy()}catch(x){console.error(x)}if(!k){at(40,ck);return}}const a=performance.now();T.pz=0;try{fn()}catch(x){console.error(x)}RFT.lt=gnow();T.sw=performance.now();RFT.tm.push([Math.round(a-w0),+(T.sw-a).toFixed(1)]);if(RFT.tm.length>60)RFT.tm.shift();T.el.classList.add("op");at(RFV.tout,()=>{T.el.remove();if(RFT.tr===T)RFT.tr=null})};ck()})};
+  const go=()=>{ts=performance.now();if(!T.el)mk();/* 그림 준비에 든 시간도 쉼 안에서 셈 = 예전보다 늦게 바뀌지 않게 */at(Math.max(60,RFV.tin-(performance.now()-ts)),()=>{const w0=performance.now();T.el.classList.add("sh");const ck=()=>{if(G&&!(G.fp>=2)&&performance.now()-w0<600){at(16,ck);return}/* 어둠이 화면을 다 덮은 장이 먼저 보인 뒤에 바꿈 (바꾸는 일이 무거워 덜 찢어진 장이 오래 남던 것 막음) */if(rdy&&performance.now()-w0<RFV.max){let k=true;try{k=rdy()}catch(x){console.error(x)}if(!k){at(40,ck);return}}const a=performance.now();T.pz=0;try{fn()}catch(x){console.error(x)}RFT.lt=gnow();T.sw=performance.now();RFT.tm.push([Math.round(a-w0),+(T.sw-a).toFixed(1)]);if(RFT.tm.length>60)RFT.tm.shift();T.el.classList.add("op");at(RFV.tout,()=>{T.el.remove();if(RFT.tr===T)RFT.tr=null})};ck()})};
   if(pre)at(dl-pre,()=>{mk();at(pre,go)});else at(0,go);return true}}
 /* ===== 🚪 던전 (#gdudr 안) ===== c0 = 덮이는 정도 0~1 · h = 덮인 뒤 ms · q = 열리는 정도 0~1 · x = 나옴 */
 const DFXD={gold:{t:"#ffe6a6",s:"#e0b457"},star:{t:"#fff3d6",s:"#e9c987"},gear:{t:"#ffe2c4",s:"#ff9a4a"},gem:{t:"#e2fbff",s:"#7fdcf5"},summit:{t:"#ffe4cf",s:"#ff8a5c"}};
@@ -34664,6 +34830,38 @@ function cvqRow(){const hl=()=>r.querySelectorAll(".bw .btn").forEach((b,i)=>b.c
 {const _r=slwRows;slwRows=function(){const o=_r.apply(this,arguments);try{o.push(cvqRow())}catch(e){console.error(e)}return o}}
 {const s=document.createElement("style");s.textContent="#sbody .srow.cvqr{flex-wrap:wrap}#sbody .srow.cvqr>span{flex:1 1 180px}#sbody .srow.cvqr .bw{margin-left:auto}";document.head.append(s)}/* 단추 넷 = 좁은 폰에선 글 아래 줄로 (글 칸이 쪼그라들지 않게) */
 
+/* ===== 📏 이펙트 크기 = 맞는 범위 (12-21 사용자 "비전과부화 유성 너무 작음 ... 거의 콩떨어지는거같음" → "말고도 체크 해봐줘") =====
+   그림만 (맞는 때·범위·피해·대상·싸움 난수 그대로 · Math.random X · 그라디언트·캔버스를 프레임마다 새로 만들지 않음) · 목록 = docs/기획/2026-12-21_이펙트_크기.md
+   ① 💥 공용 폭발 (FXGM.boom · 17zx_vfx_art): 속 불은 작게 그대로 (12-20 규칙 "몹·바닥이 비치게") + 속이 빈 물결 테 (🌠 메테오와 같은 vf4Wv)·튀는 조각이 맞는 반경 R까지 = 범위가 보임 (속이 이미 R의 70% 이상이면 안 더함)
+   ② 🌌 유성 (과부하 ovmF): 콩 → 🌠 메테오와 같은 꼴 (불꼬리·달아오른 바위)을 맞는 반경에 맞춰 줄임 (반경 90 = 메테오의 약 58%) · 안쪽 불은 자홍 (🌌 과부하 색) = 닮았지만 같지 않게
+   ③ 🌌 유성 터짐 (SPLQ.ovm): 섬광 · 녹은 땅 (반경 80%) · 불 혀 · 돌 파편 = 🌠 메테오 터짐을 반경에 맞춰 · 공용 폭발 (①)은 그대로 같이
+   가볍게 (FXGM.lite) = 연기·조각만 뺌 · ✨ 이펙트 투명도 = splTop·splGround·projsDraw 감싸기 (17zz_fxop) 안에서 그려서 그대로 따름 · 옛 그림판 (vf4Ok 거짓) = 옛 그림 그대로 */
+const FXZ={ov:[],L:1400,col:{}};
+function fxzS(R){return Math.max(.45,Math.min(1,(R||90)/180*1.15))}/* 🌠 메테오 (반경 180) 그림 배율 → 이 반경 */
+function fxzC(el){let v=FXZ.col[el];if(!v){const E=FXGM.EC[el]||FXGM.EC[""];v=FXZ.col[el]=["rgb("+E.o+")","rgb("+E.cr+")"]}return v}
+/* ① 공용 폭발: 물결 테 + 조각 (R까지) */
+function fxzBm(c,F,a,lt,el){const R=F.R||40,b=Math.min(R*.8,37+R*.05);if(b>=R*.7||!(a>=0)||a>=520)return;const sd=Math.floor(vfaH(F.x*.37+F.y*.71+(F.t0||0)*.013)*997);
+  if(a<440)vf4Wv(c,el,F.x,F.y,R*(1-Math.pow(2,-8*a/440)),(1-a/440)*.9,sd,2);
+  if(lt)return;const u=a/520,g=1-Math.pow(1-u,2.2),n=7,C=fxzC(el),k=Math.max(.8,SZ);c.save();c.globalCompositeOperation="source-over";c.globalAlpha=Math.min(1,1-u*u);
+  for(let i=0;i<n;i++){const h=vfaH(sd+i*3+1),an=(i+vfaH(sd+i))/n*6.283,d=R*(.55+.45*h)*g,x=F.x+Math.cos(an)*d,y=F.y+Math.sin(an)*d*AUY-(14+22*h)*k*Math.sin(u*3.1),s=(2.8-1.4*u)*k;c.fillStyle=i%3?C[0]:C[1];c.fillRect(x-s,y-s,s*2,s*2)}c.restore()}
+{const _b=FXGM.boom;FXGM.boom=function(c,F,a,lt,e){const r=_b.apply(this,arguments);try{if(vfaOk()&&typeof vf4Wv=="function")fxzBm(c,F,a,lt,e!=null?e:(F.e||""))}catch(er){console.error(er)}return r}}
+/* ② 🌌 유성 떨어짐 (🌠 vf4MF 꼴 · 배율 fxzS) */
+function fxzOvF(c,F,a,t){const T=Math.max(1,F.at-F.t0),q=Math.min(1,a/T);if(q>=1||a<0)return;const D=vf4Sc()*fxzS(F.R),dir=F.dir||1,hl=Math.hypot(60,130),ux=-dir*60/hl,uy=130/hl,lt=FXGM.lite(),E=Math.pow(q,1.5),x=F.x+60*dir*(1-E)*D,y=F.y+(-10-(1-E)*130)*D,ro=Math.atan2(-uy,-ux)+Math.PI/2,fl=.92+.08*Math.sin(a/23);
+  if(!lt)for(let j=3;j>=1;j--)if(q-j*.11>0){const e2=Math.pow(q-j*.11,1.5);vfaPut(c,j%2?"smoke":"smoke2","smk",F.x+60*dir*(1-e2)*D,F.y+(-10-(1-e2)*130)*D,(17+j*6)*D,(15+j*5)*D,.55-.12*j,j*1.7+a/700)}
+  c.save();c.translate(x,y);c.rotate(ro);vfaPut(c,"flame","fbl",0,-56*D*fl+22*D,60*D,112*D*fl,1);vfaPut(c,"flame","*ovm",0,-46*D*(1.9-fl)+20*D,44*D,92*D*(1.9-fl),.9);if(!lt)vfaPut(c,"mz2","*fbl",0,-35*D*fl+17*D,30*D,70*D*fl,1);c.restore();
+  vf4I(c,vf4Rock(),x,y,21*D,21*D,1,a/300);c.save();c.translate(x,y);c.rotate(ro);vfaPut(c,"sl2","*ovm",0,1*D,24*D,24*D,.95);c.restore()}
+{const _s=vf4Sp;vf4Sp=function(c,F,a,k,Q,t){if(F&&F.k=="ovmF"&&vf4Ok()){fxzOvF(c,F,a,t);return true}return _s.apply(this,arguments)}}
+/* ③ 🌌 유성 터짐: 녹은 땅 (splGround) · 섬광·불 혀·돌 파편 (splTop) · 그림이 그려지던 때만 (옛 ovmB 칸과 같은 조건) */
+{const _o=SPLQ.ovm;if(_o)SPLQ.ovm=function(e,t){let v=0;try{v=ovMiniN()<OVFX||fxAllV()}catch(er){}const r=_o.apply(this,arguments);if(v&&e&&e.R>0)FXZ.ov.push({x:e.x,y:e.y,R:e.R,t0:t,sd:Math.floor(vfaH(e.x*.37+e.y*.71+t*.013)*997)});return r}}
+function fxzOvG(c,t){const A=FXZ.ov;for(let i=A.length-1;i>=0;i--){const F=A[i],a=t-F.t0;if(a>=FXZ.L||a<-6e4){A.splice(i,1);continue}if(a<0)continue;c.save();c.translate(F.x,F.y);vf4Cr(c,F.R*.8,a,FXZ.L,"fbl",.9);c.restore()}}
+function fxzOvT(c,t){const A=FXZ.ov;if(!A.length)return;const lt=FXGM.lite();for(const F of A){const a=t-F.t0;if(a<0||a>=FXZ.L)continue;const R=F.R,D=vf4Sc()*fxzS(R),sd=F.sd;
+  if(a<120)vfaPut(c,"glow","*fbl",F.x,F.y-R*.25,R*1.7,R*1.2,1-a/120);
+  const fa=a<60?a/60:Math.max(0,1-(a-60)/900);if(fa>0){const n=lt?3:6;for(let i=0;i<n;i++){const an=i/n*6.283+sd,h=(52+34*vfaH(sd+i))*D*.5*(.35+.65*fa)*(1+.12*Math.sin(a/38+i*2));vfaPut(c,"flame",i%2?"fbl":"*ovm",F.x+Math.cos(an)*R*.5,F.y+Math.sin(an)*R*.5*AUY-h*.42,h*.95,h,fa*.95)}}
+  c.save();c.translate(F.x,F.y);c.scale(D,D);FXGM.rocks(c,0,0,a,301+sd%11,lt?3:6,150,240,1.8,"rgb(84,66,58)","255,120,50");c.restore()}}
+{const _g=splGround;splGround=function(c,t){const r=_g.apply(this,arguments);try{if(FXZ.ov.length&&S&&vf4Ok())fxzOvG(c,t)}catch(e){console.error(e)}return r}}
+{const _t=splTop;splTop=function(c,t){const r=_t.apply(this,arguments);try{if(FXZ.ov.length&&S&&vf4Ok())fxzOvT(c,t)}catch(e){console.error(e)}return r}}
+{const _c=spClr;spClr=function(){FXZ.ov.length=0;return _c.apply(this,arguments)}}
+
 /* ✨ 스킬 이펙트 투명도 (사용자 12-21 "이펙트 투명도 조절이라던지??" → "ㅇㅇㅇ" · 몹이 잘 보이게 + 느린 폰 가볍게): 설정 > 느린 폰 설정 줄 "✨ 스킬 이펙트 투명도" 0·25·50·75·100% (계정 키 S.fxOpV · 없음 = 100 = 오늘과 한 점도 같음)
    하는 일 = 아래 FXOPN 표의 그림 함수 (내 스킬·소환수가 낸 이펙트)만: 100 = 그대로 부름 · 25~75 = 그 그림 안 globalAlpha 모두 ×k · 0 = 1×1 빈 캔버스에 그림 (셈·치우기·난수는 그대로 돎 = 싸움·지문 같음 · 화면에 그리는 값은 없음)
    늘 그대로 보임 = 피해 숫자·치명 별·몹·내 몸·소환수 몸·몹 번쩍·몹 공격 예고·보스 무늬·방패·HP 막대·버프 표시·줍는 것·문 (표에 없음) · 이펙트 안의 글 (🌌 남은 초·×N·금 N 등 = 읽는 셈)은 늘 또렷이 (fillText·strokeText만 k 없이)
@@ -34750,6 +34948,39 @@ function bbHb(){if(typeof PX!="number"||typeof cv=="undefined"||!cv||!cv.isConne
 function bbTick(){if(document.hidden)return;try{const n=performance.now();if(n-BB.t>1000){BB.t=n;BB.L=[...document.querySelectorAll(Q)].map(e=>[e,e.getBoundingClientRect()])}
   const h=bbHb();for(const [e,r] of BB.L){const on=!!(h&&r.width&&r.height&&e.isConnected&&h[0]<r.right&&h[2]>r.left&&h[1]<r.bottom&&h[3]>r.top);if(e.classList.contains("bbfd")!==on)e.classList.toggle("bbfd",on)}}catch(e){}}
 window.addEventListener("resize",()=>{BB.t=0});setInterval(bbTick,200)})();
+
+/* ===== 🌀🃏 균열로 들어가면 이번 판 카드를 다 고르기 (사용자 12-21 "균열로 바로 기면 카드 선택 다 할수 있게 해주먄 좋겠음." · 기획 docs/기획/2026-12-21_환생뒤_균열_카드.md)
+   균열엔 보스 상자가 없음 (17zr_rift_run kxDrop 막힘) → 균열에 들어갈 때 (rftIn0 · 방치·도전 모두) 이번 판에 남은 카드 칸만큼 고르기 묶음을 S.bx.pd에 넣음
+   남은 칸 = kxCap() - 고른 장 (n) - 아직 안 고른 묶음 (kxOut = pd + 카드 든 안 연 상자) → 저장된 값으로 세니 다시 들어가도·새로고침해도 겹치지 않음 · 상한을 넘지 않음
+   묶음 하나 = 상자 카드와 같음 (kxRoll = 스킬 쪽 2 + 바탕 1 · 룰렛 그대로 · KXST 단) · 고르는 건 늘 플레이어 ([고르기 N] 딱지 → 한 장씩) · 첫 환생 전 = 없음 (상자와 같음)
+   룰렛을 아직 안 골랐으면 고른 뒤에 넣음 (1초마다 봄) · 탑 길·결전 상자는 그대로 · 이름 접두어 rkc (src·trial·다른 가지 0) */
+function rkcFill(){if(!S||!S.cls||!(S.rb>0)||!RFT.on)return 0;const B=kxB(),r=B.rl;if(r&&r.p<0)return -1;let m=kxCap()-B.n-kxOut(),k=0;
+  while(m-->0){const c=kxRoll();if(!c||!c.length)break;B.pd.push({f:TOPF,c,rr:0,rf:1});k++}
+  if(!k)return 0;kxChg();log("🌀 균열 출발 · 이번 판 강화 카드 "+k+"장 고르기 · 위 카드 딱지의 [고르기]를 눌러요","o");
+  setTimeout(()=>{try{if(RFT.on)rftSay("🃏 카드 "+k+"장 고르기","균열엔 보스 상자가 없어서 이번 판 카드를 지금 골라요",2600)}catch(e){}},1400);
+  try{kxHud()}catch(e){console.error(e)}try{save()}catch(e){}return k}
+function rkcGo(n){const me=S;const v=rkcFill();if(v<0&&n>0)setTimeout(()=>{if(S===me&&RFT.on)rkcGo(n-1)},1000)}
+{const _x=rftIn0;rftIn0=function(){const r=_x.apply(this,arguments);try{rkcGo(600)}catch(e){console.error(e)}return r}}
+/* 균열 규칙 칸에 한 줄 (숨은 규칙 X) */
+{const _x=rftCard;rftCard=function(){const r=_x.apply(this,arguments);try{const s=$("sbody").querySelector(".rft-w .rft-r small");if(s&&!s.querySelector(".rkc"))s.insertAdjacentHTML("beforeend",'<br><span class="rkc">· 🃏 균열엔 보스 상자가 없어요 → 들어갈 때 이번 판 남은 <b>강화 카드</b>를 다 골라요 (환생 뒤)</span>')}catch(e){console.error(e)}return r}}
+
+/* ===== 🚪 문이 닫힌 동안의 큰 일 나누기 (12-21 밤 · 사용자 "전상결전 들어가거나 할때 화면 열고 닫힐때 렉걸리는듯한 느낌") =====
+   까닭 = 문이 다 닫힌 순간 (17vzz dgdEnter → gdgGo · dgdExit → gdgFin) 한 프레임 안에서 장소 바꾸기 + 화면 전체 다시 그리기 (render · 장비 칸 다시 짓기 renderEq) 를 다 함 → 닫힌 문이 한참 멈춤 (느린 폰 1초쯤)
+   고침 = 문이 화면을 덮은 동안 (DGD.el · 닫힘·멈춤 단계) 부른 render 는 다음 프레임으로, 장비 칸 다시 짓기는 그다음 프레임으로 미룸 (그사이 다른 render 가 불려도 장비 칸은 안 지음) → 큰 멈춤 하나가 짧은 멈춤 셋으로
+   문이 열리기 앞 (dgdAt 다음 단계 · 건너뛰기 포함) · 문이 사라질 때 (dgdEnd) 남은 것을 꼭 다 함 = 열릴 땐 늘 새 화면 · 연출·때·싸움은 그대로 (문 밑이라 안 보이는 화면 글만 한두 프레임 늦게) */
+const DLG={df:0,rq:0,eb:0,eqp:0,rf:0};
+function dlgCov(){return typeof DGD!="undefined"&&!!DGD.el&&(DGD.ph=="shut"||DGD.ph=="close"||DGD.ph=="hold")||DLG.rf>0}
+function dlgFl(){const r=DLG.rq,q=DLG.eqp||DLG.eb;DLG.rq=0;DLG.eb=0;DLG.eqp=0;if(r)try{render()}catch(e){console.error(e)}if(q&&!r)try{renderEq()}catch(e){console.error(e)}}
+function dlgKick(){if(!DLG.rq)return;DLG.eb=1;requestAnimationFrame(()=>{if(DLG.rq){DLG.rq=0;try{render()}catch(e){console.error(e)}}if(!DLG.eb)return;requestAnimationFrame(()=>{if(!DLG.eb)return;DLG.eb=0;const q=DLG.eqp;DLG.eqp=0;if(q)try{renderEq()}catch(e){console.error(e)}})})}
+{const _r=render;render=function(){if(DLG.df&&dlgCov()){DLG.rq=1;return}return _r.apply(this,arguments)}}
+{const _r=renderEq;renderEq=function(){if(DLG.eb){DLG.eqp=1;return}return _r.apply(this,arguments)}}
+{const _g=gdgGo;gdgGo=function(){DLG.df++;try{return _g.apply(this,arguments)}finally{DLG.df--;if(!DLG.df)dlgKick()}}}
+{const _x=dgdExit;dgdExit=function(fin){return _x.call(this,function(){DLG.df++;try{return fin.apply(this,arguments)}finally{DLG.df--;if(!DLG.df)dlgKick()}})}}
+{const _a=dgdAt;dgdAt=function(ms,fn){return _a.call(this,ms,function(){dlgFl();return fn.apply(this,arguments)})}}
+{const _e=dgdEnd;dgdEnd=function(){dlgFl();return _e.apply(this,arguments)}}
+{const _m=mBm;mBm=function(D){if(typeof DGD!="undefined"&&DGD.el&&typeof RFW!="undefined"&&!RFW.bad&&window.Worker&&window.createImageBitmap&&D&&!D.bm&&!D._bmP&&!D._bmF&&imgOk(D.img))return rftBm(D);return _m.apply(this,arguments)}}/* 문이 화면에 있는 동안 몹 그림 풀기 (04 mBm) = 17zr 일꾼 (rftBm · 같은 크기·같은 결과) 으로 → 탑으로 돌아올 때 문이 열리며 멈칫하지 않음 (그림 하나 = 느린 폰 0.5초쯤) */
+{const _i=rftIn0;rftIn0=function(){DLG.df++;DLG.rf++;try{return _i.apply(this,arguments)}finally{DLG.df--;DLG.rf--;if(!DLG.df)dlgKick()}}}/* 🌀 균열 들어감 (17zr rftTear 안 · 찢어진 틈이 싸움을 덮은 때) = 같은 나누기 · 위 칸 글만 한두 프레임 늦게 */
+setInterval(()=>{try{if(typeof RIN=="undefined"||RIN.I||!S||!S.cls||RFT.on||RFT.tr||document.hidden||!rftOpen()||typeof DGD!="undefined"&&DGD.el)return;const p=$("pop"),h=$("sheet");if(p&&!p.hidden||h&&!h.hidden)rinBk()}catch(e){console.error(e)}},700)/* 🌀 균열 조각 그림 (17zr_rift_in rinBk · 같은 씨앗·같은 그림 · 느린 폰 0.4초쯤) = 균열에 갈 수 있고 창 (결과 창·고르는 창) 이 떠서 화면이 멈춰 있을 때 미리 · 전엔 찢어짐이 덮는 순간에 구웠음 */
 
 /* ===== 🛡️ 보스가 나오는 동안 (12-20 · 사용자 "미리 당기기면 안돼지" · "보스가 나올때 시작전에 무적판정이 있어야 될듯" · "이미 모은것도 1000층은 초기화가 맞지 않를까 결전이자나") =====
    나오는 동안 = rushIn (보스·문지기·균열 보스가 달려 나오는 길 하나)부터 내가 처음 칠 수 있는 때 (arrive)까지 = m._bsU · 👑 정상 결전은 m.born도 봄 (17zu가 이미 적음)
