@@ -240,6 +240,7 @@ button.ch{animation:wob 1.2s infinite}button.ch:nth-child(2){animation-delay:.2s
 .skb.lock{filter:grayscale(1) brightness(.45)}.skb.nomp{filter:grayscale(1) brightness(.65)}.skb.on{filter:drop-shadow(0 0 8px #ffd23a)}
 .bnav .fr{width:38px!important}.bnav .mbtn{font-size:10.5px!important}.trrow{display:flex;gap:4px}#clb{min-width:0;font-size:12px;padding:4px 8px}.hud .round.sm.hpot{width:34px;flex:none;align-self:flex-start;margin-top:1px;opacity:1;position:relative}
 #potslot em{z-index:2}
+#potslot .pzsb{display:none}#potslot.zsb .pzsb{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;font-size:15px;font-weight:400;z-index:3;pointer-events:none}#potslot.zsb .ic{filter:grayscale(1) brightness(.5)}/* 😵 기절 중 물약 못 씀 (15zzj) */
 #potslot::after{content:"";position:absolute;inset:0;background:#000b;transform-origin:bottom;transform:scaleY(var(--cd,0));pointer-events:none;border-radius:inherit}.hud .hpot em{right:-2px;bottom:-3px;font-size:10px}
 #rbfx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,#4a3208aa,#000f 72%);animation:rbIn .5s ease both;cursor:pointer}#rbfx.out{animation:rbOut .6s ease both}
 .rbpil{position:absolute;bottom:0;left:50%;width:140px;height:100%;transform:translateX(-50%);background:linear-gradient(to top,#ffd96a00,#ffe9a8cc 35%,#fffbe8 65%,#ffe9a800);filter:blur(10px);transform-origin:bottom;animation:rbPil 1.4s ease-in both,rbDim .8s ease 1.6s forwards}@keyframes rbDim{to{opacity:.28}}
@@ -5078,6 +5079,23 @@ body.ls6 .cstm-p{flex-direction:column;gap:0;padding:4px 2px 0}
 :is(#_b#_b#_b,body.bru) #sheet .stz-tb>button:not(:where(.pks *,#tip *)){border-color:#0000!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(0deg,#8fa0c44d 2px,#171b27 2px,#171b2766) border-box!important;color:#c3cbdc!important}
 :is(#_b#_b#_b,body.bru) #sheet .stz-tb>button.on:not(:where(.pks *,#tip *)){border-color:#0000!important;border-radius:0!important;box-shadow:none!important;background:var(--bru-g) 40% 50%/110% 110% no-repeat border-box!important;color:#fff6dc!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
 
+/* 🔆 전투 칸 아래 띠 밝게 (사용자 12-21 밤 "이부분 새카매서 잘 안보이고") = DPS · fps · 현재 세팅 · 등반/던전 막대 · 분당/시간당 · 경험치 줄
+   색·바탕·그림자·투명도만 (자리·크기·여백·테두리 폭·글자 크기 X) · 앞말 :is(#_b#_b#_b#_b,body) = 붓결(brush.css 4칸)·옛 스킨 !important를 이기는 무게 · 맨 끝에 붙음 */
+:is(#_b#_b#_b#_b,body) #rtw:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #rtw.mcl:not(:where(.pks *,#tip *)){background:linear-gradient(90deg,#232a3cf2,#1d2333ea 70%,#1d233399)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 1px 3px #000a!important}
+:is(#_b#_b#_b#_b,body) #rtw .rth b:not(:where(.pks *,#tip *)){color:#ffe2a0!important}
+:is(#_b#_b#_b#_b,body) #rtw .rtp:not(:where(.pks *,#tip *)){background:#3a4256!important;box-shadow:0 0 0 1px #aab8d888,inset 0 1px 2px #0008!important}
+:is(#_b#_b#_b#_b,body) #rtwf:not(:where(.pks *,#tip *)){opacity:1!important;background:linear-gradient(90deg,#c27a1e,#ffc94a 70%,#fff2c4)!important}
+:is(#_b#_b#_b#_b,body) #rtwp:not(:where(.pks *,#tip *)){color:#fff!important;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000!important}
+:is(#_b#_b#_b#_b,body) #rtw .rte:not(:where(.pks *,#tip *)){color:#d4dbe8!important}
+:is(#_b#_b#_b#_b,body) #rtw .rte b:not(:where(.pks *,#tip *)){color:#fff!important}
+:is(#_b#_b#_b#_b,body) #rtw .rts:not(:where(.pks *,#tip *)){filter:none!important}
+:is(#_b#_b#_b#_b,body) #dpsb:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #sstb:not(:where(.pks *,#tip *)),:is(#_b#_b#_b#_b,body) #fpsb:not(:where(.pks *,#tip *)){background:#262d40f0!important;box-shadow:0 0 0 1px #aab8d866,0 1px 3px #000a!important}
+:is(#_b#_b#_b#_b,body) #dpsb:not(:where(.pks *,#tip *)){color:#ffe2a0!important}
+:is(#_b#_b#_b#_b,body) #sstb:not(:where(.pks *,#tip *)){color:#e6ecf6!important}
+:is(#_b#_b#_b#_b,body) .expbar:not(:where(.pks *,#tip *)){background:#2c3346!important;box-shadow:inset 0 1px 0 #ffffff22!important}
+:is(#_b#_b#_b#_b,body) .expbar i:not(:where(.pks *,#tip *)){background:linear-gradient(90deg,#c27a1e,#ffc94a 80%,#fff2c4)!important}
+:is(#_b#_b#_b#_b,body) .expbar span:not(:where(.pks *,#tip *)){color:#fff!important;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000!important}
+
 </style>
 </head>
 <body>
@@ -6499,18 +6517,18 @@ function flEl(now,dl){{const e=mkMon("el");addField(e,now+dl);e._zAg=1}/* ❗ �
 const VN=["","붉은 ","그림자 ","서리 ",""];/* 4 = 공허(심연): 이름은 MSPZ 쪽("공허의 ○○") */
 /* ===== 보스 표: 지역(chOf%4)마다 한 줄. B안에서 새 보스가 오면 이 줄만 바꿈 =====
    n 이름 · e 별명 · c 색(이름 띠·포효·빛 테두리) · sp 몬스터 그림(MSP 키) · v 색 줄 · s 크기 · p 패턴(BPAT 키) · o 패턴 숫자 덮어쓰기(예: {slam:{n:2}} = 두 주먹) · mk 부하 만들기(없으면 mkMon("n"))
-   fx = 맞으면 생기는 것 (9z97 4절 · 임시 · bpPar가 맨 뒤에 섞음 · 회차 줄과 상관없이 같음): {slam:{zs,zk}, charge:{kb}} · zs = 15zzj ZSTT 줄 · 시간 = ZSTT.T × zk · kb = 밀리는 거리 */
-const BOSSD=[{n:"고블린 족장",e:"소굴의 주인",c:"#ff3030",sp:"chief",v:0,s:2,p:["slam","call"]},
-  {n:"썩은 고목왕",e:"숲의 오래된 분노",c:"#e0a040",sp:"rotk",v:0,s:2,p:["slam","call"],o:{slam:{n:2}},fx:{slam:{zs:"rt",zk:.5}}},
-  {n:"무덤 기사왕",e:"잠들지 않는 왕",c:"#7fd88a",sp:"tombk",v:0,s:2,p:["slam","call","charge"],st:[{p:["slam"]},{p:["slam","call"]},{p:["slam","call","charge"],o:{slam:{n:2}}},{p:["slam","call","charge"],o:{slam:{n:2}},aw:1}],mk:()=>mkMon("n","bshield"),cpo:"walk"},/* 🏰 고대 던전 (15k): 회차마다 패턴 +1, 4회차부터 각성 */
+   fx = 맞으면 생기는 것 (9z97 4절 · 12-21 밤 4-0 "시간 다시" 표 = 숫자는 여기 한 곳 · [임시] · bpPar가 맨 뒤에 섞음 · 회차 줄과 상관없이 같음): {slam:{zs,s}, charge:{kb}} · zs = 15zzj ZSTT 줄 (st 기절 · sl 느려짐 · 보스는 묶기 rt 안 씀) · s = 초 (bfxZk가 zk = s ÷ ZSTT.T로) · kb = 밀리는 거리 */
+const BOSSD=[{n:"고블린 족장",e:"소굴의 주인",c:"#ff3030",sp:"chief",v:0,s:2,p:["slam","call"],fx:{slam:{kb:120}}},
+  {n:"썩은 고목왕",e:"숲의 오래된 분노",c:"#e0a040",sp:"rotk",v:0,s:2,p:["slam","call"],o:{slam:{n:2}},fx:{slam:{zs:"st",s:2}}},
+  {n:"무덤 기사왕",e:"잠들지 않는 왕",c:"#7fd88a",sp:"tombk",v:0,s:2,p:["slam","call","charge"],st:[{p:["slam"]},{p:["slam","call"]},{p:["slam","call","charge"],o:{slam:{n:2}}},{p:["slam","call","charge"],o:{slam:{n:2}},aw:1}],fx:{slam:{zs:"st",s:2},charge:{kb:180}},mk:()=>mkMon("n","bshield"),cpo:"walk"},/* 🏰 고대 던전 (15k): 회차마다 패턴 +1, 4회차부터 각성 */
   /* 🗺️ 1000층 보스 (2026-11-08, 1단계 = 지금 패턴만): 만날수록 패턴 +1 (stG) → 그 구역 마지막 보스 층 = 각성 · ic/nk = 이 보스의 패턴 아이콘·이름 (15k bpIc/bpNk) · 숫자 [TEMP] */
-  {n:"잿불 비룡",e:"둥지의 주인",c:"#f5a34a",sp:"wyvern",v:0,s:2,p:["charge","slam","call"],st:stG(["charge","slam","call"],{slam:{n:3}},{slam:{n:4}}),mk:()=>mkMon("n","whelp"),cpo:"walk",ic:{charge:"🐉",slam:"☄️",call:"🐲"},nk:{charge:"낮게 날아 돌진",slam:"불덩이 비",call:"새끼 용 부르기"}},
-  {n:"빙갑 거북왕",e:"얼어붙은 산",c:"#9adbe8",sp:"tortoise",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{slam:{n:2}},{slam:{n:3}}),fx:{slam:{zs:"sl",zk:1}},mk:()=>mkMon("n","bat"),cpo:"walk",ic:{slam:"❄️",call:"🦇"},nk:{slam:"수정 가시",call:"박쥐 부르기"}},
-  {n:"독두꺼비 왕",e:"썩은 늪의 왕",c:"#cbdb6a",sp:"toadking",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{},{slam:{n:2}}),fx:{slam:{zs:"st",zk:1}},mk:()=>mkMon("n","shaman"),cpo:"walk",ic:{slam:"🐸",call:"🌿"},nk:{slam:"뛰어올라 내려찍기",call:"주술사 부르기"}},
-  {n:"모래 파라오",e:"잠든 왕조",c:"#8aa6ee",sp:"pharaoh",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{slam:{n:2}},{slam:{n:3}}),mk:()=>mkMon("n","mummy"),cpo:"walk",ic:{slam:"🏜️",call:"🧟"},nk:{slam:"모래 기둥",call:"미라 부르기"}},
-  {n:"폭풍 그리폰",e:"첨탑의 바람",c:"#f2e58a",sp:"griffin",v:0,s:1.8,p:["slam","charge"],st:stG(["slam","charge"],{slam:{n:4}},{slam:{n:5}}),fx:{charge:{kb:120}},cpo:"walk",ic:{slam:"⚡",charge:"🦅"},nk:{slam:"번개 낙하",charge:"급강하 돌진"}},
-  {n:"그림자 백작",e:"붉은 달의 주인",c:"#e0606a",sp:"count",v:0,s:2,p:["blink","charge","call"],st:stG(["blink","charge","call"],{},{}),mk:()=>mkMon("n","assassin"),cpo:"walk",ic:{blink:"🦇",charge:"🗡️",call:"🌑"},nk:{blink:"박쥐 습격",charge:"돌진",call:"암살자 부르기"}},/* 🦇 박쥐 습격 (9z97 5절): 첫 만남부터 · 돌진 → 부르기는 한 단계씩 뒤 */
-  {n:"공허의 군주",e:"끝없는 심연",c:"#d88af5",sp:"sovereign",v:0,s:2,p:["slam","charge","call"],st:stG(["slam","charge","call"],{slam:{n:2}},{slam:{n:3}}),fx:{slam:{zs:"st",zk:1},charge:{kb:120}},cpo:"walk",ic:{slam:"🌀",charge:"👁️",call:"🌌"},nk:{slam:"공허 내려찍기",charge:"공허 돌진",call:"공허 부르기"}}];
+  {n:"잿불 비룡",e:"둥지의 주인",c:"#f5a34a",sp:"wyvern",v:0,s:2,p:["charge","slam","call"],st:stG(["charge","slam","call"],{slam:{n:3}},{slam:{n:4}}),fx:{charge:{kb:180}},mk:()=>mkMon("n","whelp"),cpo:"walk",ic:{charge:"🐉",slam:"☄️",call:"🐲"},nk:{charge:"낮게 날아 돌진",slam:"불덩이 비",call:"새끼 용 부르기"}},
+  {n:"빙갑 거북왕",e:"얼어붙은 산",c:"#9adbe8",sp:"tortoise",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{slam:{n:2}},{slam:{n:3}}),fx:{slam:{zs:"sl",s:8}},mk:()=>mkMon("n","bat"),cpo:"walk",ic:{slam:"❄️",call:"🦇"},nk:{slam:"수정 가시",call:"박쥐 부르기"}},
+  {n:"독두꺼비 왕",e:"썩은 늪의 왕",c:"#cbdb6a",sp:"toadking",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{},{slam:{n:2}}),fx:{slam:{zs:"st",s:2.5}},mk:()=>mkMon("n","shaman"),cpo:"walk",ic:{slam:"🐸",call:"🌿"},nk:{slam:"뛰어올라 내려찍기",call:"주술사 부르기"}},
+  {n:"모래 파라오",e:"잠든 왕조",c:"#8aa6ee",sp:"pharaoh",v:0,s:2,p:["slam","call"],st:stG(["slam","call"],{slam:{n:2}},{slam:{n:3}}),fx:{slam:{zs:"st",s:2}},mk:()=>mkMon("n","mummy"),cpo:"walk",ic:{slam:"🏜️",call:"🧟"},nk:{slam:"모래 기둥",call:"미라 부르기"}},
+  {n:"폭풍 그리폰",e:"첨탑의 바람",c:"#f2e58a",sp:"griffin",v:0,s:1.8,p:["slam","charge"],st:stG(["slam","charge"],{slam:{n:4}},{slam:{n:5}}),fx:{charge:{kb:180}},cpo:"walk",ic:{slam:"⚡",charge:"🦅"},nk:{slam:"번개 낙하",charge:"급강하 돌진"}},
+  {n:"그림자 백작",e:"붉은 달의 주인",c:"#e0606a",sp:"count",v:0,s:2,p:["blink","charge","call"],st:stG(["blink","charge","call"],{},{}),fx:{charge:{zs:"sl",s:6}},mk:()=>mkMon("n","assassin"),cpo:"walk",ic:{blink:"🦇",charge:"🗡️",call:"🌑"},nk:{blink:"박쥐 습격",charge:"돌진",call:"암살자 부르기"}},/* 🦇 박쥐 습격 (9z97 5절): 첫 만남부터 · 돌진 → 부르기는 한 단계씩 뒤 */
+  {n:"공허의 군주",e:"끝없는 심연",c:"#d88af5",sp:"sovereign",v:0,s:2,p:["slam","charge","call"],st:stG(["slam","charge","call"],{slam:{n:2}},{slam:{n:3}}),fx:{slam:{zs:"st",s:2.5},charge:{kb:180}},cpo:"walk",ic:{slam:"🌀",charge:"👁️",call:"🌌"},nk:{slam:"공허 내려찍기",charge:"공허 돌진",call:"공허 부르기"}}];
 /* 회차 줄 만들기: 패턴 하나 → 둘 → 전부(o2 = 더 세게) → 전부 + 각성 (던전 기사왕과 같은 모양) */
 function stG(ps,o,o2){return [{p:ps.slice(0,1),o},{p:ps.slice(0,2),o},{p:ps,o:o2},{p:ps,o:o2,aw:1}]}
 /* 🌌 심연(구역 9) 보스 층: 앞 구역 주인들의 공허판을 차례로 (이름 "공허의 ○○", 보라, 그 보스의 패턴 그대로, 부하 = 심연 몬스터) · 1000층(그 뒤 100층마다) = 공허의 군주 */
@@ -6574,7 +6592,8 @@ const BPAT={slam:{f:4000,cd:7000,tel:1200,mul:SLAMM,r:95,n:1,rk:.3,kb:0,zs:null,
   blink:{f:5000,cd:9000,tel:900,mul:2,bk:60,len:110,w:50,rk:.13,kb:0,zs:null,zk:1}},BPN={slam:"내려찍기",charge:"돌진",blink:"뒤 베기"};/* 🦇 blink = 박쥐 습격 (9z97 5절 · 임시): 예고 tel 동안 보스가 흐려지고 박쥐 떼가 "나타날 자리" (대상을 사이에 두고 보스 반대편 bk)로 감 → 그 자리에 나타나 붉은 띠 (len × w) 안을 한 번 벰 (돌진과 같은 짝 · 피해 × mul) */
 let BP=null;
 function bpBs(k){return BPAT[k]}/* 패턴 기본 숫자 (정상 결전만 제 사본 = 17zu_summit_rage) */
-function bpPar(k){const B=bossPat(mon);return Object.assign({},bpBs(k),(B.o||{})[k],(B.fx||{})[k])}
+function bpPar(k){const B=bossPat(mon);return bfxZk(Object.assign({},bpBs(k),(B.o||{})[k],(B.fx||{})[k]))}
+function bfxZk(o){if(o&&o.s!=null&&o.zs&&typeof ZSTT!="undefined"&&ZSTT[o.zs])o.zk=o.s*1000/ZSTT[o.zs].T;return o}/* 보스 표 fx의 초 s → 배수 zk (도감 17m도 같은 함수) */
 function bpInit(n){try{meZsClr()}catch(e){}const B0=bossPat(mon);BP={p:(B0.p||[]).slice(),aw:!!B0.aw,nx:{},tel:null,ch:null,rt:0,enr:0,calls:0,go:0,last:n}}
 function bpEnd(){if(BP)try{meZsClr()}catch(e){}BP=null;for(const f of fld.slice())if(f.add&&!f.sap&&!(f.hp>0)&&!f._dieAt)fieldKill(f,0);/* #44: 보스 부하를 비우기 전에도 같음 (비울 적만) */if(fld.some(f=>f.add&&!f.sap)){const n=gnow();for(const f of fld)if(f.add&&!f.sap){f.fo=n;fadeF.push(f)}fld=fld.filter(f=>!f.add||f.sap)}}
 function bpBusy(){return !!(BP&&(BP.tel||BP.ch))}function bpBz(m){return m===mon?!!m&&m.kind=="b"&&bpBusy():!!(m&&m._bp&&(m._bp.tel||m._bp.ch))}/* 이 보스가 기술 중인가 (_bp = 결전의 곁 보스 · 17zu) */const bpGrd0=bpGround,bpTop0=bpTop,bpBang0=bpBang;function btN(){return window._s3bt||BT}/* 보스 시간 = BT · 결전은 부름마다 다름 (17zu) */
@@ -13117,7 +13136,7 @@ ztStepB=function(t){if(owNow()){ZTQ.ps=0;ZTQ.F.length=0}const F=ZTQ.F;for(let i=
   if(t>=ZTQ.fT||ZTQ.fT>t+6e4){ZTQ.fT=t+ZTFI;let b=0;for(const f of F)if(ztInF(f,PX,PY))b=Math.max(b,f.dm);if(b&&ok){ZTQ.fIn=t;ztHurt(Math.max(1,Math.floor(b*rfeZ("f"))),"#ffa040");ztN("fireT")}}
   for(const m of [mon,...fld]){if(!m||m._rvS==null)continue;if(m._rvU==null){if(t>=m._rvS+ZTRD){if(m!==mon&&!fld.includes(m)){m._rvS=null;continue}ztRise(m,t)}}else if(t>=m._rvU+ZTRR||m._rvU>t+6e4){m._rvS=null;m._rvU=null}}};
 ztGroundB=function(c,t){const F=ZTQ.F;if(!F.length)return;const I=ztFS();c.save();for(const f of F){const e=f.end-t,a=Math.min(1,(t-f.t0)/150)*Math.min(1,e/300)*(.82+.18*Math.sin(t/80+f.x));if(a<=0)continue;c.globalAlpha=a;c.drawImage(I,f.x-f.r*1.1,f.y-f.r*AUY*1.1,f.r*2.2,f.r*2.2*AUY)}c.restore()};
-ztTopB=function(c,t){if(dead||!S)return;let s="";if(ZTQ.ps>0&&t<ZTQ.psU)s+="☠️"+ZTQ.ps;if(t-ZTQ.fIn<700)s+=(s?" ":"")+"🔥";let me=0;for(const k of ["st","rt","sl"])if(PZS[k]>t){me=1;s+=(s?" ":"")+ZSIC[k]+ZSTT[k].n+" "+((PZS[k]-t)/1000).toFixed(1)+"초"}/* 9z7 아: 내 상태 이상 = 아이콘 + 이름 + 남은 초 */if(s)nsLbl(c,PX-58*SZ,PY-72*SZ,s,me?"#ffe070":ZTQ.ps>0?"#a8ff8a":"#ffb060",12)};
+ztTopB=function(c,t){if(dead||!S)return;let s="";if(ZTQ.ps>0&&t<ZTQ.psU)s+="☠️"+ZTQ.ps;if(t-ZTQ.fIn<700)s+=(s?" ":"")+"🔥";let me=0;for(const k of ["st","rt","sl"])if(PZS[k]>t){me=1;s+=(s?" ":"")+ZSIC[k]+ZSTT[k].n+(k=="sl"?" −"+Math.round(ZSTT.sl.km*100)+"%":"")+" "+((PZS[k]-t)/1000).toFixed(1)+"초"}/* 9z7 아: 내 상태 이상 = 아이콘 + 이름 + 남은 초 */if(s)nsLbl(c,PX-58*SZ,PY-72*SZ,s,me?"#ffe070":ZTQ.ps>0?"#a8ff8a":"#ffb060",12)};
 /* ===================== C 묶음: 심연 섞임 · 구역 주인 · 정찰병 · 원소 약점 (정찰병·약점·섞임 규칙은 위 ztApply/ztMix/ztDm) ===================== */
 /* 🎲 심연 다음 층 미리 보기 (층 목록 창): 프리셋을 미리 갈아 끼울 수 있게 */
 ztNext=function(f){const n=f+1;if(n%10==0)return "다음 "+n+"층: 👑 보스 층";const L=ztOf(n);return "다음 "+n+"층: "+(L.length?L.map(([id,v])=>ZTR[id].ic+" "+ZTR[id].nm+" "+ztNum(id,v,zOf(n)==9)).join(" + "):"특징 없음")};
@@ -19194,7 +19213,7 @@ const ZSTT={
   fz:{n:"얼림",T:2000,bT:500,ov:"max"},
   rt:{n:"묶기",T:2000,bT:500,ov:"max"},
   st:{n:"기절",T:500,bT:500,ov:"max"},
-  sl:{n:"느려짐",T:3000,bM:1,ov:"max",k:.1},
+  sl:{n:"느려짐",T:3000,bM:1,ov:"max",k:.1,km:.3},/* km = 나에게 걸린 느려짐 (보스 패턴 · 12-21 밤 사용자 "1" = 걷기·공격 모두 −30% · [임시]) · k = 내 스킬이 몹에게 거는 값 (그대로) */
   kb:{n:"밀기",T:220,bR:1,ov:"new",D:120},
   ps:{n:"독",T:4000,bM:1,ov:"add",cap:10,lk:1},
   bu:{n:"불",T:0,bM:1,ov:"add",cap:5,lk:1},
@@ -19224,7 +19243,7 @@ window._zsV=()=>({T:ZSTT,fz:zsDur("fz",{kind:"n"}),fzB:zsDur("fz",{kind:"b"}),fz
    화면: 걸린 순간 머리 위 "기절!"·"묶임!"·"느려짐!" (밀기 = 움직임만) · 내 상태 줄 (15s ztTopB = 구역 독·불 줄)에 아이콘 + 이름 + 남은 초 · 예고 원에 아이콘 (07 bpGround)
    사라짐: 시간 · 쓰러짐 (zsMe가 안 검) · 부활 (09) · 보스전 시작·끝 (07 bpInit·bpEnd) */
 const ZSMO={st:"기절!",rt:"묶임!",sl:"느려짐!",kb:""},ZSIC={st:"😵",rt:"⛓️",sl:"🐌",kb:"↔️"};/* kb = 예고 원 아이콘만 (07 bpGround · 체험판 단추와 같은 표 · 상태 줄은 st·rt·sl만 돎) */
-const PZS={st:0,rt:0,sl:0,kb:0};
+const PZS={st:0,rt:0,sl:0,kb:0},ZSLW={no:0,pt:-1e9};
 function meHold(t){t=t==null?gnow():t;return PZS.st>t||PZS.kb>t}/* 내 손 멈춤 = 기절·밀리는 중 */
 function meZsClr(){PZS.st=PZS.rt=PZS.sl=PZS.kb=0;RTG.w=0;RTG.hm=null;const n=gnow();if(MHT.e>n)MHT.e=Math.max(MHT.s,n)}/* 손 시계도 지금에서 멈춤이 끝남 */
 function meWalkHold(t,add){if(!(add>0)||!(arrive>t)||!hm)return;if(hm.t0<t){const p=posAt(hm,t),e=hm.t0+hm.dur;hm.x0=p[0];hm.y0=p[1];hm.t0=t;hm.dur=Math.max(0,e-t)}hm.t0+=add;arrive+=add}/* 걷던 길 = 그 자리에서 add만큼 섰다가 남은 길을 감 */
@@ -19239,7 +19258,12 @@ function zsSm(u,nm,k,h){if(zsMeNo(nm)||!smBody(u))return 0;const R=ZSTT[nm],t=h&
   if(nm!="st")return 0;/* 소환수의 묶기·느려짐 = 칸만 (손님 0 · 값을 넣는 날 15i smMelee 걷기에) */
   const e=t+R.T*k;if(!(e>(u._zsU||0)))return u._zsU;u._zsU=e;smTx(u.x,u.y-80*SZ*smSz(u),ZSMO.st,"#ffe070",u.sq,1);return e}/* 15i smStep: u._zsU 동안 이 소환수의 손이 멈춤 */
 function zsDc(nm,k,h){if(zsMeNo(nm)||nm!="kb"||!dcAlive())return 0;const L=ZSTT.kb.D*(k==null?1:k);if(!(L>0))return 0;const [x1,y1]=zsKbPt(h&&h.x!=null?h.x:MX,h&&h.y!=null?h.y:MY,dc.x,dc.y,L);dc.x=x1;dc.y=y1;return 1}
-{const o=hSpd;hSpd=function(){const v=o.apply(this,arguments);return PZS.sl>gnow()?v*(1-ZSTT.sl.k):v}}/* 🐌 느려짐 = 걷는 빠르기만 (몹과 같은 뜻 = ×(1−k) · 공격 간격은 안 건드림) */
+{const o=hSpd;hSpd=function(){const v=o.apply(this,arguments);return PZS.sl>gnow()?v*(1-ZSTT.sl.km):v}}/* 🐌 나에게 걸린 느려짐 (12-21 밤 4-0) = 걷기 ×(1−km) */
+{const o=hSlw;hSlw=function(){const r=o.apply(this,arguments);return PZS.sl>gnow()&&!ZSLW.no?r/(1-ZSTT.sl.km):r}}/* 공격 간격 ÷(1−km) = 공격 빠르기 ×(1−km) · 09 tick (자동 스킬 쓰기도 tick에서) · 16 고리 · 12 slIv · 동작 길이가 다 이 함수 */
+{const o=aiwT;aiwT=function(){ZSLW.no=1;try{return o.apply(this,arguments)}finally{ZSLW.no=0}}}/* 능력치 창 "무기 ×" 글 = 느려짐을 무기 배수로 안 보임 (공격 간격 aivT는 지금 값 그대로) */
+/* 🧪 기절 중 물약 못 씀 (12-21 밤 사용자 "기절 걸려있을땐 또 물약 못쓰게"): 자동·누름 모두 · 누르면 "😵 기절 중 물약 못 마심" · 물약 칸 = 흐리게 + 😵 · 끝나면 자동 물약이 다음 확인 (17zp 0.05초)에서 바로 */
+{const o=usePot;usePot=function(){if(S&&PZS.st>gnow()&&!dead&&S.hp>0){const t=gnow();if(!(t-ZSLW.pt<1000&&t>=ZSLW.pt)){ZSLW.pt=t;addText(PX,PY-120*SZ,"😵 기절 중 물약 못 마심","#ffe070",0)}return false}return o.apply(this,arguments)}}
+{const o=potCdUI;potCdUI=function(){const r=o.apply(this,arguments);try{const e=$("potslot"),b=!!(S&&!dead&&PZS.st>gnow());if(e&&!!e._zsb!==b){e._zsb=b;e.classList.toggle("zsb",b)}if(e&&b&&!e.querySelector(".pzsb")){{const i=document.createElement("b");i.className="pzsb";i.textContent="😵";e.append(i)}}}catch(er){}return r}}
 /* ===== ⛓️ 묶기 = 몸 문 하나 (9z7 · 팀 12-04 "묶인 동안 몸이 전혀 안 움직임") — 내 몸 자리는 15 stepWorld의 posAt(hm) 한 곳에서만 나옴 → 이 감싸기 (맨 바깥)가 그 앞의 문
    묶인 동안 hm이 몸을 옮기려 하면 (걷기·🥷 돌파·🐂 돌진·🐆 도약·밀림 모두 같은 hm) 그 자리에 서는 hm으로 바꿈 = 옛 "이동 도중 다른 이동으로 바뀜"과 같은 길 (그 이동의 도착 타격·착지는 안 일어남 · 스킬마다 예외 0)
    공격: 서서 치던 그 적이면 그대로 침 (닿는 거리) · 다른 적 (처치 → 다음 적 · 걷던 중)이면 묶기가 끝날 때까지 서 있음 (걷는 중과 같은 대접 = 🛞 제자리 돎) → 끝나면 다가감 (approach)
@@ -25573,7 +25597,7 @@ function rlDraw(c,t,w){const L=[mon,...fld];let tl=0;for(const m of L)if(m&&m.rl
 {const o=raDraw;raDraw=function(c,t){const all=RA.L;let w=null;if(all.some(a=>a.rc)){w=all.filter(a=>a.rc);RA.L=all.filter(a=>!a.rc)}try{o(c,t)}finally{RA.L=all}try{rlDraw(c,t,w)}catch(e){console.error(e)}}}
 /* ===== 👑 보스 "맞으면 생기는 것" 처음 만남 (9z97 4-3 · 5-2): 보스마다 한 번 (S.mSeen "bfx"+보스 번호) · 지금 쓰는 패턴 중 걸리는 것이 있을 때만 · 초는 표에서 읽음 ===== */
 function bfxTx(B,p,P,nm){const k=bpNk(B,p);if(p=="blink")return ["🦇 "+nm+": 박쥐로 흩어졌다 뒤에서 베어요 (붉은 띠 = 베는 곳)","🦇 박쥐 습격: 흩어졌다 뒤에서 벰 (붉은 띠)"];const L=[];
-  if(P.zs&&ZSTT[P.zs]){const s=Math.round(ZSTT[P.zs].T*(P.zk==null?1:P.zk)/100)/10,v={st:s+"초 기절해요",rt:s+"초 묶여요",sl:s+"초 느려져요"}[P.zs];if(v)L.push([ZSIC[P.zs],v])}
+  if(P.zs&&ZSTT[P.zs]){const s=Math.round(ZSTT[P.zs].T*(P.zk==null?1:P.zk)/100)/10,v={st:s+"초 기절해요",rt:s+"초 묶여요",sl:s+"초 느려져요 (걷기·공격 −"+Math.round(ZSTT.sl.km*100)+"%)"}[P.zs];if(v)L.push([ZSIC[P.zs],v])}
   if(P.kb>0)L.push([ZSIC.kb,"밀려나요"]);if(!L.length)return null;const ic=L.map(q=>q[0]).join(""),v=L.map(q=>q[1]).join(" · ");return [ic+" "+nm+"의 "+k+"에 맞으면 "+v,ic+" "+k+"에 맞으면 "+v]}
 function bfxSeen(){if(!BP||!mon||mon.kind!="b"||!S)return;const B=bossPat(mon),k="bfx"+mon.bi;S.mSeen=S.mSeen||{};if(S.mSeen[k])return;const nm=bossD(mon).n,out=[];for(const p of BP.p){const q=bfxTx(B,p,bpPar(p),nm);if(q)out.push(q)}if(!out.length)return;S.mSeen[k]=1;for(const C of out)log(C.find(lgFit)||C[C.length-1],"b")}
 {const o=bpInit;bpInit=function(n){o(n);try{bfxSeen()}catch(e){console.error(e)}}}
@@ -28891,7 +28915,7 @@ function cdxPgS(){let h=cdxSec("🌀 상태 이상","보통 적 / 문지기·보
     h+='<tr><td><b>'+cdxE(R.n)+'</b>'+(CDXSN[k]?'<br><small>'+CDXSN[k]+'</small>':'')+'</td><td>'+nv+'</td><td class="bs">'+bv+'</td><td>'+(CDXOV[R.ov]||"")+(R.ov=="add"&&R.cap?" ("+R.cap+"까지)":"")+'</td></tr>'}
   h+='</table><div class="cdx-mv">"버팀!" = 문지기·보스가 그 효과를 받지 않았다는 표시예요</div>';
   const T=cdxTier();h+=cdxSec("👑 적의 급","보통 · 정예 · 문지기 · 보스");h+=T||'<div class="cdx-mv">적의 급마다 다른 점 = 다음 판에 들어와요</div>';
-  h+=cdxSec("👹 보스","이름 · 쓰는 공격 · 예고");for(const B of BOSSD){const P=(B.st&&B.st.length?B.st[B.st.length-1].p:B.p)||[];h+='<div class="cdx-bo"><b style="color:'+(B.c||"#fff")+'">'+cdxE(B.n)+'</b> <small>'+cdxE(B.e||"")+'</small><div>'+P.map(p=>{const o=Object.assign({},BPAT[p],(B.o||{})[p],(B.fx||{})[p]),tel=o.tel;const fx=(o.kb>0?" · 맞으면 "+ZSIC.kb+" 밀림 "+o.kb:"")+(o.zs&&ZSTT[o.zs]?" · 맞으면 "+(ZSIC[o.zs]||"")+" "+ZSTT[o.zs].n+" "+Math.round(ZSTT[o.zs].T*(o.zk==null?1:o.zk)/100)/10+"초":"");return '<span>'+cdxE(bpIc(B,p)+" "+bpNk(B,p))+(tel?' · 예고 '+tel/1000+'초':'')+cdxE(fx)+'</span>'}).join("")+'</div></div>'}
+  h+=cdxSec("👹 보스","이름 · 쓰는 공격 · 예고");for(const B of BOSSD){const P=(B.st&&B.st.length?B.st[B.st.length-1].p:B.p)||[];h+='<div class="cdx-bo"><b style="color:'+(B.c||"#fff")+'">'+cdxE(B.n)+'</b> <small>'+cdxE(B.e||"")+'</small><div>'+P.map(p=>{const o=bfxZk(Object.assign({},BPAT[p],(B.o||{})[p],(B.fx||{})[p])),tel=o.tel;const fx=(o.kb>0?" · 맞으면 "+ZSIC.kb+" 밀림 "+o.kb:"")+(o.zs&&ZSTT[o.zs]?" · 맞으면 "+(ZSIC[o.zs]||"")+" "+ZSTT[o.zs].n+" "+Math.round(ZSTT[o.zs].T*(o.zk==null?1:o.zk)/100)/10+"초"+(o.zs=="sl"?" (걷기·공격 −"+Math.round(ZSTT.sl.km*100)+"%)":""):"");return '<span>'+cdxE(bpIc(B,p)+" "+bpNk(B,p))+(tel?' · 예고 '+tel/1000+'초':'')+cdxE(fx)+'</span>'}).join("")+'</div></div>'}
   return h}
 /* 👑 급 표 = 11b MTIER 그대로 (일 "라" · zb 상태 이상 짧음 · mv 밀림·끌림 · rt ⚔️ 다시 겨눔이 옮겨 감 · kf 처치 효과 · dm 받는 피해 배수 = 모두 1이면 안 보임) · 표가 없으면 null = "다음 판" */
 const CDXTI={n:"",el:"✨",e:"⚠️",b:"👑",a:""};
@@ -33870,6 +33894,22 @@ function s3Rg(c,t){const s=S3Z.sc,m=mon;if(!s||!m||m._s3!=9)return;const v=s3Vw(
   if(in_<1){const q=in_*in_;[2,4,3,6].forEach((i,j)=>{const d=j%2?1:-1,w=(j<2?150:85)*(1-q);s3Sil(c,i,x+d*w,y-(j<2?6:34),1.3-.35*q,.85*Math.min(1,in_*4),d>0)})}
   if(r>0){const k=Math.min(1,r/200)*(1-s3Q(1800,2000,800,900));s3Sil(c,2,x-74,y-2,1.35,.8*k);s3Sil(c,4,x+74,y-2,1.35,.8*k,1)}
   m._fr=PX>=x;m._rr=r>0?t-r:null;const jx=r>0&&r<900?Math.sin(s.e/16)*2.5:0,Z0=m.zt;c.translate(x,Y);c.scale(g,g);c.translate(-x,-Y);s3Sil(c,9,x,Y+6,z*(1.1+.04*Math.sin(s.e/55)),.55*in_,!m._fr);s3Zm(c,x,Y,()=>{S3Z.dr=1;m.zt=null;/* 🌑 반투명 없이 */try{drawMon(m,x+jx,Y,t,"idle",0,1,0)}finally{m.zt=Z0;S3Z.dr=0}});c.restore()}
+
+/* ===== 👑 정상 결전 그림 미리 풀기 (12-21 밤 · 사용자 "보스들 3명나올때 렉걸림") =====
+   까닭 = 부름마다 새 보스 셋의 큰 시트를 처음 그릴 때 화면 스레드에서 풀었음 (04 mBm 한 장 약 0.2초 · 15 mExt 몸 크기 재기 약 0.1초 · 셋 = 데스크톱 0.4~0.9초 멈춤 · 폰은 몇 배)
+   ① 그림 풀기 (mBm) = 지금 부름 · 다음 부름 · 군주 그림을 결전 동안 따로 도는 일꾼에서 미리 (17zr rftBm 그대로 · 같은 크기·결과)
+   ② 몸 크기 (mExt) = 같은 함수·같은 그림 그대로, 다만 시간이 멈춘 장면 동안 (들어감 · 삼킴 · 분노) 한 장씩 미리 재고 그림 주소마다 기억 (그림을 놓아줬다 다시 불러도 다시 안 잼)
+      (일꾼이나 풀린 그림으로 재면 줄이는 길이 달라 몇 px가 달라짐 = 싸움이 달라져서 안 씀 · tests/sftlag1221/exeq.py)
+   보스·장면·숫자·싸움은 하나도 안 바꿈 · 그때가 앞당겨질 뿐 · 일꾼이 안 되는 곳 (file:// 등 · 17zr RFW.bad) = ① 옛 길 그대로 (처음 그릴 때) */
+const SPWX={};/* 그림 주소 + "|" + 줄 → mExt 값 */
+{const _m=mExt;mExt=function(D,r){const I=D&&D.img,k=I&&I._lu?I._lu+"|"+r:null;if(k&&SPWX[k]&&!(D._ex&&D._ex[r]))(D._ex=D._ex||{})[r]=SPWX[k];const v=_m.apply(this,arguments);if(k&&D._ex&&D._ex[r]===v)SPWX[k]=v;return v}}
+function spwSp(a){const g=Math.min(3,Math.max(0,GDG.on?GDG.gi|0:0)),L=a?[0,1,2,3,4,5,6,7,8,9]:[...S3G[g],...(S3G[g+1]||[]),9],K=new Set();for(const i of L){const B=bossOf(SFTF[i]);if(B&&B.sp&&MSP[B.sp])K.add(B.sp)}return K}
+function spwExOk(D){const u=D.img._lu;return !D.n[0]||!!u&&!!SPWX[u+"|0"]&&(!D.n[4]||!!SPWX[u+"|4"])}
+function spwKick(){if(!S||!(sftIn()||SFT.w)||typeof RFW=="undefined"||RFW.bad)return;for(const k of spwSp()){const D=MSP[k];artReq(D.img);if(imgOk(D.img))try{rftBm(D)}catch(e){console.error(e)}}}
+/* 멈춘 장면 동안 = 결전 보스 열 장의 몸 크기를 한 프레임에 한 장씩 (다 쟀으면 아무것도 안 함) */
+function spwExStep(){const s=S3Z.sc;if(!s||s.k=="end"||!sftIn())return;for(const k of spwSp(1)){const D=MSP[k];if(spwExOk(D))continue;artReq(D.img);if(!imgOk(D.img))continue;mExt(D,0);if(D.n[4])mExt(D,4);return}}
+{const _f=frame;frame=function(){try{spwExStep()}catch(e){console.error(e)}return _f.apply(this,arguments)}}
+setInterval(spwKick,300);
 
 /* ===== 🌙 AI 오프라인 모드 ① (2026-12-20 · 사용자 "ai오프라인 모드로 해줘" · 설계 = docs/팀/게시판/플레이의견_2026-12-20/87_천층길이_의견.md 4·5·9절) =====
    꺼 둔 동안 = 돌아왔을 때 셈해서 줌 (탑 24시간까지 · 균열은 옛 그대로 12시간 = 17zr_rift_off) · 나가기 전에 할 일을 고름 (S.awy · 캐릭터) · 결과는 한 장 (S.awr · [받기]를 누를 때까지 남음)
