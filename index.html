@@ -193,7 +193,7 @@ main{max-width:760px;margin:0 auto;padding:6px 6px calc(84px + env(safe-area-ins
 /* 🗺️ 구역 진행 (2026-11-12 구역 100층 개편, 08 zHud): 작은 글 "어둠의 숲 37/100" = 이름만 줄여지고 숫자는 늘 남음 + 얇은 구역 막대(4칸 눈금 = 단계, 끝 👑) */
 #clock{display:flex;justify-content:flex-end;gap:3px;white-space:nowrap;max-width:150px;margin-left:auto}#clock .zn{overflow:hidden;text-overflow:ellipsis;min-width:0}#clock .zc{flex:none;color:#e8d9a8;font-weight:700}
 .zbar{display:flex;align-items:center;gap:2px;height:9px;margin-top:1px}.zbar b{position:relative;flex:1;height:3px;background:#000b;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #fff3}.zbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c88a2a,#ffd23a)}.zbar b::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#000d calc(25% - 1px) 25%)}.zbar::after{content:"👑";font-size:9px;line-height:9px}
-.expbar{position:absolute;left:0;right:0;bottom:0;height:11px;z-index:3;background:#000c;border-top:1px solid #6a5420}.expbar i{position:absolute;inset:0;background:linear-gradient(#ffe680,#e0a020 60%,#a87010);clip-path:inset(0 100% 0 0);transition:clip-path .3s,padding-right .3s}.expbar span{position:relative;display:block;text-align:center;font-size:9px;line-height:11px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}#skill.nomp{filter:grayscale(1) brightness(.6)}
+.expbar{position:absolute;left:0;right:0;bottom:0;height:11px;z-index:3;background:#000c;border-top:1px solid #6a5420;contain:size layout style/* 글이 바뀌어도 자리 잡기가 이 칸 안에서 끝남 */}.expbar i{position:absolute;inset:0;background:linear-gradient(#ffe680,#e0a020 60%,#a87010);clip-path:inset(0 100% 0 0);transition:clip-path .3s,padding-right .3s}.expbar span{position:relative;display:block;text-align:center;font-variant-numeric:tabular-nums;font-size:9px;line-height:11px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}#skill.nomp{filter:grayscale(1) brightness(.6)}
 .act{position:absolute;right:8px;bottom:18px;z-index:2;display:grid;grid-template-columns:auto;gap:5px;align-items:end;justify-items:center}.act .round{width:54px}.act .round.sm{width:42px}
 #boss{display:none!important}.spd{background:#000b;border:1px solid var(--ln);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--tx);min-width:58px}.spd.on{color:#1a1000;background:linear-gradient(#ffd77a,#e0a030);border-color:#ffe2a0}#skill{opacity:1;font-size:22px;color:#cfeaff}#skill span{position:relative;z-index:1}#skill::after{content:"";position:absolute;inset:10%;border-radius:50%;background:conic-gradient(#000b var(--cd,0deg),transparent 0);pointer-events:none}
 #pop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px}#pop[hidden]{display:none}
@@ -27750,6 +27750,9 @@ window._fxiV=()=>({L:FXI.L.length,n:Object.assign({},FXI.n)});
    공용 조각은 FXGM (15zzm_fx_g)을 부르기만 (사본 X) · 색 = FXGM.EC · RMP (원소 없음 = 몸마다 바탕 색: 칼·화살 "st" 쇠빛 · 구체 "vi" 마나 보라)
    단위 = 게임 거리 (전장 960×440) · 땅 = 세로 ×AUY (.55) · 맞는 범위와 같은 식 → 그림이 닿는 끝 = 실제로 맞는 끝
    한 그림 = 두 층: ...Ground (몹 밑) + ...Top (몹 위) · a = 그 그림이 시작한 뒤 ms (음수면 안 그림) · 끝 = FX23.D[이름] ms 뒤 치움 */
+/* 🍢 꿰뚫는 한 방 · 🖇 옮겨 가는 한 방의 끝 모양 (활 · 석궁 · 지팡이 · 마도서 · 성물 · 향로): 날아간 것이 맞은 적을 뚫고 계속 날다 사라짐 (🍢) · 다음 적에 닿고 사라짐 (🖇) = 끝에 찍던 칼금 X (사용자 12-25 "이 이펙트는 뭐야?? 곡괭이 처럼 보이늦데" → "1" · 🖇와 마법 무기도 "1") · 칼 · 방패 · 메이스 · 🦚 🎾 = 예전 그대로
+   on 0 = 예전 그림 · f 날아가는 거리 (× pL · pL = 실제로 꿰는 끝을 약 110ms에 지남) · t 거리 식의 끝 ms · a~b 옅어지는 때 ms · bw · cb 보통 몸 길이 (화살 · 볼트 27 밑으로 안 작게 · 볼트 그림은 길이의 .7 · 빛 구슬 반지름 = bw의 .22) · mg 꼴 이름은 칼 ("blade")이지만 마법 무기인 몸 (무기 열쇠 · 사슬 향로) */
+const PRCE={on:1,f:1.7,t:300,a:120,b:280,bw:30,cb:38,mg:{cn:1}};
 const FX23=(function(){let c=null;const AUY=.55,TAU=6.2832,PI=Math.PI,
   D={fall:1900,sweep:950,wave:760,quake:1600,spin:420},/* 그림 길이 ms (부르는 쪽이 t0 + 이것 지나면 치움) */
   NEU={blade:"st",arrow:"st",orb:"vi",gnd:"gd"}/* 원소 없음 = 쇠빛 흰·회색 (배운점 그림 173: 금·주황은 🔥와 헷갈림 · 검토 12-13: 푸른 끼는 ❄️와 헷갈림 → XC.st) · 구체 = 마나 보라 (15zzm_fx_b orbDraw) */;
@@ -27917,12 +27920,12 @@ const FX23=(function(){let c=null;const AUY=.55,TAU=6.2832,PI=Math.PI,
     else if(kd=="arrow"){const b1=hwS*.85,T0=Math.max(2,hwS*.32*th),o=[pt(-1,b1),pt(0,0),pt(1,b1)],i=[pt(.82,b1+T0*.4),pt(0,T0),pt(-.82,b1+T0*.4)];
       add(()=>{path(o.concat(i));c.globalAlpha=Math.min(1,.6*al);c.fillStyle="rgb("+P.o+")";c.fill();c.lineJoin="miter";path(o,false);c.strokeStyle="rgb("+P.cr+")";c.lineWidth=Math.max(1,2*th);c.globalAlpha=Math.min(1,al);c.stroke();
         c.lineCap="round";for(const v of lt?[0]:[-.55,0,.55]){const a0=pt(v,b1*Math.abs(v)+4),a1=pt(v,b1*Math.abs(v)+(lt?40:58)*(v?.7:1)),gr=c.createLinearGradient(a0[0],a0[1],a1[0],a1[1]);gr.addColorStop(0,"rgba("+P.m+","+A(.8*al)+")");gr.addColorStop(1,"rgba("+P.m+",0)");c.strokeStyle=gr;c.lineWidth=v?1.4:2.4;c.beginPath();c.moveTo(a0[0],a0[1]);c.lineTo(a1[0],a1[1]);c.stroke()}});
-      if(th>.6){const s=1.15;G().arrowBody(c,C[0]-u[0]*(5*s+2),C[1]-u[1]*(5*s+2),u[0],u[1],null,s,Math.min(1,al))}}
-    else if(vf3K()){if(th>.6)for(const v of lt?[0]:[-.5,0,.5])bigOrb(...pt(v,hwS*.85*(v*v+.42)),3.3,P,T+v*90,al)}
+      if(th>.6&&!VF3.nb){const s=1.15;G().arrowBody(c,C[0]-u[0]*(5*s+2),C[1]-u[1]*(5*s+2),u[0],u[1],null,s,Math.min(1,al))}}
+    else if(vf3K()){if(th>.6&&!VF3.nb)for(const v of lt?[0]:[-.5,0,.5])bigOrb(...pt(v,hwS*.85*(v*v+.42)),3.3,P,T+v*90,al)}
     else{const b=hwS*.85,o=[];for(let k=0;k<=nn;k++){const v=k/nn*2-1,wv=Math.sin(v*6+T/40+sd)*1.4*(1-v*v);o.push(pt(v,b*v*v+wv))}/* 둥근 마나 물결 = 앞이 볼록한 렌즈 (앞 끝 = C) */
       add(()=>{const m=[C[0]-u[0]*b*.55,C[1]-u[1]*b*.55],gr=c.createRadialGradient(m[0],m[1],1,m[0],m[1],hwS*1.05);gr.addColorStop(0,"rgba("+P.cr+","+A(.55*al)+")");gr.addColorStop(.5,"rgba("+P.m+","+A(.35*al)+")");gr.addColorStop(1,"rgba("+P.o+",0)");
         path(o);c.fillStyle=gr;c.globalAlpha=1;c.fill();c.lineCap="round";path(o,false);c.strokeStyle="rgb("+P.o+")";c.globalAlpha=Math.min(1,.4*al);c.lineWidth=8*Math.max(.5,th);c.stroke();c.strokeStyle="rgb("+P.cr+")";c.globalAlpha=Math.min(1,al);c.lineWidth=2.2*Math.max(.5,th);c.stroke()});
-      if(th>.6)for(const v of lt?[0]:[-.5,0,.5])bigOrb(...pt(v,b*v*v+b*.42),3.3,P,T+v*90,al)}}
+      if(th>.6&&!VF3.nb)for(const v of lt?[0]:[-.5,0,.5])bigOrb(...pt(v,b*v*v+b*.42),3.3,P,T+v*90,al)}}
   function wSpin(kd,P,C,r,T,dir,al,lt){/* 🛞 도는 꼴: 가운데 C · 반지름 r (앞 끝 = C + r) */
     const ph=T/38*dir;if(!vf3Sp(c,P,C,r,ph,al,lt))add(()=>{blob(P.k,C[0],C[1],r*1.3,.5*al);c.lineCap="round";
       for(let j=0;j<3;j++){const a0=ph+j*TAU/3;c.strokeStyle="rgb("+P.m+")";c.globalAlpha=Math.min(1,.5*al);c.lineWidth=5;c.beginPath();c.arc(C[0],C[1],r*.82,a0,a0+1.4);c.stroke();c.strokeStyle="rgb("+P.cr+")";c.globalAlpha=Math.min(1,al);c.lineWidth=1.6;c.beginPath();c.arc(C[0],C[1],r*.9,a0+.2,a0+1.5);c.stroke()}});
@@ -28138,14 +28141,14 @@ const FX23=(function(){let c=null;const AUY=.55,TAU=6.2832,PI=Math.PI,
       else{if(hd=="cres"&&kdH!="orb"&&!s.sl)for(let k=lt?1:2;k>=1;k--){const q2=q-k*13/G.L;if(q2<=0)continue;CN.dc++;wFront(kdH,P,linPos(G,s,q2),ud,[-ud[1],ud[0]],hwS*(1-k*.06),s.th*.8,al*(.42-k*.1),b0,sd,lt)}/* 잔상 */
         headDraw(hd,kdH,P,C,ud,hwS,len,s.th,al,b0,sd,lt,rot,F.img,S0)}
       if(P.e&&!lt&&!j){CN.dc++;etrail(P.e,tt=>{const v=(tt-(s.sp?s.d0:s.dl))/tH;return linPos(G,s,drop?cl(v)*cl(v):oQ(v))},a,ud[0],ud[1],sd)}}
-    else if(head&&done&&fa>0&&!s.sp&&G.g!="drop")headDraw(hd,kdH,P,E,ud,hwS,len,s.th,al,b0,sd,lt,rot,F.img,S0);/* 끝에서 흐려짐 */
+    else if(head&&done&&fa>0&&!s.sp&&G.g!="drop"){if(!(PTH&&PRH[hd])){VF3.nb=PTH;headDraw(hd,kdH,P,E,ud,hwS,len,s.th,al,b0,sd,lt,rot,F.img,S0);VF3.nb=0}}/* 끝에서 흐려짐 · 🍢 (PRCE) = 쏜 것이 뚫고 나감 (prcGo) → 여기 안 남음 (파동은 물결만 남음) */
     else if(head&&done&&drop&&hd=="obj"&&kdH!="orb"&&h<600){const fs=s.al*(1-h/600);c.save();c.beginPath();c.rect(E[0]-len*1.3,E[1]-len*2.6,len*2.6,len*2.6+1.5);c.clip();
       headDraw(hd,kdH,P,[E[0],E[1]+len*.12],ud,hwS,len,s.th,fs,b0,sd,lt,rot,F.img,S0,h);c.restore()}/* 획마다 꽂힌 것 */
     const hb=a-s.dl,gyz=G.gz||0;
     if(s.sp){const tq=oQ(cl(b0/tH)),Cp=linPos(G,s,drop?cl(b0/tH)**2:tq);hmark(Cp[0],Cp[1],ud[0],ud[1],hb,P,0,s.al);
       if(hb>=0&&hb<130){CN.dc++;const v=cl((s.dl-s.d0)/tH),Hp=linPos(G,s,drop?v*v:oQ(v));FXGM.starFlare(c,Hp[0],Hp[1]-4,13,(1-hb/130)*s.al,P.cr,hb/60)}}/* 🛞 한 바퀴 = 맞음 하나 + 그 자리 번쩍 */
     else hmark(E[0],E[1],ud[0],ud[1],h,P,rot,s.al);
-    return Object.assign(fBase(G,s,a,b0,tH),{q:cl(q),x:C[0],y:C[1],ux:ud[0],uy:ud[1],ex:E[0],ey:E[1],gx:E[0],gy:E[1]+gyz,sx:S0[0],sy:S0[1],r:hwS,len,al,fly:1,lin:!drop})}
+    return Object.assign(fBase(G,s,a,b0,tH),{q:cl(q),x:C[0],y:C[1],ux:ud[0],uy:ud[1],ex:E[0],ey:E[1],gx:E[0],gy:E[1]+gyz,sx:S0[0],sy:S0[1],r:hwS,len,al,fly:1,lin:!drop,ah:hd,hk:kdH})}
   function ringStroke(G,T,F,s,a,P,kd,lt,sd,j){const tH=trH(G,s),b0=a-(s.sp?s.d0:s.dl);if(b0<0)return null;const g=FXGM,q=cl(b0/tH),done=b0>=tH,h=b0-tH,
     rs=(s.off||0)>0?1-.32*s.off:1,R=G.R*rs,dir=(s.rev?-1:1)*G.dir,x=G.x,y=G.y,rot=(s.rot||0)*2,a1=-PI/2+dir*TAU*q+rot,head=!s.sp||!s.spi,fa=done?1-cl(h/260):1,al=s.al*fa,
     hp=gp(x,y,a1,R*.94),ta=[-Math.sin(a1)*dir,Math.cos(a1)*dir*AUY];
@@ -28196,18 +28199,35 @@ const FX23=(function(){let c=null;const AUY=.55,TAU=6.2832,PI=Math.PI,
   function mini(kd,P,x,y,ux,uy,T,al){CN.pc++;if(kd=="orb"||OBJK[kd])return bigOrb(x,y,4,P,T,al);/* 성물 · 향로 (표로 더한 물건) = 작은 빛 구슬 */if(kd=="arrow"){G().arrowBody(c,x-ux*4,y-uy*4,ux,uy,null,.7,al);return}
     wFront("blade",P,[x,y],[ux,uy],[-uy,ux],8,.7,al,T,1,true,0)}
   function nxPts(F,E,n,f,j,rt){const L=F.nx&&F.nx.length?F.nx:[];const out=[];for(let i=0;i<n;i++){const p=L[(i+(rt||0))%Math.max(1,L.length)];out.push(p?[p[0]+(j%3-1)*3,p[1]-ZH+(j%2)*3]:[E[0]+(40+i*32)*(f.ux<0?-1:1),E[1]+(i%2?18:-14)])}return out}
+  /* 🍢 줄 한 가닥 (뒤 끝 투명 → 앞 끝 밝게 · 구운 그림) */
+  function prcLn(P,x0,y0,ex,ey,al){
+    add(()=>{if(PXB.on){const dx=ex-x0,dy=ey-y0,l=Math.hypot(dx,dy);if(!(l>.1))return;const q=pxbQ(pxbZ(c)*.8),n=pxbN(P.m+"/"+P.cr),D=n<1024?pxbG(pxbK(PXBN.prc,n&63,n>>6,q),()=>({b:[-1,-1.2,111.2,1.2],q:pxbS(q)/3,qy:pxbS(q),d:g=>{const gr=g.createLinearGradient(0,0,110,0);gr.addColorStop(0,"rgba("+P.m+",0)");gr.addColorStop(1,"rgba("+P.cr+",.9)");g.strokeStyle=gr;g.lineWidth=2;g.lineCap="round";g.beginPath();g.moveTo(0,0);g.lineTo(110,0);g.stroke()}})):0;if(D){c.globalAlpha*=Math.max(0,Math.min(1,al));c.transform(dx/l,dy/l,-dy/l,dx/l,x0,y0);pxbI(c,D,l/110,1);return}}
+      const gr=c.createLinearGradient(x0,y0,ex,ey);gr.addColorStop(0,"rgba("+P.m+",0)");gr.addColorStop(1,"rgba("+P.cr+","+A(.9*al)+")");c.strokeStyle=gr;c.lineWidth=2;c.lineCap="round";c.beginPath();c.moveTo(x0,y0);c.lineTo(ex,ey);c.stroke()})}
+  /* 새 그림을 쓰는 몸 (PRCE): 화살 · 구체 · 표로 더한 물건 (성물 · 향로) · mg의 무기 */
+  function prcK(kd){return PRCE.on&&(kd=="arrow"||kd=="orb"||OBJK[kd]||PRCE.mg[BOD])?1:0}
+  /* 보통 몸 하나 (앞 끝 = x, y): 화살 · 볼트 · 그 밖 = 빛 구슬 · 🍢 (쏜 것이 없을 때) 🖇가 같이 씀 · prcT = 몸 뒤 끝까지 길이 (줄이 여기서 끝남) */
+  function prcB(kd,P,x,y,ux,uy,T,al){CN.pc++;if(kd!="arrow")return bigOrb(x,y,PRCE.bw*.22,P,T,al);const cb=BOD=="cb",s=(cb?PRCE.cb:PRCE.bw)/26.5,g=G();if(cb)g.boltBody(c,x-ux*4*s,y-uy*4*s,ux,uy,boltHd(),s*1.15,al);else g.arrowBody(c,x-ux*5*s,y-uy*5*s,ux,uy,null,s,al)}
+  function prcT(kd){return kd!="arrow"?PRCE.bw*.22:(BOD=="cb"?PRCE.cb:PRCE.bw)*.7}
+  /* 🍢: 맞은 적 s0에서 (ux,uy)로 뚫고 나가 계속 날다 사라짐 · 쏜 것이 있으면 (곧게 날아온 획 f.ah · f.hk) 그것 그대로 (크기 · 꼴), 없으면 (🔨 ⬇️ 🪓 … 적마다) 보통 몸 하나 · 줄 = 뒤에 끌려감 (길이 pL까지 · 맞은 적에서 곧 떨어짐) */
+  let PTH=0;const PRH={obj:1,dart:1,bolt:1,stake:1,pellet:1,bigorb:1};
+  function prcGo(f,s0,ux,uy,t,pL,P,kd,lt,sd,a,F){const V=PRCE,al=(t<V.a?1:1-cl((t-V.a)/(V.b-V.a)))*f.ga;if(!(al>0))return;const d=V.f*pL*oQ(t/V.t),x=s0[0]+ux*d,y=s0[1]+uy*d,h=f.lin&&PRH[f.ah]?f.ah:"",e=d-(!h?prcT(kd):h=="pellet"?5:h!="obj"?14:f.len*(f.hk=="orb"?.22:.7)),b=Math.max(d*.25,d-pL);CN.ln++;
+    if(e>b)prcLn(P,s0[0]+ux*b,s0[1]+uy*b,s0[0]+ux*e,s0[1]+uy*e,al);if(h)return headDraw(h,f.hk,P,[x,y],[ux,uy],f.r,f.len,f.s.th,al,a,sd,lt,0,F.img,null);prcB(kd,P,x,y,ux,uy,a,al)}
+  /* 🖇: A에서 B로 (예전과 같은 때 · 같은 길 = 위로 10 휜 활꼴 · 60보다 가까우면 거리의 1/6만) 보통 몸이 날아가 B에 닿으면 사라짐 · 줄 = 그 길을 따라 뒤에 끌려감 (맞은 적에서 곧 떨어짐) · k 간 만큼 · fly 1 = 나는 중 · al 줄이 옅어짐 */
+  function chnGo(A,B,k,fly,P,kd,sd,a,al){const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);if(d<8)return;/* 더 옮길 적이 없음 (같은 자리) = 제자리에서 까딱이지 않게 안 그림 */const H=Math.min(10,d/6),pt=u=>[A[0]+dx*u,A[1]+dy*u-Math.sin(u*PI)*H],tg=u=>dy-H*PI*Math.cos(u*PI),b=k*.25,e=fly?k-prcT(kd)/d:1;
+    if(e>b){const p=pt(b),q=pt(e),m=(e-b)/2;if(P.e=="lch")G().zig(c,p[0],p[1],q[0],q[1],5,5,sd,1.4,al);else add(()=>{c.strokeStyle="rgb("+P.m+")";c.globalAlpha=Math.min(1,.7*al);c.lineWidth=1.8;c.lineCap="round";c.beginPath();c.moveTo(p[0],p[1]);c.quadraticCurveTo(p[0]+dx*m,p[1]+tg(b)*m,q[0],q[1]);c.stroke()})}
+    if(fly){const p=pt(k),v=tg(k),l=Math.hypot(dx,v)||1;prcB(kd,P,p[0],p[1],dx/l,v/l,a,al)}}
   const POST={/* 맞은 뒤 (획마다 · 시각 t = 그 획이 닿은 뒤 ms) */
     ret:(f,p,Gm,T,F,a,P,kd,lt,sd,j,fn)=>{fn(Gm,T,F,shf(f.s,f.tH,{rev:f.s.rev?0:1,al:f.s.al*.85,hd:f.s.hd}),a,P,kd,lt,sd+5,j+1)},/* 🎾 지나간 길로 되돌아옴 = 한 번 더 맞음 */
     prc:(f,p,Gm,T,F,a,P,kd,lt,sd,j)=>{const t=f.b-f.tH;if(t<0||t>300)return;const pL=F.pL||110,src=f.lin?[[f.ex,f.ey]]:(F.hit||[[f.gx,f.gy]]).map(q=>[q[0],q[1]-ZH]);
-      const cx0=f.lin?null:[F.x,F.y-ZH];for(const s0 of src){let ux=f.ux,uy=f.uy;if(cx0){const dx=s0[0]-cx0[0],dy=s0[1]-cx0[1],d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
+      const go=prcK(kd),cx0=f.lin?null:[F.x,F.y-ZH];for(const s0 of src){let ux=f.ux,uy=f.uy;if(cx0){let dx=s0[0]-cx0[0],dy=s0[1]-cx0[1];if(go&&Math.hypot(dx,dy)<1){dx=s0[0]-PX;dy=s0[1]-PY+ZH}/* 한가운데 맞은 적 = 나 → 그 적 쪽 (실제로 꿰는 길) */const d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
+        if(go){prcGo(f,s0,ux||uy?ux:1,uy,t,pL,P,kd,lt,sd,a,F);continue}
         const k=oQ(cl(t/110)),ex=s0[0]+ux*pL*k,ey=s0[1]+uy*pL*k,fa=t<110?1:1-cl((t-110)/190);CN.ln++;
-        add(()=>{if(PXB.on){const dx=ex-s0[0],dy=ey-s0[1],l=Math.hypot(dx,dy);if(!(l>.1))return;const q=pxbQ(pxbZ(c)*.8),n=pxbN(P.m+"/"+P.cr),D=n<1024?pxbG(pxbK(PXBN.prc,n&63,n>>6,q),()=>({b:[-1,-1.2,111.2,1.2],q:pxbS(q)/3,qy:pxbS(q),d:g=>{const gr=g.createLinearGradient(0,0,110,0);gr.addColorStop(0,"rgba("+P.m+",0)");gr.addColorStop(1,"rgba("+P.cr+",.9)");g.strokeStyle=gr;g.lineWidth=2;g.lineCap="round";g.beginPath();g.moveTo(0,0);g.lineTo(110,0);g.stroke()}})):0;if(D){c.globalAlpha*=Math.max(0,Math.min(1,fa*f.ga));c.transform(dx/l,dy/l,-dy/l,dx/l,s0[0],s0[1]);pxbI(c,D,l/110,1);return}}
-          const gr=c.createLinearGradient(s0[0],s0[1],ex,ey);gr.addColorStop(0,"rgba("+P.m+",0)");gr.addColorStop(1,"rgba("+P.cr+","+A(.9*fa*f.ga)+")");c.strokeStyle=gr;c.lineWidth=2;c.lineCap="round";c.beginPath();c.moveTo(s0[0],s0[1]);c.lineTo(ex,ey);c.stroke()});
+        prcLn(P,s0[0],s0[1],ex,ey,fa*f.ga);
         if(t<110)mini(kd,P,ex,ey,ux,uy,a,f.ga);hmark(s0[0]+ux*pL,s0[1]+uy*pL,ux,uy,t-110,P,0,f.ga)}},/* 🍢 맞은 적 뒤 줄 = 긴 꼬리 */
-    chain:(f,p,Gm,T,F,a,P,kd,lt,sd,j)=>{const t=f.b-f.tH,gap=p.gap||70;if(t<0||t>p.n*gap+220)return;
+    chain:(f,p,Gm,T,F,a,P,kd,lt,sd,j)=>{const t=f.b-f.tH,gap=p.gap||70,go=prcK(kd);if(t<0||t>p.n*gap+220)return;
       /* 면 꼴 (🪓 고리 · 퍼짐 · 기둥) = 맞은 적 (F.hit)에서 차례로 나감 · 옆 적도 획마다 돌려 고름 (검토 g7: 16줄이 한 점으로 모여 부채꼴) */
       const ar=(f.ring||f.area)&&F.hit&&F.hit.length,s0=ar?F.hit[j%F.hit.length]:null,A0=ar?[s0[0],s0[1]-ZH]:[f.ex,f.ey],pts=[A0].concat(nxPts(F,A0,p.n,f,j,ar?j:0));
-      for(let i=0;i<p.n;i++){const ti=t-i*gap;if(ti<0)break;const A0=pts[i],B=pts[i+1],k=oQ(cl(ti/gap)),x=lerp(A0[0],B[0],k),y=lerp(A0[1],B[1],k)-Math.sin(k*PI)*10,fa=ti<gap?1:1-cl((ti-gap)/200);if(fa<=0)continue;CN.ln++;
+      for(let i=0;i<p.n;i++){const ti=t-i*gap;if(ti<0)break;const A0=pts[i],B=pts[i+1],k=oQ(cl(ti/gap)),x=lerp(A0[0],B[0],k),y=lerp(A0[1],B[1],k)-Math.sin(k*PI)*10,fa=ti<gap?1:1-cl((ti-gap)/200);if(fa<=0)continue;CN.ln++;if(go){chnGo(A0,B,k,ti<gap,P,kd,sd+i,a,fa*f.ga);continue}
         if(P.e=="lch")G().zig(c,A0[0],A0[1],x,y,5,5,sd+i,1.4,fa*f.ga);
         else add(()=>{c.strokeStyle="rgb("+P.m+")";c.globalAlpha=Math.min(1,.7*fa*f.ga);c.lineWidth=1.8;c.lineCap="round";c.beginPath();c.moveTo(A0[0],A0[1]);c.quadraticCurveTo((A0[0]+x)/2,(A0[1]+y)/2-14,x,y);c.stroke()});
         if(ti<gap){const dx=B[0]-A0[0],dy=B[1]-A0[1],d=Math.hypot(dx,dy)||1;mini(kd,P,x,y,dx/d,dy/d,a,f.ga)}hmark(B[0],B[1],1,0,ti-gap,P,0,f.ga)}},/* 🖇 옆 적으로 옮겨 감 */
@@ -28311,7 +28331,7 @@ const FX23=(function(){let c=null;const AUY=.55,TAU=6.2832,PI=Math.PI,
     if(a>dur(tk,layers,F))return;
     if(tk=="fall"||tk=="quake")(tk=="fall"?fallTop:quakeTop)(cx,cp(F,{nc:1,ne:1}),a,o);/* 땅 충격 (한 번) · 떨어지는 것 · 꽂힌 것은 획마다 아래에서 */
     c=cx;c.save();try{const lt=LT(o),kd=F.kind,P=pal(kd,F.e),Gm=geo(T,F),sd=F.sd||1,fn=STK[Gm.g];
-      for(let j=0;j<pl.S.length;j++){const s=pl.S[j],Fk=F._kp?F._kp(j):null;if(Fk&&Fk.hid)continue;/* 그 획을 다른 장이 그림 (15zzk_y4 🎈 일찍 터짐) */const F2=Fk?cp(F,Fk):F,G2=Fk?geo(T,F2):Gm,f=fn(G2,T,F2,s,a,P,kd,lt,sd+j*13,j);if(!f)continue;/* F._kp(j) = 그 획이 실제로 맞는 자리 (15zzk_y4_kol_spot · 뒤 획 자리 다시 잡기) · 없으면 그대로 */
+      for(let j=0;j<pl.S.length;j++){const s=pl.S[j],Fk=F._kp?F._kp(j):null;if(Fk&&Fk.hid)continue;/* 그 획을 다른 장이 그림 (15zzk_y4 🎈 일찍 터짐) */const F2=Fk?cp(F,Fk):F,G2=Fk?geo(T,F2):Gm;PTH=prcK(kd)&&pl.post.some(p=>p.k=="prc")?1:0;const f=fn(G2,T,F2,s,a,P,kd,lt,sd+j*13,j);PTH=0;if(!f)continue;/* F._kp(j) = 그 획이 실제로 맞는 자리 (15zzk_y4_kol_spot · 뒤 획 자리 다시 잡기) · 없으면 그대로 */
         for(const k of pl.lk)if(LK[k])LK[k](f,P,kd,lt,G2,F2);
         if(f.b>=f.tH)for(const p of pl.post)POST[p.k](f,p,G2,T,F2,a,P,kd,lt,sd+j*13,j,fn)}}finally{c.restore()}}
   function cnt(reset){const r=Object.assign({},CN);if(reset)for(const k in CN)CN[k]=0;return r}
@@ -30129,8 +30149,11 @@ function renderSheet(){if(!sheetName)return;if(sheetName=="rb"&&(window._soDrag|
 function hudC(v){v=Math.floor(v||0);if(v<1e4)return v.toLocaleString();if(!(v<1e20))return hudK(v)/* 경 위 · 무한 (01 hudK) */;for(const [d,u] of [[1e16,"경"],[1e12,"조"],[1e8,"억"],[1e4,"만"]])if(v>=d){const x=v/d,p=x<10?2:x<100?1:0,m=Math.pow(10,p);return Math.floor(x*m)/m+u}return String(v)}
 /* 층 칸 · 오른쪽 위 묶음의 이름표 = [재도전] (has-rt) · [계속] (has-lr) · 하나라도 (has-rb)가 떠 있나 → css (main · ls_rail · sk6)가 자리를 바꿈. 두 단추의 hidden을 바꾸는 곳은 render뿐 (다른 곳에서 바꾸면 이것도 부를 것) */
 function rtCls(){const a=$("retry"),b=$("lrb"),L=a&&a.closest(".loc"),T=L&&L.closest(".trc");if(!L)return;const r=!a.hidden,l=!!b&&!b.hidden,c=L.classList;c.toggle("has-rt",r);c.toggle("has-lr",l);c.toggle("has-rb",r||l);if(T)T.classList.toggle("has-rb",r||l)}
+/* ✨ 경험치 % 글 = 여기 한 곳 (사용자 12-24 "Exp 소수점까지 보여줄수있나" → "1" = Lv XPPL부터 소수 셋째 자리 · 그 밑은 첫째 자리) · 늘 버림 = 레벨이 오르기 전엔 100%로 안 보임 · 필요 경험치가 0이거나 끝이 없으면 0 */
+const XPPL=200;function xpPc(lv,x,nd){const d=lv>=XPPL?3:1,m=Math.pow(10,d),r=x/nd*100*m;return ((r>0&&r<Infinity?Math.min(100*m-1,Math.floor(r+1e-7)):0)/m).toFixed(d)+"%"}
+function xpTx(v){hdTx($("xpt"),v)}/* 쓰는 때 = 위 칸 박자 (17zzzzz) */
 function render(){chkTitles();applyTiming();aeqTick();drawPortrait();{const rb=$("retry"),r=rtRetry();if(rb){const h=!r||dead>0||(r.k=="top"&&!!S.lrp)/* 👑 계속 잡기 ON = 08 lrChk가 대신 누름 → 단추는 #lrb 하나만 */;if(rb.hidden!==h)rb.hidden=h;if(r){const tx=r.k=="top"?"👑정상\n결전":r.k=="b"?"👑재도전\n보스 "+r.fl+"층":S.rt?"⚔️재도전\n"+r.fl+"층":"⚔️재도전\n문지기";if(rb.textContent!=tx)rb.textContent=tx}}}{const lb=$("lrb");if(lb){const v=lrSee();if(lb.hidden!=!v)lb.hidden=!v;if(v){const on=!!S.lrp,rs=($("retry")||{}).hidden===false,wl=(S.lrW||0)+"승",ll=(S.lrL||0)+"패",tx=(rs?"계속 ":"👑계속\n")+(on?"ON":"OFF")+(on&&!rs?"\n"+wl+((wl+ll).length>7?"\n":" ")+ll:"")/* [주인 다시 잡기] 밑에 쌓일 땐 한 줄 (폭 = 그 단추 안) · ON = 셋째 줄에 켠 뒤 승패 (08 lrEnd) · 길면 (1234승 567패) 승·패를 두 줄로 = 세로 360에서 물약 단추를 안 덮음 */;if(lb.textContent!=tx)lb.textContent=tx;if(lb.classList.contains("on")!=on)lb.classList.toggle("on",on)}}}/* 👑 계속 잡기 단추 (08 lrTg) */rtCls();{const cb=$("clb");if(cb){const on=S.climb!==false;if(cb.classList.contains("on")!=on)cb.classList.toggle("on",on);const em=innerWidth<380?"":"🧗 ",tx=em+(on?"등반 ON":"등반 OFF");if(cb.textContent!=tx&&!(GPA.on&&/\b(rft|gdu)-out\b/.test(cb.className)))cb.textContent=tx/* 균열·던전의 [나가기]는 그쪽이 씀 (둘이 번갈아 쓰면 그릴 때마다 두 번 새로 칠함) */}}{const sb=$("spb");if(sb){const v=Math.max(0,spLeft());hdTx(sb,v);if(sb.hidden!==!v)sb.hidden=!v}}{const pb=$("psb");if(pb){const v=psOpen()>0&&psFree()?"!":"";hdTx(pb,v);if(pb.hidden!==!v)pb.hidden=!v}}{const eb=$("eqb");if(eb){let v=false;try{v=l6gUp()>0}catch(e){}/* 🎒 ! = 가방에 ▲ 장비 (가방 칸 ▲와 같은 판정 · 17i l6gUp = 가방·착용·레벨이 바뀔 때만 다시 셈 · 사용자 12-10 "좋은 장비 나오면 가방에 느낌표") */if(eb.hidden==v)eb.hidden=!v}}{const ab=$("apb"),sz=soZ();if(ab){const rp=trOn()?Math.max(0,Math.floor(trFree())):(S.rp||0)/* 새 문 = 🌟 특성 남은 점수 (15zzz trFree · 옛 S.rp는 문 켜짐에서 안 씀 = 다 찍어도 숫자가 남던 고장 12-07) */,v=rp>0?rp:rbWorth()||sz?"!":"";hdTx(ab,v);if(ab.hidden!==!v)ab.hidden=!v;/* 빈 비율 "!" = 포인트 수가 떠 있으면 옆 칸 #sob (포인트 배지는 그대로) */let e=$("sob");const on=sz&&rp>0;if(!e&&on){e=document.createElement("b");e.className="apb sob";e.id="sob";e.textContent="!";ab.parentNode.append(e)}if(e&&e.hidden!=!on)e.hidden=!on}}tutUI();hudSk();gdBadge();renderEq();try{midRows()}catch(e){}/* 예전엔 스킨 칸(renderSkb)이 불러 줌 */renderTip();
-  {const lb=$("lvb"),v=S.rb||0;if(lb.textContent!==String(v)){if(lb.dataset.v!=null&&+lb.dataset.v<v){lb.classList.remove("pop");void lb.offsetWidth;lb.classList.add("pop")}lb.textContent=v;lb.dataset.v=v;{const q=document.createElement("i");q.className="lvr";lb.append(q)}/* 도는 고리 = 속 칸 (main.css · 12-24 렉) */}if(lb.classList.contains("rb")!=(v>0))lb.classList.toggle("rb",v>0)}oshBar();hdCP($("hpb"),"inset(0 "+(100-100*S.hp/mhp())+"% 0 0)");hdTx($("hpt"),Math.max(0,S.hp)+" / "+mhp()+((window._osh||0)>=1?" + 혈막 "+Math.floor(window._osh):""));hdCP($("xpb"),"inset(0 "+(lvMax()?0:100-100*S.exp/need())+"% 0 0)");hdCP($("mpb"),"inset(0 "+(100-100*(S.mp||0)/mmp())+"% 0 0)");mpTx("MP "+mpPc()+" / "+Math.floor(mpP()));hdTx($("xpt"),lvMax()?"Lv."+S.lv+"   ·   최고 레벨 (최고 "+lvNF()+"층 → "+(lvNext()?"Lv."+lvNext():"상한 없음")+")":"Lv."+S.lv+"   ·   EXP "+(S.exp/need()*100).toFixed(1)+"%");
+  {const lb=$("lvb"),v=S.rb||0;if(lb.textContent!==String(v)){if(lb.dataset.v!=null&&+lb.dataset.v<v){lb.classList.remove("pop");void lb.offsetWidth;lb.classList.add("pop")}lb.textContent=v;lb.dataset.v=v;{const q=document.createElement("i");q.className="lvr";lb.append(q)}/* 도는 고리 = 속 칸 (main.css · 12-24 렉) */}if(lb.classList.contains("rb")!=(v>0))lb.classList.toggle("rb",v>0)}oshBar();hdCP($("hpb"),"inset(0 "+(100-100*S.hp/mhp())+"% 0 0)");hdTx($("hpt"),Math.max(0,S.hp)+" / "+mhp()+((window._osh||0)>=1?" + 혈막 "+Math.floor(window._osh):""));hdCP($("xpb"),"inset(0 "+(lvMax()?0:100-100*S.exp/need())+"% 0 0)");hdCP($("mpb"),"inset(0 "+(100-100*(S.mp||0)/mmp())+"% 0 0)");mpTx("MP "+mpPc()+" / "+Math.floor(mpP()));xpTx(lvMax()?"Lv."+S.lv+"   ·   최고 레벨 (최고 "+lvNF()+"층 → "+(lvNext()?"Lv."+lvNext():"상한 없음")+")":"Lv."+S.lv+"   ·   EXP "+xpPc(S.lv,S.exp,need()));
   hdTx($("atk"),atk());{const dv=defC(),de=$("def");hdTx(de,dv);{const cl=dv>def()?"#ffd77a":"";if(de._cl!==cl){de._cl=cl;de.style.color=cl}}}hdTx($("gold"),hudC(S.gold));{const bv=$("bstv");if(bv){const t=Math.max(S.bev||0,S.best||0)+"층";if(bv.textContent!=t)bv.textContent=t}}hdTx($("ruby"),hudC(crG()));{const ru=$("ruby"),ps=$("potslot"),st=ru.closest(".stats");const k=$("gold").textContent+"|"+($("bstv")||ru).textContent+"|"+ru.textContent+"|"+innerWidth+"x"+innerHeight;if(st&&ps&&k!=window._hudK){window._hudK=k;st.classList.remove("tg","tg2");const ov=()=>{return ru.getBoundingClientRect().right>ps.getBoundingClientRect().left-2};if(ov()){st.classList.add("tg");if(ov())st.classList.add("tg2")}}}hdTx($("cpv"),cp().toLocaleString());
   {const lr=lowR(),lt="🗺 "+S.fl+"층"+(!S.rb&&S.fl>30?" 🔒":"")+(S.fl>=TOPF&&(S.best||0)>=TOPF?" · 정상":"")+(lr<1?" 📉 보상 ×"+lowP(lr):"")/* 📉 07 lowR */+(gmOk()&&gdqRc()?" "+gdqTx():"")/* 💎 다시 오른 층 07 gdqRc */;if($("locn").textContent!=lt&&!(GPA.on&&/\b(rft|gdu)-in\b/.test(document.body.className)))$("locn").textContent=lt}zHud();{const e=$("auto"),v="round"+(auto?" on":"");if(e.className!==v)e.className=v}{const e=$("boss"),v=bossMode||dead>0;if(e.disabled!==!!v)e.disabled=v}
   document.querySelectorAll(".slot[data-s]").forEach(e=>e.classList.toggle("act",+e.dataset.s==pType&&gnow()-pHit<700));
@@ -35596,7 +35619,7 @@ function vf3Pd(c,P,t,a){if(!vf3K())return false;const lt=fxLite(),b=t-P.t0,R=P.R
 /* 파동 앞날: 앞 끝 = C · 옆 끝 = ±hw */
 function vf3Wv(c,kd,P,C,u,n,hw,th,al,lt){if(!vf3K())return false;const e=vf3E(P),an=Math.atan2(u[1],u[0]);
   if(kd=="arrow"){const b=hw*.85,L=Math.hypot(hw,b);for(const s of [-1,1])vf3Ln(c,C[0]+n[0]*s*hw/2-u[0]*b/2,C[1]+n[1]*s*hw/2-u[1]*b/2,Math.atan2(n[1]*s*hw-u[1]*b,n[0]*s*hw-u[0]*b),L,2.6*Math.max(.5,th),e,al);if(!lt)vf3Tl(c,C[0],C[1],u[0],u[1],62*Math.max(.6,th),hw*.22,e,.85*al);
-    if(th>.6)FXGM.arrowBody(c,C[0]-u[0]*7.75,C[1]-u[1]*7.75,u[0],u[1],null,1.15,Math.min(1,al));return true}
+    if(th>.6&&!VF3.nb)FXGM.arrowBody(c,C[0]-u[0]*7.75,C[1]-u[1]*7.75,u[0],u[1],null,1.15,Math.min(1,al));return true}
   const h=hw*(kd=="orb"?1.35:1.15)*(.7+.35*th);vfaPut(c,"sl2",e,C[0]-u[0]*h*.27,C[1]-u[1]*h*.27,hw*2.05,h,al,an-Math.PI/2);if(th>.6&&kd!="orb")vf3Ln(c,C[0]-u[0]*h*.08,C[1]-u[1]*h*.08,an+Math.PI/2,hw*1.5,1.6,e,.9*al);return kd!="orb"}
 /* 맞음 표시 하나 */
 function vf3Hk(c,x,y,a0,u,P,al){if(!vf3K())return false;vf3Ln(c,x,y,a0,34*(1-.3*u),2.5*(1-u*.7),vf3E(P),(1-u*u)*al*fxwK(c,x,y,0,.3));return true}
@@ -46036,6 +46059,8 @@ function hubBar(e,v){let b=e._hub;if(!b){b=e._hub={B:HUBB[e.id],v:NaN,c:NaN,w:nu
   const a=b.c,d=!b.B.cut&&e.parentNode.classList.contains("fldd")/* 쓰러짐 = 천천히 0까지 (옛 .75초) */,z=d?HUBE.d:b.B.cut?HUBE.e:HUBE.o;hubAdd(e,d?750:b.B.ms,p=>hubPut(e,b,a+(v-a)*z(p)),1)}
 {const _c=hdCP,_w=hdPw;hdCP=function(e,v){if(!HUB.v||!e||!HUBB[e.id])return _c(e,v);if(e._cp===v)return;e._cp=v;hubBar(e,100-parseFloat(v.slice(8)))};
   hdPw=function(e,p){if(!HUB.v||!e||!HUBB[e.id])return _w(e,p);const k=p.toFixed(3)+"h";if(e._pw===k)return;e._pw=k;hubBar(e,p)}}
+/* ---- 경험치 글 (Lv 200부터 소수 셋째 자리 = 잡을 때마다 바뀜) = 박자에 많아야 한 번 · 그때의 마지막 글만 · 글이 같으면 안 씀 ---- */
+{const _x=xpTx;xpTx=function(v){if(!HUB.v)return _x(v);if(HUB.xt===v)return;HUB.xt=v;if(!HUB.T.has("xpt"))hubAdd("xpt",1,()=>{HUB.wr++;_x(HUB.xt)},1)}}
 /* ---- 스킬 칸 번쩍 · 마나 쓴 만큼 번쩍 ---- */
 const HUBR=matchMedia("(prefers-reduced-motion:reduce)");/* 폰의 [움직임 줄이기] = 칸 번쩍 없음 (옛 css 그대로) */
 function hubCell(b){let i=b._hubf;if(!i||i.parentNode!==b){for(const x of [{b},..._hcdL])if(!x.b._hubf||x.b._hubf.parentNode!==x.b){const n=document.createElement("i");n.className="hubf";x.b.append(n);x.b._hubf=n}i=b._hubf}
@@ -46056,7 +46081,7 @@ function hubInf(){if(!HUB.v||!document.getAnimations)return;for(const a of docum
 {const _l=lyrSh;lyrSh=function(){_l.apply(this,arguments);try{hubInf()}catch(e){console.error(e)}}}
 document.addEventListener("animationstart",e=>{if(HUB.v&&HUBI.has(e.animationName)&&!HUB.iq){HUB.iq=1;requestAnimationFrame(()=>{HUB.iq=0;hubInf()})}},true);
 /* ---- 켜고 끄기 ---- */
-function hubSw(n){if(HUB.v===n)return;HUB.v=n;HUB.T.clear();document.documentElement.classList.toggle("hub1",!!n);
+function hubSw(n){if(HUB.v===n)return;HUB.v=n;HUB.xt=null;HUB.T.clear();document.documentElement.classList.toggle("hub1",!!n);
   const G=document.querySelector(".stats .gold");if(G){G.style.transform="";if($("gold"))$("gold").style.color="";HUB.gb=0;if(!n&&G._lya){G._lya.cancel();G._lya=null}}const f=$("flg");if(f)f.style.backgroundImage="";for(const i of document.querySelectorAll(".hubf"))i.style.background="";if(MPQ.fl){const i=MPQ.fl.firstChild.style;i.background=i.boxShadow=""}if(MPQ.eg){const g=MPQ.eg;g.style.transform="";g._hk=null;if(!n&&g._lya){g._lya.cancel();g._lya=null}}
   for(const id in HUBB){const e=$(id);if(!e)continue;const s=e.style,c=HUBB[id].cut;if(e._hub){e._hub.v=e._hub.c=NaN;e._hub.sk=-1;for(const k of HUBP)s.removeProperty(k)}const v=c?e._cp:e._pw;e._cp=e._pw=0;if(v)(c?hdCP:hdPw)(e,c?String(v).trim():parseFloat(v))}try{lyrSh();mpBarFx()}catch(e){}}
 try{HUB.ro=new ResizeObserver(L=>{if(HUB.v)for(const x of L){const e=x.target,b=e._hub;if(b&&b.c>=0){b.sk=-1;hubPut(e,b,b.c)}}})}catch(e){addEventListener("resize",()=>{HUB.sk++})}
