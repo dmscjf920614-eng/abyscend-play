@@ -29137,7 +29137,7 @@ const TRGO={on:1,rs:"s5"};/* s5 = 12-08 (s4는 앱 04ea6041에 이미 실려 사
    ④ 효과 = 유니크마다 제 파일 (17zu_uq_*) · 화면 = 17q · 17m · 제작·상점은 닫은 채 (15zzz ⑤)
    저장 = 아이템 칸 it.unq (가방·착용·창고와 같이) + 찾은 기록 S.unqF {id:1} = 계정 키 (15p ACK · load 앞에 넣어야 해서 이 파일은 16 앞)
    이름 = 접두어 unq·UNQ (src/js · src/trial · 다른 가지 0) */
-const UNQ={r:.00002/* 1000층 보스 상자마다 (12-20 사용자 "1000층 상자만 유니크 나올수 있게" · "유니크 너무 잘나온다 훨씬더 줄여야됨" · 계속 잡기 약 250시간에 하나 어림 · 균열 확률은 따로 = 17zr_rift_drop RFDV.u) · 옛 값 .0015 = 보스 상자마다 [임시 · 값 = 밸런스 · 균열이 생기면 unqRate에서 올림] [TEMP 12-13: 조건 (처음 잡는 층만)을 없애 굴리는 상자가 훨씬 많아짐 (다시 잡는 보스·1000층 계속 잡기) → 밸런스가 다시 맞춤] */};
+const UNQ={r:.00004/* 1000층 보스 상자마다 (.00002 → .00004 = 12-25 사용자 "엥 내가 잘못 말했다. 2배로;;" = 앱 ee7e3844 값의 2배 · 12-20 사용자 "1000층 상자만 유니크 나올수 있게" · "유니크 너무 잘나온다 훨씬더 줄여야됨" · 계속 잡기 약 125시간에 하나 어림 (.00002일 때 약 250시간) · 균열 확률은 따로 = 17zr_rift_drop RFDV.u) · 옛 값 .0015 = 보스 상자마다 [임시 · 값 = 밸런스 · 균열이 생기면 unqRate에서 올림] [TEMP 12-13: 조건 (처음 잡는 층만)을 없애 굴리는 상자가 훨씬 많아짐 (다시 잡는 보스·1000층 계속 잡기) → 밸런스가 다시 맞춤] */};
 /* 줄 = {id, wk 무기 몸 키 (02 WBD와 같음) 또는 sl 몸 칸, n, dl 하는 일, cx 도감 한 줄 (있으면), off 회색 까닭 (없으면 늘 켜짐)} */
 const UNQT=[],UNQM={};
 /* 12-20: 무기마다 유니크 여럿 = 뒤 파일이 unqAdd({…, at:"rift"})로 줄을 더함 (at:"rift" = 🌀 균열에서만 · 없으면 탑 보스 상자 + 균열) */
@@ -36894,7 +36894,7 @@ const RFDK=["n","g","e","b","o"],RFDN={n:"일반",g:"거대",e:"정예",b:"보�
 /* 유니크 = 12-20 사용자 "유니크 너무 잘나온다 훨씬더 줄여야됨" → 1/40 (보통 빌드가 하루 18시간쯤 돌려 한 주에 하나 어림) · 전설은 그대로 */
 /* 일반 (n) 유니크·전설 = ÷6 (12-22 사용자 "전설템 드랍 너무 잘된다" · "균열" · w10 82d43ca2에서 일반이 한 판 6배 = RFP.n 1/6 · 한 판 기대 = w10 앞과 같음) · 파편 (p)은 그대로 (한 시간 약 1,100 = 12-20 값 그대로라서) */
 /* [임시] 12-22 낮 (사용자 "추천 전설" = docs/밸런스/2026-12-22_전설_드롭.md A) · 뿌리 = 사용자는 1단계를 한 판 약 100초 (시간당 약 36판)로 돌아 팀 어림 (한 판 433초)의 4.3배 → 전설 다섯 칸 모두 ÷6 (시간당 약 2.4개 = 탑 999층과 같음) · 유니크 다섯 칸 ÷4 (한 주에 약 하나) · 바로 나오는 파편 sh 5 → 1 (탑과 같은 값 · 시간당 약 1,200) */
-const RFDV={u:{n:.0000025/6/4,g:.0000075/4,e:.0000125/4,b:.00003/4,o:.000075/4},l:{n:.0011/6/6,g:.0033/6,e:.0055/6,b:.013/6,o:.033/6},up:.01,p:{n:[.02,0],g:[.06,0],e:[.1,2],b:[.3,2],o:[1,3]}/* [확률 · 가장 낮은 등급] · 1 아래 = 탑 idr·행운 그대로 · 12-20 사용자 "장비파편은 거의 100퍼면 너무 많이 쌓이는거 아녀?" → 1시간 약 4,700 → 1,100 */,gr:[.006,.03,.11]/* 영웅·희귀·고급 (02 mkItem 자르는 자리) */,cr:{n:1,k:"u"}/* 💎 크리스탈 (12-23 사용자 "균열에서 유니크 와 동일한 확률로 1개씩" · "아니 유니크 만큼.....") = 한 번에 n개 · 확률 = 위 k 줄 (u 유니크) 그대로 · 유니크와 따로 굴림 */,sh:1/* 바로 나오는 ⚙️ 파편 = 탑 값 ×1 (12-22 낮 [임시] 5 → 1 · 옛 5 = 12-20 탑이 ×.2가 되어도 균열 1시간 약 1,100개를 지키려던 값인데 사용자 빠르기로는 약 6,000개였음) */};function rfdSh(g){return shV(g,RFDV.sh)}
+const RFDV={u:{n:.0000025/6/2,g:.0000075/2,e:.0000125/2,b:.00003/2,o:.000075/2}/* /4 → /2 = 12-25 사용자 "엥 내가 잘못 말했다. 2배로;;" = 앱 ee7e3844 값의 2배 */,l:{n:.0011/6/6,g:.0033/6,e:.0055/6,b:.013/6,o:.033/6},up:.01,p:{n:[.02,0],g:[.06,0],e:[.1,2],b:[.3,2],o:[1,3]}/* [확률 · 가장 낮은 등급] · 1 아래 = 탑 idr·행운 그대로 · 12-20 사용자 "장비파편은 거의 100퍼면 너무 많이 쌓이는거 아녀?" → 1시간 약 4,700 → 1,100 */,gr:[.006,.03,.11]/* 영웅·희귀·고급 (02 mkItem 자르는 자리) */,cr:{n:1,k:"u"}/* 💎 크리스탈 (12-23 사용자 "균열에서 유니크 와 동일한 확률로 1개씩" · "아니 유니크 만큼.....") = 한 번에 n개 · 확률 = 위 k 줄 (u 유니크) 그대로 · 유니크와 따로 굴림 */,sh:1/* 바로 나오는 ⚙️ 파편 = 탑 값 ×1 (12-22 낮 [임시] 5 → 1 · 옛 5 = 12-20 탑이 ×.2가 되어도 균열 1시간 약 1,100개를 지키려던 값인데 사용자 빠르기로는 약 6,000개였음) */};function rfdSh(g){return shV(g,RFDV.sh)}
 function rfdUp(s){return 1+RFDV.up*(Math.max(1,s||1)-1)}
 /* dm = 내 드롭률 배수 (03 dropX = 특성·보석·장비·칭호) · 유니크·전설에도 곱 (12-20 사용자 "유니크 드롭률에 확률에 안올라가면 안되는거아냐??") */
 function rfdU(k,s,dm){return Math.min(1,RFDV.u[k]*rfdUp(s)*(dm==null?rfdDm():dm))}
@@ -46024,6 +46024,27 @@ for(const e of lyrL())lyrAdd(e);
 /* ② 장비 빛 */
 function lyrSh(){LYR.q=0;if(!document.getAnimations)return;try{for(const a of document.getAnimations()){const f=a.effect;if(!f||!LYRN.has(a.animationName))continue;const t=f.getTiming();if(t.iterations!==Infinity||!(t.duration>0))continue;const v=LYR.z>0?"steps("+Math.max(1,Math.round(t.duration/1e3*LYR.z))+")"/* = 끝에서 뛰는 계단 (,end) · 이렇게 적어야 읽은 글과 같음 */:"linear";if(t.easing!==v)f.updateTiming({easing:v})}}catch(e){console.error(e)}}
 document.addEventListener("animationstart",e=>{if(LYR.z>0&&!LYR.q&&LYRN.has(e.animationName)){LYR.q=1;requestAnimationFrame(lyrSh)}},true);
+
+/* ===== ✨ 경험치 글 통 튀기 + 금빛 (XPG · 12-25 · 사용자 "경험치 오를때 exp 숫자 % 이거 반짝이게 할수 있어? 미세하게?" → "1" = 화면 숫자가 바뀔 때만 · "그리고 exp 도 같이" = EXP 글자도 (팀장 풀이) · 물음 "제한은 어떻게 할까요? (1 바로 없애기 · 2 영상 보고 정하기)" → "1 / 내가 직접 플레이 해볼게" = 쉬는 시간 없음
+   · "금빛 지나가는것도 이쁜데 뭔가 통 튀는느낌이 더 이쁠거같은데 경험치가 들어오는 느낌이 날거같음" → 맛보기 움짤 셋을 보시고 "1 튀는거 쫌만 살살" → "아니다 1그냥" = 움짤 1번 (통 튀면서 그 순간 금빛) 그대로) =====
+   맨 아래 "Lv.203 · EXP 24.483%"에서 % 숫자가 오르면 "EXP 24.483%"가 한 번 통 튀고 (0.25초) 그 순간 금빛이었다가 흰색으로 돌아옴 · 왼쪽 아래를 잡고 커짐 = 오른쪽과 위로만 → "Lv.203 · "은 안 가리고 그대로 · 보이는 것만 (경험치 · 저장 · 난수 그대로) · ✨ 간소화를 켜도 꺼도 같음
+   언제 = 같은 캐릭터의 레벨이나 %가 앞에 적은 글보다 크고 튀는 중이 아닐 때 = 튀는 중에 또 오르면 숫자만 바뀌고 그 튐은 끝까지 감 → 끝난 뒤 다음에 오를 때 또 (제한 없음)
+        안 함 = 켤 때의 첫 글 · 캐릭터를 바꿈 · 내려감 (환생) · "최고 레벨" · 꺼 둔 동안 받은 것 (xpgAw)
+   법 = "EXP 24.483%"만 제 칸 (b.xpp) → 크기 · 옮김 (transform)만 바꿈 + 그 위에 같은 글의 금빛 한 벌 (s.xpg) → 진하기 (opacity)만 바꿈 = 둘레 글의 자리는 안 바뀜 · 끝나면 움직임을 지우고 금빛 칸은 display none = 남는 층 · 움직임 · 시계 0 · 칸은 켤 때 미리 만듦
+        금빛 글은 css 글 (content)이라 #xpt의 글은 예전과 같음 · 쓰는 때 = 위 칸 박자 그대로 (17zzzzz_hud_beat가 이것을 감쌈 → 그 파일보다 앞)
+   끄기 = XPG.on=0 (바로 예전 한 줄) · ms 튀는 시간 · kb 튀는 꼴 · kg 금빛 */
+const XPG={v:1,ms:250,kb:[[0,1,0],[60,1.22,.2],[135,.95,0],[195,1.04,.06],[250,1,0]].map(([t,s,y])=>({offset:t/250,transform:"translateY(-"+y+"em) scale("+s+")",easing:"cubic-bezier(.3333,0,.6667,1)"}))/* 때 (250 가운데) · 크기 · 위로 (em) · 사이는 천천히 → 빨리 → 천천히 (움짤의 u*u*(3-2u)와 같은 곡선) */,kg:[[0,1],[70,1],[240,0],[250,0]].map(([t,v])=>({offset:t/250,opacity:v}))/* 때 · 진하기 */,
+  o:null/* 앞에 적은 글 {s 캐릭터, l 레벨, p %} */,A:null/* 튀는 중 */,n:0/* 몇 번 (시험) */,b:null,g:null,get on(){return this.v},set on(n){this.v=n?1:0;if(this.v)return;xpgEnd();this.o=null;const e=$("xpt");if(e)hdTx(e,e.textContent)}};
+/* 꺼 둔 동안의 경험치가 들어오는 때 = 시작 화면 · 켜는 그림 · 셈하는 중 · 돌아왔어요 창 (기다리는 것도 · 17zzz_awb) */
+function xpgAw(){return document.hidden||TSN.on||AWY.on||!!G8.oT||!!RFO.p||!!AWB.on||awbRs().length>0||awbHid()}
+function xpgMk(){const m=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},b=XPG.b=m("b","xpp"),g=XPG.g=m("s","xpg"),st=m("style");b.append(document.createTextNode(""),g);g.setAttribute("aria-hidden","true");
+  st.textContent="#xpt#xpt>.xpp{display:inline-block;position:relative;transform-origin:0 85%"/* 85% = 숫자의 아래 끝 */+";font-weight:inherit;color:inherit!important;text-shadow:inherit!important}.expbar .xpg{display:none;position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;text-decoration:none}.expbar .xpg::before{content:attr(data-x);color:#ffe796;text-shadow:0 0 .1em #ffd676,0 0 .25em #ffbe3c,0 0 .35em #ffbe3c}";document.head.append(st)}
+function xpgPut(e,h,p){const b=XPG.b,a=e.firstChild;if(b.parentNode!==e||a===b||b.previousSibling!==a){e.textContent=h;e.append(b)}else if(a.data!==h)a.data=h;if(b.firstChild.data!==p)b.firstChild.data=p;if(XPG.A)XPG.g.dataset.x=p}
+function xpgGo(p){const b=XPG.b,g=XPG.g,o={duration:XPG.ms,fill:"forwards"/* 끝 모습 (제 크기 · 금빛 없음) 그대로 있다가 치움 */};if(!b.animate)return;g.dataset.x=p;g.style.display="block";XPG.A=[b.animate(XPG.kb,o),g.animate(XPG.kg,o)];XPG.A[0].onfinish=xpgEnd;XPG.n++}
+function xpgEnd(){const A=XPG.A;if(!A)return;XPG.A=null;for(const a of A){a.onfinish=null;a.cancel()}XPG.g.style.display="none"}
+{const _x=xpTx;xpTx=function(v){const e=$("xpt");if(!XPG.v||!e)return _x(v);const m=/^(Lv\.(\d+)\D+)(EXP ([\d.]+)%)$/.exec(v),o=XPG.o;if(!m){xpgEnd();XPG.o=null;return _x(v)}
+  const n=XPG.o={s:S,l:+m[2],p:+m[4]},c=o&&o.s===S?n.l-o.l||n.p-o.p:0;if(XPG.A&&(c<0||!o||o.s!==S))xpgEnd();xpgPut(e,m[1],m[3]);if(c>0&&!XPG.A&&!xpgAw())xpgGo(m[3])}}
+xpgMk();
 
 /* ===== 🥁 위 칸 작은 움직임 = 한 박자 (HUB · 12-25 렉) =====
    까닭: 막대 스르륵 · 스킬 칸 번쩍 · 골드 폴짝 · 층 번쩍 · 마나 번쩍 · 물약 대기가 저마다 매 장 [층 다시 짜기]나 [모습 + 자리 잡기]를 시켰음 → 하나만 끄면 나머지가 같은 일을 또 시켜 그대로 (폰: 모두 끄면 52.8 → 60.2장)
